@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Terpadu PPG — Absensi & Monitoring Musyawarah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            ppg: {
+              bg: '#E0F2FE',
+              light: '#F0F9FF',
+              border: '#BAE6FD',
+              primary: '#0284C7',
+              navy: '#1E3A8A',
+              cyan: '#38BDF8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 50%, #BAE6FD 100%);
+      min-height: 100vh;
+      color: #0F172A;
+    }
+    /* Background tema kelistrikan estetik biru muda untuk halaman login */
+    .electric-bg {
+      background-color: #E0F2FE;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.35) 0%, transparent 42%),
+        radial-gradient(circle at 82% 78%, rgba(2, 132, 199, 0.25) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230284C7' stroke-opacity='0.14' stroke-width='1.5'%3E%3Cpath d='M0 20h35l10 10h30l10-10h35M20 0v35l10 10v30l-10 10v35M0 95h25l12-12h46l12 12h25M95 0v25l-12 12v46l12 12v25'/%3E%3Ccircle cx='35' cy='20' r='3' fill='%2338BDF8'/%3E%3Ccircle cx='85' cy='20' r='3' fill='%230284C7'/%3E%3Ccircle cx='20' cy='35' r='3' fill='%230284C7'/%3E%3Ccircle cx='95' cy='85' r='3' fill='%2338BDF8'/%3E%3Cpath d='M58 48l-6 12h8l-4 12 12-14h-8z' fill='%230284C7' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid #BAE6FD;
+      box-shadow: 0 10px 30px -5px rgba(2, 132, 199, 0.12);
+    }
+    .electric-pulse {
+      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.5);
+      animation: pulseGlow 2.4s infinite;
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-sky-950">
+
+  <!-- ==================== 1. HALAMAN LOGIN ==================== -->
+  <section id="loginSection" class="electric-bg min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
+    <!-- Dekorasi Garis Sirkuit Listrik Atas & Bawah -->
+    <div class="w-full max-w-4xl z-10">
+      <!-- Header Identitas Aplikasi -->
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-white/95 border-2 border-sky-300 shadow-lg p-2 mb-4 electric-pulse">
+          <img
+            src="https://lh3.googleusercontent.com/d/1k9YtA6Fxeg5JHbY2tPQC1g872BrNK8S1"
+            onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1k9YtA6Fxeg5JHbY2tPQC1g872BrNK8S1&sz=w300';"
+            alt="Logo Sistem Terpadu PPG"
+            class="w-full h-full object-contain rounded-2xl"
+          />
+        </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-100 border border-sky-300 text-sky-800 text-xs font-semibold mb-2">
+          <svg class="w-3.5 h-3.5 text-sky-600" fill="currentColor" viewBox="0 0 20 20"><path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>
+          Digital Governance & Monitoring System
+        </div>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Sistem Terpadu PPG</h1>
+        <p class="text-sky-800/80 text-sm md:text-base mt-1 font-medium">Aplikasi Absensi, Notulensi Musyawarah, Program Kerja & Keuangan</p>
+      </div>
+
+      <!-- Step A: Pilihan 2 Role (Icon Admin & Icon Pengurus) -->
+      <div id="roleSelectionBox" class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+        <!-- Card Role Admin -->
+        <button onclick="selectRole('Admin')" class="glass-card group rounded-3xl p-8 text-center transition-all duration-300 hover:-translate-y-1.5 hover:border-sky-500 hover:shadow-xl cursor-pointer">
+          <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-blue-800 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 mt-5">Role Admin</h2>
+          <p class="text-xs font-semibold text-sky-700 uppercase tracking-wider mt-1">Pengurus Harian</p>
+          <p class="text-sm text-slate-600 mt-2">Ketua, Wakil Ketua, Sekretaris & Bendahara (Akses Penuh Kelola Data & Cetak PDF)</p>
+          <span class="inline-flex items-center gap-1.5 mt-5 px-4 py-2 rounded-xl bg-sky-600 text-white text-sm font-semibold group-hover:bg-blue-800 transition-colors">
+            Masuk sebagai Admin &rarr;
+          </span>
+        </button>
+
+        <!-- Card Role Pengurus -->
+        <button onclick="selectRole('Pengurus')" class="glass-card group rounded-3xl p-8 text-center transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan-500 hover:shadow-xl cursor-pointer">
+          <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-700 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+            </svg>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 mt-5">Role Pengurus</h2>
+          <p class="text-xs font-semibold text-cyan-700 uppercase tracking-wider mt-1">Pengurus Bidang-Bidang</p>
+          <p class="text-sm text-slate-600 mt-2">10 Bidang PPG (Akses Monitoring Absensi, Notulensi, Program Kerja & Keuangan)</p>
+          <span class="inline-flex items-center gap-1.5 mt-5 px-4 py-2 rounded-xl bg-cyan-600 text-white text-sm font-semibold group-hover:bg-sky-700 transition-colors">
+            Masuk sebagai Pengurus &rarr;
+          </span>
+        </button>
+      </div>
+
+      <!-- Step B: Form Login Username & Password -->
+      <div id="loginFormBox" class="hidden glass-card max-w-md mx-auto rounded-3xl p-8">
+        <button onclick="backToRoles()" class="text-xs font-semibold text-sky-700 hover:text-sky-900 flex items-center gap-1 mb-4">
+          &larr; Kembali pilih Role
+        </button>
+        <div class="flex items-center gap-3 mb-6">
+          <div id="selectedRoleBadge" class="px-3 py-1 rounded-lg bg-sky-100 text-sky-800 font-bold text-sm border border-sky-300">
+            Role: Admin
+          </div>
+          <span id="selectedRoleSub" class="text-xs text-slate-500">Pengurus Harian</span>
+        </div>
+
+        <form onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Username</label>
+            <input id="loginUser" type="text" required placeholder="Masukkan username..." class="w-full px-4 py-3 rounded-xl border border-sky-200 bg-sky-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Password</label>
+            <input id="loginPass" type="password" required placeholder="Masukkan password..." class="w-full px-4 py-3 rounded-xl border border-sky-200 bg-sky-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm" />
+          </div>
+          <div id="loginError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 p-3 rounded-xl"></div>
+          <button type="submit" id="btnLoginSubmit" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-600 to-blue-800 hover:from-sky-700 hover:to-blue-900 text-white font-bold text-sm shadow-md transition-all">
+            Masuk ke Sistem Terpadu PPG
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-sky-100 text-[11px] text-slate-500 leading-relaxed">
+          <strong>Akun Default:</strong><br/>
+          &bull; Admin: <code class="bg-sky-100 px-1.5 py-0.5 rounded text-sky-900">admin</code> / <code class="bg-sky-100 px-1.5 py-0.5 rounded text-sky-900">admin123</code><br/>
+          &bull; Pengurus: <code class="bg-sky-100 px-1.5 py-0.5 rounded text-sky-900">pengurus</code> / <code class="bg-sky-100 px-1.5 py-0.5 rounded text-sky-900">ppg123</code>
+        </div>
+      </div>
+
+      <!-- Konfigurasi URL Google Apps Script -->
+      <div class="max-w-2xl mx-auto mt-6 text-center">
+        <button onclick="toggleGasModal()" class="text-xs font-semibold text-sky-800/80 hover:text-sky-950 underline decoration-sky-400">
+          ⚙️ Atur Koneksi URL WebApp Google Spreadsheet
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. HALAMAN INTI APLIKASI ==================== -->
+  <section id="appSection" class="hidden min-h-screen flex flex-col">
+    <!-- Top Navbar -->
+    <header class="bg-gradient-to-r from-blue-900 via-sky-800 to-sky-600 text-white shadow-lg sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white p-1 shadow">
+            <img
+              src="https://lh3.googleusercontent.com/d/1k9YtA6Fxeg5JHbY2tPQC1g872BrNK8S1"
+              onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1k9YtA6Fxeg5JHbY2tPQC1g872BrNK8S1&sz=w200';"
+              alt="Logo PPG"
+              class="w-full h-full object-contain rounded-lg"
+            />
+          </div>
+          <div>
+            <h1 class="font-extrabold text-lg leading-tight tracking-tight">Sistem Terpadu PPG</h1>
+            <p class="text-xs text-sky-200">Absensi, Musyawarah, Program Kerja & Keuangan</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button onclick="toggleGasModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/20 transition">
+            <span id="syncStatusDot" class="inline-block w-2 h-2 rounded-full bg-amber-300 mr-1"></span>
+            <span id="syncStatusText">Mode Lokal</span>
+          </button>
+          <div class="text-right hidden sm:block">
+            <div id="navUserName" class="text-xs font-bold">Pengurus Harian</div>
+            <div id="navUserRole" class="text-[11px] text-sky-200">Role: Admin</div>
+          </div>
+          <button onclick="logout()" class="px-3.5 py-2 rounded-xl bg-rose-500/90 hover:bg-rose-600 text-xs font-bold shadow transition">
+            Keluar
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigasi 3 Tab Utama -->
+      <div class="bg-sky-950/30 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-2 overflow-x-auto py-2">
+          <button onclick="switchTab('musyawarah')" id="tabBtn-musyawarah" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-blue-900 shadow">
+            📋 1. Musyawarah & Absensi
+          </button>
+          <button onclick="switchTab('proker')" id="tabBtn-proker" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-sky-100 hover:bg-white/10">
+            🎯 2. Program Kerja
+          </button>
+          <button onclick="switchTab('keuangan')" id="tabBtn-keuangan" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-sky-100 hover:bg-white/10">
+            💰 3. Laporan Keuangan
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Banner Mode Read-Only khusus Role Pengurus -->
+    <div id="readOnlyBanner" class="hidden bg-sky-100 border-b border-sky-300 text-sky-900 text-xs font-semibold py-2 px-4 text-center">
+      👁️ Anda login sebagai <strong>Role Pengurus (Bidang-bidang)</strong> — Mode Melihat Data (Read-Only). Perubahan data hanya dapat dilakukan oleh Admin (Pengurus Harian).
+    </div>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+      <!-- ==================== TAB 1: MUSYAWARAH ==================== -->
+      <div id="tabContent-musyawarah" class="space-y-6">
+        <!-- Bagian 1A: Master Data Pengurus Musyawarah -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-blue-950">Data Pengurus Musyawarah PPG</h2>
+              <p class="text-xs text-slate-600">Daftar Pengurus Harian (4) dan Pengurus Bidang-bidang (10)</p>
+            </div>
+            <button onclick="openPengurusModal()" class="admin-only px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow transition">
+              + Tambah Pengurus
+            </button>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-sky-200">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-sky-600 text-white text-xs uppercase">
+                <tr>
+                  <th class="px-4 py-3">No</th>
+                  <th class="px-4 py-3">Nama Pengurus</th>
+                  <th class="px-4 py-3">Desa</th>
+                  <th class="px-4 py-3">Kelompok</th>
+                  <th class="px-4 py-3">Dapukan</th>
+                  <th class="px-4 py-3">Kategori</th>
+                  <th class="px-4 py-3 admin-only text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tablePengurusBody" class="divide-y divide-sky-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bagian 1B & 1C: Form Input Absensi & Notulensi Musyawarah -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-sky-100">
+            <div>
+              <h2 class="text-lg font-extrabold text-blue-950" id="formMusyawarahTitle">Input Absensi & Notulensi Musyawarah</h2>
+              <p class="text-xs text-slate-600">Ceklis kehadiran pengurus, isi laporan tiap bidang, hasil pembahasan, lalu cetak PDF & kirim WA</p>
+            </div>
+            <button onclick="resetMusyawarahForm()" class="admin-only px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-bold">
+              + Buat Musyawarah Baru
+            </button>
+          </div>
+
+          <input type="hidden" id="musyawarahId" />
+
+          <!-- Tanggal & Agenda -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tanggal Musyawarah</label>
+              <input type="date" id="musyawarahTanggal" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50/40 text-sm focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Judul / Agenda Musyawarah</label>
+              <input type="text" id="musyawarahAgenda" placeholder="Contoh: Musyawarah Evaluasi Bulanan & Persiapan Kegiatan Generus" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50/40 text-sm focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none" />
+            </div>
+          </div>
+
+          <!-- Rekap Singkat Kehadiran -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">
+              <div class="text-xs font-bold text-emerald-700">HADIR</div>
+              <div id="countHadir" class="text-xl font-extrabold text-emerald-800">0</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-center">
+              <div class="text-xs font-bold text-amber-700">SAKIT</div>
+              <div id="countSakit" class="text-xl font-extrabold text-amber-800">0</div>
+            </div>
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-center">
+              <div class="text-xs font-bold text-sky-700">IZIN</div>
+              <div id="countIzin" class="text-xl font-extrabold text-sky-800">0</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 text-center">
+              <div class="text-xs font-bold text-rose-700">ALPA</div>
+              <div id="countAlpa" class="text-xl font-extrabold text-rose-800">0</div>
+            </div>
+          </div>
+
+          <!-- Tabel Absensi -->
+          <div class="overflow-x-auto rounded-xl border border-sky-200 mb-6">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-blue-900 text-white text-xs uppercase">
+                <tr>
+                  <th class="px-4 py-3">Nama Pengurus</th>
+                  <th class="px-4 py-3">Dapukan</th>
+                  <th class="px-4 py-3">Status Kehadiran</th>
+                  <th class="px-4 py-3">Alasan / Keterangan</th>
+                </tr>
+              </thead>
+              <tbody id="tableAbsensiInputBody" class="divide-y divide-sky-100 bg-white"></tbody>
+            </table>
+          </div>
+
+          <!-- Notulensi: Laporan Setiap Bidang -->
+          <div class="mb-6">
+            <h3 class="text-sm font-extrabold text-blue-950 uppercase tracking-wide mb-3 flex items-center gap-2">
+              <span class="w-2 h-5 bg-sky-500 rounded-full inline-block"></span>
+              Notulensi Laporan Setiap Bidang
+            </h3>
+            <div id="laporanBidangContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+
+          <!-- Notulensi: Kolom Besar Hasil Pembahasan -->
+          <div class="mb-6">
+            <label class="block text-sm font-extrabold text-blue-950 uppercase tracking-wide mb-2">
+              Hasil Pembahasan & Keputusan Musyawarah (Isian Panjang)
+            </label>
+            <textarea id="hasilPembahasan" rows="6" placeholder="Tuliskan secara rinci hasil pembahasan, keputusan bersama, dan tindak lanjut musyawarah..." class="w-full p-4 rounded-2xl border border-sky-200 bg-sky-50/40 text-sm focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none leading-relaxed"></textarea>
+          </div>
+
+          <!-- Tombol Simpan, Cetak PDF & Kirim WA -->
+          <div class="admin-only flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-sky-100">
+            <button onclick="saveMusyawarah(false)" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow transition">
+              💾 Simpan ke Spreadsheet
+            </button>
+            <button onclick="saveMusyawarah(true)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white text-sm font-bold shadow-md transition flex items-center gap-2">
+              📄 Simpan, Cetak PDF & Kirim ke Grup WA
+            </button>
+          </div>
+        </div>
+
+        <!-- Riwayat Arsip Musyawarah -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <h2 class="text-lg font-extrabold text-blue-950 mb-3">Arsip Hasil Musyawarah & PDF</h2>
+          <div class="overflow-x-auto rounded-xl border border-sky-200">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-sky-600 text-white text-xs uppercase">
+                <tr>
+                  <th class="px-4 py-3">Tanggal</th>
+                  <th class="px-4 py-3">Agenda Musyawarah</th>
+                  <th class="px-4 py-3">Ringkasan Hasil</th>
+                  <th class="px-4 py-3 text-center">Dokumen & WA</th>
+                  <th class="px-4 py-3 admin-only text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableRiwayatMusyawarah" class="divide-y divide-sky-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 2: PROGRAM KERJA ==================== -->
+      <div id="tabContent-proker" class="hidden space-y-6">
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-lg font-extrabold text-blue-950">Program Kerja PPG</h2>
+              <p class="text-xs text-slate-600">Terkoneksi otomatis dengan Laporan Keuangan (Anggaran Dibutuhkan & Anggaran Terpakai saat diceklis terlaksana)</p>
+            </div>
+            <button onclick="openProkerModal()" class="admin-only px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow transition">
+              + Tambah Program Kerja
+            </button>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-sky-200">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-sky-600 text-white text-xs uppercase">
+                <tr>
+                  <th class="px-4 py-3">No</th>
+                  <th class="px-4 py-3">Nama Kegiatan</th>
+                  <th class="px-4 py-3">Penanggungjawab</th>
+                  <th class="px-4 py-3">Tempat</th>
+                  <th class="px-4 py-3">Waktu (Bulan)</th>
+                  <th class="px-4 py-3 text-right">Nominal Anggaran</th>
+                  <th class="px-4 py-3 text-center">Terlaksana</th>
+                  <th class="px-4 py-3 admin-only text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableProkerBody" class="divide-y divide-sky-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 3: KEUANGAN ==================== -->
+      <div id="tabContent-keuangan" class="hidden space-y-6">
+        <!-- Kartu Kalkulasi Keuangan Otomatis -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-emerald-500">
+            <div class="text-xs font-bold text-slate-500 uppercase">Total Pemasukan Kas</div>
+            <div id="finTotalPemasukan" class="text-2xl font-extrabold text-emerald-700 mt-1">Rp 0</div>
+            <div class="text-[11px] text-slate-500 mt-1">Akumulasi pemasukan bulanan</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-sky-500">
+            <div class="text-xs font-bold text-slate-500 uppercase">Anggaran Dibutuhkan</div>
+            <div id="finAnggaranDibutuhkan" class="text-2xl font-extrabold text-sky-700 mt-1">Rp 0</div>
+            <div class="text-[11px] text-slate-500 mt-1">Total rencana anggaran Program Kerja</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-amber-500">
+            <div class="text-xs font-bold text-slate-500 uppercase">Anggaran Terpakai</div>
+            <div id="finAnggaranTerpakai" class="text-2xl font-extrabold text-amber-700 mt-1">Rp 0</div>
+            <div id="finPersenSerapan" class="text-[11px] text-slate-500 mt-1">0% dari total anggaran dibutuhkan</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-blue-800">
+            <div class="text-xs font-bold text-slate-500 uppercase">Sisa Saldo Kas Aktual</div>
+            <div id="finSaldoAktual" class="text-2xl font-extrabold text-blue-900 mt-1">Rp 0</div>
+            <div id="finProyeksi" class="text-[11px] text-slate-500 mt-1">Pemasukan - Anggaran Terpakai</div>
+          </div>
+        </div>
+
+        <!-- Rincian Penggunaan Anggaran dari Tab Program Kerja -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <h2 class="text-lg font-extrabold text-blue-950 mb-1">Rincian Penggunaan Anggaran Program Kerja</h2>
+          <p class="text-xs text-slate-600 mb-4">Otomatis sinkron dengan Tab 2 (Program Kerja). Kegiatan yang diceklis terlaksana dihitung sebagai <strong>Anggaran Terpakai</strong>.</p>
+          <div class="overflow-x-auto rounded-xl border border-sky-200">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-blue-900 text-white text-xs uppercase">
+                <tr>
+                  <th class="px-4 py-3">Nama Kegiatan</th>
+                  <th class="px-4 py-3">Penanggungjawab</th>
+                  <th class="px-4 py-3">Bulan</th>
+                  <th class="px-4 py-3 text-right">Anggaran Dibutuhkan</th>
+                  <th class="px-4 py-3 text-right">Anggaran Terpakai</th>
+                  <th class="px-4 py-3 text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tableKeuanganProkerBody" class="divide-y divide-sky-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pemasukan Setiap Bulannya -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-blue-950">Pemasukan Keuangan Bulanan</h2>
+              <p class="text-xs text-slate-600">Catat sumber pemasukan kas PPG setiap bulannya</p>
+            </div>
+            <button onclick="openPemasukanModal()" class="admin-only px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
+              + Tambah Pemasukan Bulanan
+            </button>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-sky-200">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-sky-600 text-white text-xs uppercase">
+                <tr>
+                  <th class="px-4 py-3">Bulan</th>
+                  <th class="px-4 py-3">Tanggal</th>
+                  <th class="px-4 py-3">Sumber Pemasukan</th>
+                  <th class="px-4 py-3">Keterangan</th>
+                  <th class="px-4 py-3 text-right">Nominal</th>
+                  <th class="px-4 py-3 admin-only text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tablePemasukanBody" class="divide-y divide-sky-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Modal Pengurus -->
+  <div id="modalPengurus" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-sky-200 shadow-2xl">
+      <h3 id="modalPengurusTitle" class="text-lg font-extrabold text-blue-950 mb-4">Tambah Pengurus Musyawarah</h3>
+      <form onsubmit="savePengurusForm(event)" class="space-y-3">
+        <input type="hidden" id="editPengurusId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pengurus</label>
+          <input type="text" id="inputNamaPengurus" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Desa</label>
+            <input type="text" id="inputDesa" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kelompok</label>
+            <input type="text" id="inputKelompok" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Dapukan</label>
+          <select id="inputDapukan" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm bg-white"></select>
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('modalPengurus')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Simpan Pengurus</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Program Kerja -->
+  <div id="modalProker" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-sky-200 shadow-2xl">
+      <h3 id="modalProkerTitle" class="text-lg font-extrabold text-blue-950 mb-4">Tambah Program Kerja</h3>
+      <form onsubmit="saveProkerForm(event)" class="space-y-3">
+        <input type="hidden" id="editProkerId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kegiatan</label>
+          <input type="text" id="inputProkerNama" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Penanggungjawab (Bidang / Pengurus)</label>
+          <select id="inputProkerPJ" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm bg-white"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tempat</label>
+            <input type="text" id="inputProkerTempat" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Waktu (Bulan)</label>
+            <select id="inputProkerBulan" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm bg-white"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nominal Anggaran (Rp)</label>
+          <input type="number" id="inputProkerAnggaran" min="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm" />
+        </div>
+        <label class="flex items-center gap-2 pt-1 cursor-pointer">
+          <input type="checkbox" id="inputProkerTerlaksana" class="w-4 h-4 accent-emerald-600 rounded" />
+          <span class="text-xs font-bold text-slate-700">Tandai sudah terlaksana</span>
+        </label>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('modalProker')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Simpan Program</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Pemasukan -->
+  <div id="modalPemasukan" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-sky-200 shadow-2xl">
+      <h3 id="modalPemasukanTitle" class="text-lg font-extrabold text-blue-950 mb-4">Tambah Pemasukan Bulanan</h3>
+      <form onsubmit="savePemasukanForm(event)" class="space-y-3">
+        <input type="hidden" id="editPemasukanId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Bulan</label>
+            <select id="inputPemasukanBulan" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
+            <input type="date" id="inputPemasukanTanggal" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Sumber Pemasukan</label>
+          <input type="text" id="inputPemasukanSumber" placeholder="Contoh: Iuran Kelompok / Kas PPG" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan</label>
+          <input type="text" id="inputPemasukanKet" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nominal Pemasukan (Rp)</label>
+          <input type="number" id="inputPemasukanNominal" min="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('modalPemasukan')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Simpan Pemasukan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Pengaturan URL Apps Script -->
+  <div id="modalGasUrl" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-sky-200 shadow-2xl">
+      <h3 class="text-lg font-extrabold text-blue-950 mb-2">Koneksi WebApp Google Spreadsheet</h3>
+      <p class="text-xs text-slate-600 mb-4">Tempel URL hasil Deploy WebApp dari Google Apps Script agar seluruh data langsung tersimpan ke Google Sheets & Google Drive.</p>
+      <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm mb-4" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('modalGasUrl')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Tutup</button>
+        <button onclick="saveGasUrl()" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Simpan & Sinkronkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // OPSIONAL: Tempel permanen URL WebApp Apps Script Anda di bawah ini
+    const DEFAULT_GAS_URL = "";
+
+    const DAPUKAN_OPTIONS = [
+      "Ketua", "Wakil Ketua", "Sekretaris", "Bendahara",
+      "Bidang kurikulum", "Bidang tendik", "Bidang tahfidzul Quran",
+      "Bidang kemandirian", "Bidang olah raga dan seni", "Bidang keputrian",
+      "Bidang kegiatan Muda-mudi", "Bidang sarana dan prasarana",
+      "Bidang penggalangan dana", "Bidang BK (Bimbingan Konseling)"
+    ];
+
+    const BIDANG_ONLY = DAPUKAN_OPTIONS.slice(4);
+    const BULAN_OPTIONS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+    let state = {
+      role: null,
+      user: null,
+      gasUrl: localStorage.getItem("ppg_gas_url") || DEFAULT_GAS_URL,
+      pengurus: [],
+      absensi: [],
+      notulensi: [],
+      proker: [],
+      pemasukan: []
+    };
+
+    // Inisialisasi awal
+    document.addEventListener("DOMContentLoaded", () => {
+      populateDropdowns();
+      renderBidangInputs();
+      document.getElementById("musyawarahTanggal").valueAsDate = new Date();
+      document.getElementById("inputPemasukanTanggal").valueAsDate = new Date();
+      loadInitialData();
+    });
+
+    function populateDropdowns() {
+      const dapukanSel = document.getElementById("inputDapukan");
+      const pjSel = document.getElementById("inputProkerPJ");
+      DAPUKAN_OPTIONS.forEach(d => {
+        dapukanSel.innerHTML += `<option value="${d}">${d}</option>`;
+        pjSel.innerHTML += `<option value="${d}">${d}</option>`;
+      });
+
+      const bProker = document.getElementById("inputProkerBulan");
+      const bMasuk = document.getElementById("inputPemasukanBulan");
+      BULAN_OPTIONS.forEach(b => {
+        bProker.innerHTML += `<option value="${b}">${b}</option>`;
+        bMasuk.innerHTML += `<option value="${b}">${b}</option>`;
+      });
+    }
+
+    function renderBidangInputs(savedObj = {}) {
+      const container = document.getElementById("laporanBidangContainer");
+      const isReadOnly = state.role !== "Admin";
+      container.innerHTML = BIDANG_ONLY.map(bidang => `
+        <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-3">
+          <label class="block text-xs font-bold text-sky-900 mb-1">${bidang}</label>
+          <textarea data-bidang="${bidang}" rows="2" ${isReadOnly ? "disabled" : ""} placeholder="Laporan ${bidang}..." class="bidang-input w-full p-2 rounded-lg border border-sky-200 bg-white text-xs focus:ring-2 focus:ring-sky-500 outline-none">${savedObj[bidang] || ""}</textarea>
+        </div>
+      `).join("");
+    }
+
+    // ==================== LOGIN & ROLE ====================
+    function selectRole(role) {
+      state.role = role;
+      document.getElementById("roleSelectionBox").classList.add("hidden");
+      document.getElementById("loginFormBox").classList.remove("hidden");
+      document.getElementById("selectedRoleBadge").textContent = `Role: ${role}`;
+      document.getElementById("selectedRoleSub").textContent = role === "Admin" ? "Pengurus Harian" : "Pengurus Bidang-bidang";
+      document.getElementById("loginUser").value = role === "Admin" ? "admin" : "pengurus";
+      document.getElementById("loginPass").value = "";
+      document.getElementById("loginError").classList.add("hidden");
+    }
+
+    function backToRoles() {
+      document.getElementById("loginFormBox").classList.add("hidden");
+      document.getElementById("roleSelectionBox").classList.remove("hidden");
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById("loginUser").value.trim();
+      const password = document.getElementById("loginPass").value.trim();
+      const errBox = document.getElementById("loginError");
+
+      // Jika terhubung ke Google Apps Script
+      if (state.gasUrl) {
+        try {
+          const res = await apiPost({ action: "login", role: state.role, username, password });
+          if (res.status === "success") {
+            enterApp(res.user);
+            return;
+          } else {
+            errBox.textContent = res.message;
+            errBox.classList.remove("hidden");
+            return;
+          }
+        } catch (err) {
+          console.warn("Fallback ke login lokal karena GAS tidak merespons.");
+        }
+      }
+
+      // Validasi Lokal / Default
+      const validAdmin = state.role === "Admin" && username === "admin" && password === "admin123";
+      const validPengurus = state.role === "Pengurus" && username === "pengurus" && password === "ppg123";
+      if (validAdmin || validPengurus) {
+        enterApp({
+          username,
+          role: state.role,
+          nama: state.role === "Admin" ? "Pengurus Harian PPG" : "Pengurus Bidang PPG"
+        });
+      } else {
+        errBox.textContent = "Username atau Password salah untuk role " + state.role;
+        errBox.classList.remove("hidden");
+      }
+    }
+
+    function enterApp(user) {
+      state.user = user;
+      state.role = user.role;
+      document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("appSection").classList.remove("hidden");
+      document.getElementById("navUserName").textContent = user.nama;
+      document.getElementById("navUserRole").textContent = `Role: ${user.role}`;
+
+      const isAdmin = user.role === "Admin";
+      document.querySelectorAll(".admin-only").forEach(el => {
+        el.style.display = isAdmin ? "" : "none";
+      });
+      document.getElementById("readOnlyBanner").classList.toggle("hidden", isAdmin);
+      document.getElementById("musyawarahTanggal").disabled = !isAdmin;
+      document.getElementById("musyawarahAgenda").disabled = !isAdmin;
+      document.getElementById("hasilPembahasan").disabled = !isAdmin;
+
+      renderAll();
+    }
+
+    function logout() {
+      state.user = null;
+      document.getElementById("appSection").classList.add("hidden");
+      document.getElementById("loginSection").classList.remove("hidden");
+      backToRoles();
+    }
+
+    function switchTab(tabName) {
+      ["musyawarah", "proker", "keuangan"].forEach(t => {
+        document.getElementById(`tabContent-${t}`).classList.toggle("hidden", t !== tabName);
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (t === tabName) {
+          btn.className = "tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-blue-900 shadow";
+        } else {
+          btn.className = "tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-sky-100 hover:bg-white/10";
+        }
+      });
+    }
+
+    // ==================== SINKRONISASI DATA (SPREADSHEET / LOKAL) ====================
+    async function loadInitialData() {
+      if (state.gasUrl) {
+        document.getElementById("syncStatusDot").className = "inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1";
+        document.getElementById("syncStatusText").textContent = "Terhubung Spreadsheet";
+        try {
+          const res = await fetch(state.gasUrl);
+          const json = await res.json();
+          if (json.status === "success") {
+            state.pengurus = json.pengurus || [];
+            state.absensi = json.absensi || [];
+            state.notulensi = json.notulensi || [];
+            state.proker = json.proker || [];
+            state.pemasukan = json.pemasukan || [];
+            renderAll();
+            return;
+          }
+        } catch (e) {
+          console.error("Gagal memuat dari GAS:", e);
+        }
+      }
+
+      // Data Default Lokal jika belum dihubungkan ke Google Sheets
+      const savedLocal = localStorage.getItem("ppg_local_db");
+      if (savedLocal) {
+        const parsed = JSON.parse(savedLocal);
+        Object.assign(state, parsed);
+      } else {
+        state.pengurus = [
+          { ID_Pengurus: "PGR-01", Nama_Pengurus: "H. Ahmad Fauzi", Desa: "Desa Pusat", Kelompok: "Kelompok 1", Dapukan: "Ketua", Kategori: "Pengurus Harian" },
+          { ID_Pengurus: "PGR-02", Nama_Pengurus: "Budi Santoso", Desa: "Desa Timur", Kelompok: "Kelompok 2", Dapukan: "Sekretaris", Kategori: "Pengurus Harian" },
+          { ID_Pengurus: "PGR-03", Nama_Pengurus: "Ust. Rahmat Hidayat", Desa: "Desa Barat", Kelompok: "Kelompok 1", Dapukan: "Bidang kurikulum", Kategori: "Bidang-bidang" },
+          { ID_Pengurus: "PGR-04", Nama_Pengurus: "Siti Aminah", Desa: "Desa Selatan", Kelompok: "Kelompok 3", Dapukan: "Bidang keputrian", Kategori: "Bidang-bidang" }
+        ];
+        state.proker = [
+          { ID_Proker: "PRK-01", Nama_Kegiatan: "Asrama Tahfidz Liburan Sekolah", Penanggungjawab: "Bidang tahfidzul Quran", Tempat: "Masjid Baitul A'la", Waktu_Bulan: "Juni", Nominal_Anggaran: 2500000, Terlaksana: "TRUE" },
+          { ID_Proker: "PRK-02", Nama_Kegiatan: "Pelatihan Kemandirian Sablon & Desain", Penanggungjawab: "Bidang kemandirian", Tempat: "Aula PPG", Waktu_Bulan: "Agustus", Nominal_Anggaran: 1800000, Terlaksana: "FALSE" }
+        ];
+        state.pemasukan = [
+          { ID_Pemasukan: "MSK-01", Bulan: "Januari", Tanggal: "2026-01-10", Sumber_Pemasukan: "Kas Awal & Iuran Desa", Keterangan: "Setoran rutin 4 desa", Nominal: 5000000 }
+        ];
+        persistLocal();
+      }
+      renderAll();
+    }
+
+    function persistLocal() {
+      localStorage.setItem("ppg_local_db", JSON.stringify({
+        pengurus: state.pengurus,
+        absensi: state.absensi,
+        notulensi: state.notulensi,
+        proker: state.proker,
+        pemasukan: state.pemasukan
+      }));
+    }
+
+    async function apiPost(payload) {
+      if (!state.gasUrl) return null;
+      const res = await fetch(state.gasUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    function renderAll() {
+      renderPengurus();
+      renderAbsensiInput();
+      renderBidangInputs();
+      renderRiwayatMusyawarah();
+      renderProker();
+      renderKeuangan();
+    }
+
+    // ==================== RENDER & CRUD PENGURUS ====================
+    function renderPengurus() {
+      const tbody = document.getElementById("tablePengurusBody");
+      const isAdmin = state.role === "Admin";
+      tbody.innerHTML = state.pengurus.map((p, idx) => `
+        <tr class="hover:bg-sky-50/70">
+          <td class="px-4 py-2.5 font-semibold text-slate-600">${idx + 1}</td>
+          <td class="px-4 py-2.5 font-bold text-slate-900">${p.Nama_Pengurus}</td>
+          <td class="px-4 py-2.5">${p.Desa}</td>
+          <td class="px-4 py-2.5">${p.Kelompok}</td>
+          <td class="px-4 py-2.5"><span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 text-xs font-bold">${p.Dapukan}</span></td>
+          <td class="px-4 py-2.5 text-xs text-slate-600">${p.Kategori}</td>
+          ${isAdmin ? `
+          <td class="px-4 py-2.5 text-center space-x-1">
+            <button onclick="editPengurus('${p.ID_Pengurus}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold">Edit</button>
+            <button onclick="deletePengurus('${p.ID_Pengurus}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">Hapus</button>
+          </td>` : ""}
+        </tr>
+      `).join("");
+    }
+
+    function openPengurusModal() {
+      document.getElementById("modalPengurusTitle").textContent = "Tambah Pengurus Musyawarah";
+      document.getElementById("editPengurusId").value = "";
+      document.getElementById("inputNamaPengurus").value = "";
+      document.getElementById("inputDesa").value = "";
+      document.getElementById("inputKelompok").value = "";
+      document.getElementById("modalPengurus").classList.remove("hidden");
+    }
+
+    function editPengurus(id) {
+      const p = state.pengurus.find(x => x.ID_Pengurus === id);
+      if (!p) return;
+      document.getElementById("modalPengurusTitle").textContent = "Edit Pengurus Musyawarah";
+      document.getElementById("editPengurusId").value = p.ID_Pengurus;
+      document.getElementById("inputNamaPengurus").value = p.Nama_Pengurus;
+      document.getElementById("inputDesa").value = p.Desa;
+      document.getElementById("inputKelompok").value = p.Kelompok;
+      document.getElementById("inputDapukan").value = p.Dapukan;
+      document.getElementById("modalPengurus").classList.remove("hidden");
+    }
+
+    async function savePengurusForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("editPengurusId").value;
+      const dapukan = document.getElementById("inputDapukan").value;
+      const item = {
+        ID_Pengurus: id || "PGR-" + Date.now().toString().slice(-5),
+        Nama_Pengurus: document.getElementById("inputNamaPengurus").value.trim(),
+        Desa: document.getElementById("inputDesa").value.trim(),
+        Kelompok: document.getElementById("inputKelompok").value.trim(),
+        Dapukan: dapukan,
+        Kategori: ["Ketua", "Wakil Ketua", "Sekretaris", "Bendahara"].includes(dapukan) ? "Pengurus Harian" : "Bidang-bidang"
+      };
+
+      if (id) {
+        const idx = state.pengurus.findIndex(x => x.ID_Pengurus === id);
+        if (idx > -1) state.pengurus[idx] = item;
+      } else {
+        state.pengurus.push(item);
+      }
+
+      persistLocal();
+      closeModal("modalPengurus");
+      renderPengurus();
+      renderAbsensiInput();
+      if (state.gasUrl) await apiPost({ action: "savePengurus", data: item });
+    }
+
+    async function deletePengurus(id) {
+      if (!confirm("Hapus data pengurus ini?")) return;
+      state.pengurus = state.pengurus.filter(x => x.ID_Pengurus !== id);
+      persistLocal();
+      renderPengurus();
+      renderAbsensiInput();
+      if (state.gasUrl) await apiPost({ action: "deletePengurus", id });
+    }
+
+    // ==================== ABSENSI & NOTULENSI MUSYAWARAH ====================
+    function renderAbsensiInput(existingAbsensi = []) {
+      const tbody = document.getElementById("tableAbsensiInputBody");
+      const isAdmin = state.role === "Admin";
+      tbody.innerHTML = state.pengurus.map(p => {
+        const prev = existingAbsensi.find(a => a.ID_Pengurus === p.ID_Pengurus);
+        const status = prev ? prev.Status : "Hadir";
+        const alasan = prev && prev.Alasan !== "-" ? prev.Alasan : "";
+        return `
+          <tr data-id="${p.ID_Pengurus}" data-nama="${p.Nama_Pengurus}" data-dapukan="${p.Dapukan}" class="abs-row hover:bg-sky-50/50">
+            <td class="px-4 py-2.5 font-bold text-slate-900">${p.Nama_Pengurus}</td>
+            <td class="px-4 py-2.5 text-xs text-sky-800 font-semibold">${p.Dapukan}</td>
+            <td class="px-4 py-2.5">
+              <div class="flex flex-wrap gap-2">
+                ${["Hadir", "Sakit", "Izin", "Alpa"].map(st => `
+                  <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer px-2 py-1 rounded-lg border ${status === st ? "bg-sky-100 border-sky-400 text-sky-900" : "border-slate-200 text-slate-600"}">
+                    <input type="radio" name="abs_${p.ID_Pengurus}" value="${st}" ${status === st ? "checked" : ""} ${!isAdmin ? "disabled" : ""} onchange="updateAbsensiCounter()" class="accent-sky-600" />
+                    ${st}
+                  </label>
+                `).join("")}
+              </div>
+            </td>
+            <td class="px-4 py-2.5">
+              <input type="text" value="${alasan}" ${!isAdmin ? "disabled" : ""} placeholder="Alasan jika sakit/izin/alpa..." class="abs-alasan w-full px-3 py-1.5 rounded-lg border border-sky-200 text-xs" />
+            </td>
+          </tr>
+        `;
+      }).join("");
+      updateAbsensiCounter();
+    }
+
+    function updateAbsensiCounter() {
+      let hadir = 0, sakit = 0, izin = 0, alpa = 0;
+      document.querySelectorAll(".abs-row").forEach(row => {
+        const id = row.dataset.id;
+        const checked = row.querySelector(`input[name="abs_${id}"]:checked`);
+        const val = checked ? checked.value : "Hadir";
+        if (val === "Hadir") hadir++;
+        else if (val === "Sakit") sakit++;
+        else if (val === "Izin") izin++;
+        else if (val === "Alpa") alpa++;
+      });
+      document.getElementById("countHadir").textContent = hadir;
+      document.getElementById("countSakit").textContent = sakit;
+      document.getElementById("countIzin").textContent = izin;
+      document.getElementById("countAlpa").textContent = alpa;
+    }
+
+    async function saveMusyawarah(sendToWa) {
+      const tanggal = document.getElementById("musyawarahTanggal").value;
+      const agenda = document.getElementById("musyawarahAgenda").value.trim();
+      const hasilPembahasan = document.getElementById("hasilPembahasan").value.trim();
+      if (!tanggal || !agenda) {
+        alert("Mohon isi Tanggal dan Agenda Musyawarah terlebih dahulu.");
+        return;
+      }
+
+      const idMusy = document.getElementById("musyawarahId").value || "MSY-" + Date.now().toString().slice(-6);
+      const absensiList = [];
+      document.querySelectorAll(".abs-row").forEach(row => {
+        const id = row.dataset.id;
+        const status = row.querySelector(`input[name="abs_${id}"]:checked`).value;
+        const alasan = row.querySelector(".abs-alasan").value.trim();
+        absensiList.push({
+          ID_Musyawarah: idMusy,
+          Tanggal: tanggal,
+          ID_Pengurus: id,
+          Nama_Pengurus: row.dataset.nama,
+          Dapukan: row.dataset.dapukan,
+          Status: status,
+          Alasan: alasan || "-"
+        });
+      });
+
+      const laporanBidang = {};
+      document.querySelectorAll(".bidang-input").forEach(ta => {
+        laporanBidang[ta.dataset.bidang] = ta.value.trim();
+      });
+
+      let pdfUrl = "#";
+      if (state.gasUrl) {
+        const res = await apiPost({
+          action: "saveMusyawarah",
+          data: { ID_Musyawarah: idMusy, Tanggal: tanggal, Agenda: agenda, absensiList, laporanBidang, Hasil_Pembahasan: hasilPembahasan }
+        });
+        if (res && res.pdfUrl) pdfUrl = res.pdfUrl;
+      }
+
+      // Simpan ke state lokal
+      state.absensi = state.absensi.filter(a => a.ID_Musyawarah !== idMusy).concat(absensiList);
+      state.notulensi = state.notulensi.filter(n => n.ID_Musyawarah !== idMusy);
+      state.notulensi.unshift({
+        ID_Musyawarah: idMusy,
+        Tanggal: tanggal,
+        Agenda: agenda,
+        Laporan_Bidang_JSON: JSON.stringify(laporanBidang),
+        Hasil_Pembahasan: hasilPembahasan,
+        Link_PDF: pdfUrl
+      });
+
+      persistLocal();
+      renderRiwayatMusyawarah();
+
+      if (sendToWa) {
+        openWhatsAppReport(tanggal, agenda, absensiList, laporanBidang, hasilPembahasan, pdfUrl);
+      } else {
+        alert("Data Absensi dan Notulensi Musyawarah berhasil disimpan!");
+      }
+    }
+
+    function openWhatsAppReport(tanggal, agenda, absList, laporanBidang, hasil, pdfUrl) {
+      const h = absList.filter(x => x.Status === "Hadir").length;
+      const s = absList.filter(x => x.Status === "Sakit").length;
+      const i = absList.filter(x => x.Status === "Izin").length;
+      const a = absList.filter(x => x.Status === "Alpa").length;
+      const persen = absList.length ? Math.round((h / absList.length) * 100) : 0;
+
+      const ringkasanBidang = Object.keys(laporanBidang)
+        .filter(k => laporanBidang[k])
+        .map(k => `• *${k}:* ${laporanBidang[k]}`)
+        .join("\n") || "_Tidak ada catatan bidang khusus_";
+
+      const text = `*LAPORAN HASIL MUSYAWARAH PPG*
+*Sistem Terpadu PPG*
+━━━━━━━━━━━━━━━━━━━━━━
+📅 *Tanggal:* ${tanggal}
+📌 *Agenda:* ${agenda}
+
+📊 *REKAP KEHADIRAN PENGURUS*
+✅ Hadir : ${h} orang
+🤒 Sakit : ${s} orang
+📩 Izin  : ${i} orang
+❌ Alpa  : ${a} orang
+📈 Tingkat Kehadiran: ${persen}%
+
+📋 *RINGKASAN LAPORAN BIDANG*
+${ringkasanBidang}
+
+📝 *HASIL PEMBAHASAN UTAMA*
+${hasil || "-"}
+
+📄 *DOKUMEN RESMI (PDF)*
+${pdfUrl !== "#" ? pdfUrl : "(Hubungkan URL Apps Script untuk tautan PDF otomatis)"}
+━━━━━━━━━━━━━━━━━━━━━━
+_Dikirim otomatis melalui Sistem Terpadu PPG_`;
+
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function renderRiwayatMusyawarah() {
+      const tbody = document.getElementById("tableRiwayatMusyawarah");
+      const isAdmin = state.role === "Admin";
+      if (!state.notulensi.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-slate-500 text-xs">Belum ada riwayat musyawarah tersimpan.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = state.notulensi.map(n => `
+        <tr class="hover:bg-sky-50/60">
+          <td class="px-4 py-3 font-semibold whitespace-nowrap">${n.Tanggal}</td>
+          <td class="px-4 py-3 font-bold text-blue-950">${n.Agenda}</td>
+          <td class="px-4 py-3 text-xs text-slate-600 max-w-xs truncate">${n.Hasil_Pembahasan || "-"}</td>
+          <td class="px-4 py-3 text-center space-x-1">
+            ${n.Link_PDF && n.Link_PDF !== "#" ? `<a href="${n.Link_PDF}" target="_blank" class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold">📄 Lihat PDF</a>` : `<span class="text-[11px] text-slate-400">PDF Lokal</span>`}
+          </td>
+          ${isAdmin ? `
+          <td class="px-4 py-3 text-center space-x-1 whitespace-nowrap">
+            <button onclick="editMusyawarah('${n.ID_Musyawarah}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold">Edit</button>
+            <button onclick="deleteMusyawarah('${n.ID_Musyawarah}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">Hapus</button>
+          </td>` : ""}
+        </tr>
+      `).join("");
+    }
+
+    function editMusyawarah(id) {
+      const notul = state.notulensi.find(x => x.ID_Musyawarah === id);
+      if (!notul) return;
+      document.getElementById("formMusyawarahTitle").textContent = "Edit Data Musyawarah (" + notul.Tanggal + ")";
+      document.getElementById("musyawarahId").value = notul.ID_Musyawarah;
+      document.getElementById("musyawarahTanggal").value = notul.Tanggal;
+      document.getElementById("musyawarahAgenda").value = notul.Agenda;
+      document.getElementById("hasilPembahasan").value = notul.Hasil_Pembahasan;
+
+      const absList = state.absensi.filter(a => a.ID_Musyawarah === id);
+      renderAbsensiInput(absList);
+
+      let bidangObj = {};
+      try { bidangObj = JSON.parse(notul.Laporan_Bidang_JSON || "{}"); } catch (e) {}
+      renderBidangInputs(bidangObj);
+      window.scrollTo({ top: 350, behavior: "smooth" });
+    }
+
+    function resetMusyawarahForm() {
+      document.getElementById("formMusyawarahTitle").textContent = "Input Absensi & Notulensi Musyawarah";
+      document.getElementById("musyawarahId").value = "";
+      document.getElementById("musyawarahTanggal").valueAsDate = new Date();
+      document.getElementById("musyawarahAgenda").value = "";
+      document.getElementById("hasilPembahasan").value = "";
+      renderAbsensiInput();
+      renderBidangInputs();
+    }
+
+    async function deleteMusyawarah(id) {
+      if (!confirm("Hapus seluruh data absensi dan notulensi musyawarah ini?")) return;
+      state.absensi = state.absensi.filter(a => a.ID_Musyawarah !== id);
+      state.notulensi = state.notulensi.filter(n => n.ID_Musyawarah !== id);
+      persistLocal();
+      renderRiwayatMusyawarah();
+      if (state.gasUrl) await apiPost({ action: "deleteMusyawarah", id });
+    }
+
+    // ==================== TAB 2: PROGRAM KERJA ====================
+    function renderProker() {
+      const tbody = document.getElementById("tableProkerBody");
+      const isAdmin = state.role === "Admin";
+      tbody.innerHTML = state.proker.map((p, idx) => {
+        const isDone = String(p.Terlaksana).toUpperCase() === "TRUE";
+        return `
+          <tr class="hover:bg-sky-50/70">
+            <td class="px-4 py-3 font-semibold text-slate-600">${idx + 1}</td>
+            <td class="px-4 py-3 font-bold text-slate-900">${p.Nama_Kegiatan}</td>
+            <td class="px-4 py-3 text-xs font-semibold text-sky-800">${p.Penanggungjawab}</td>
+            <td class="px-4 py-3">${p.Tempat}</td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 text-xs font-bold">${p.Waktu_Bulan}</span></td>
+            <td class="px-4 py-3 text-right font-bold text-slate-800">${formatRupiah(p.Nominal_Anggaran)}</td>
+            <td class="px-4 py-3 text-center">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" ${isDone ? "checked" : ""} ${!isAdmin ? "disabled" : ""} onchange="toggleProkerStatus('${p.ID_Proker}', this.checked)" class="w-4 h-4 accent-emerald-600 rounded" />
+                <span class="text-xs font-bold ${isDone ? "text-emerald-700" : "text-amber-600"}">${isDone ? "Terlaksana" : "Belum"}</span>
+              </label>
+            </td>
+            ${isAdmin ? `
+            <td class="px-4 py-3 text-center space-x-1 whitespace-nowrap">
+              <button onclick="editProker('${p.ID_Proker}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold">Edit</button>
+              <button onclick="deleteProker('${p.ID_Proker}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">Hapus</button>
+            </td>` : ""}
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openProkerModal() {
+      document.getElementById("modalProkerTitle").textContent = "Tambah Program Kerja";
+      document.getElementById("editProkerId").value = "";
+      document.getElementById("inputProkerNama").value = "";
+      document.getElementById("inputProkerTempat").value = "";
+      document.getElementById("inputProkerAnggaran").value = "";
+      document.getElementById("inputProkerTerlaksana").checked = false;
+      document.getElementById("modalProker").classList.remove("hidden");
+    }
+
+    function editProker(id) {
+      const p = state.proker.find(x => x.ID_Proker === id);
+      if (!p) return;
+      document.getElementById("modalProkerTitle").textContent = "Edit Program Kerja";
+      document.getElementById("editProkerId").value = p.ID_Proker;
+      document.getElementById("inputProkerNama").value = p.Nama_Kegiatan;
+      document.getElementById("inputProkerPJ").value = p.Penanggungjawab;
+      document.getElementById("inputProkerTempat").value = p.Tempat;
+      document.getElementById("inputProkerBulan").value = p.Waktu_Bulan;
+      document.getElementById("inputProkerAnggaran").value = p.Nominal_Anggaran;
+      document.getElementById("inputProkerTerlaksana").checked = String(p.Terlaksana).toUpperCase() === "TRUE";
+      document.getElementById("modalProker").classList.remove("hidden");
+    }
+
+    async function saveProkerForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("editProkerId").value;
+      const item = {
+        ID_Proker: id || "PRK-" + Date.now().toString().slice(-5),
+        Nama_Kegiatan: document.getElementById("inputProkerNama").value.trim(),
+        Penanggungjawab: document.getElementById("inputProkerPJ").value,
+        Tempat: document.getElementById("inputProkerTempat").value.trim(),
+        Waktu_Bulan: document.getElementById("inputProkerBulan").value,
+        Nominal_Anggaran: Number(document.getElementById("inputProkerAnggaran").value || 0),
+        Terlaksana: document.getElementById("inputProkerTerlaksana").checked ? "TRUE" : "FALSE"
+      };
+
+      if (id) {
+        const idx = state.proker.findIndex(x => x.ID_Proker === id);
+        if (idx > -1) state.proker[idx] = item;
+      } else {
+        state.proker.push(item);
+      }
+
+      persistLocal();
+      closeModal("modalProker");
+      renderProker();
+      renderKeuangan();
+      if (state.gasUrl) await apiPost({ action: "saveProker", data: { ...item, Terlaksana: item.Terlaksana === "TRUE" } });
+    }
+
+    async function toggleProkerStatus(id, isChecked) {
+      const p = state.proker.find(x => x.ID_Proker === id);
+      if (!p) return;
+      p.Terlaksana = isChecked ? "TRUE" : "FALSE";
+      persistLocal();
+      renderProker();
+      renderKeuangan();
+      if (state.gasUrl) await apiPost({ action: "saveProker", data: { ...p, Terlaksana: isChecked } });
+    }
+
+    async function deleteProker(id) {
+      if (!confirm("Hapus program kerja ini?")) return;
+      state.proker = state.proker.filter(x => x.ID_Proker !== id);
+      persistLocal();
+      renderProker();
+      renderKeuangan();
+      if (state.gasUrl) await apiPost({ action: "deleteProker", id });
+    }
+
+    // ==================== TAB 3: LAPORAN KEUANGAN ====================
+    function renderKeuangan() {
+      const totalPemasukan = state.pemasukan.reduce((sum, m) => sum + Number(m.Nominal || 0), 0);
+      const totalDibutuhkan = state.proker.reduce((sum, p) => sum + Number(p.Nominal_Anggaran || 0), 0);
+      const totalTerpakai = state.proker
+        .filter(p => String(p.Terlaksana).toUpperCase() === "TRUE")
+        .reduce((sum, p) => sum + Number(p.Nominal_Anggaran || 0), 0);
+
+      const saldoAktual = totalPemasukan - totalTerpakai;
+      const persenSerapan = totalDibutuhkan > 0 ? Math.round((totalTerpakai / totalDibutuhkan) * 100) : 0;
+      const selisihRencana = totalPemasukan - totalDibutuhkan;
+
+      document.getElementById("finTotalPemasukan").textContent = formatRupiah(totalPemasukan);
+      document.getElementById("finAnggaranDibutuhkan").textContent = formatRupiah(totalDibutuhkan);
+      document.getElementById("finAnggaranTerpakai").textContent = formatRupiah(totalTerpakai);
+      document.getElementById("finPersenSerapan").textContent = `${persenSerapan}% terserap dari rencana anggaran`;
+      document.getElementById("finSaldoAktual").textContent = formatRupiah(saldoAktual);
+      document.getElementById("finProyeksi").textContent =
+        selisihRencana >= 0
+          ? `Surplus rencana: +${formatRupiah(selisihRencana)}`
+          : `Kekurangan dari rencana: ${formatRupiah(selisihRencana)}`;
+
+      // Render tabel rincian anggaran dari Proker
+      const tbodyProker = document.getElementById("tableKeuanganProkerBody");
+      tbodyProker.innerHTML = state.proker.map(p => {
+        const isDone = String(p.Terlaksana).toUpperCase() === "TRUE";
+        const dibutuhkan = Number(p.Nominal_Anggaran || 0);
+        const terpakai = isDone ? dibutuhkan : 0;
+        return `
+          <tr class="hover:bg-sky-50/60">
+            <td class="px-4 py-2.5 font-bold text-slate-900">${p.Nama_Kegiatan}</td>
+            <td class="px-4 py-2.5 text-xs text-slate-600">${p.Penanggungjawab}</td>
+            <td class="px-4 py-2.5 text-xs">${p.Waktu_Bulan}</td>
+            <td class="px-4 py-2.5 text-right font-semibold">${formatRupiah(dibutuhkan)}</td>
+            <td class="px-4 py-2.5 text-right font-bold ${isDone ? "text-amber-700" : "text-slate-400"}">${formatRupiah(terpakai)}</td>
+            <td class="px-4 py-2.5 text-center">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isDone ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}">
+                ${isDone ? "Terpakai (Terlaksana)" : "Rencana"}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      // Render tabel pemasukan bulanan
+      const tbodyMasuk = document.getElementById("tablePemasukanBody");
+      const isAdmin = state.role === "Admin";
+      tbodyMasuk.innerHTML = state.pemasukan.map(m => `
+        <tr class="hover:bg-sky-50/60">
+          <td class="px-4 py-2.5 font-bold text-sky-900">${m.Bulan}</td>
+          <td class="px-4 py-2.5 text-xs">${m.Tanggal}</td>
+          <td class="px-4 py-2.5 font-semibold">${m.Sumber_Pemasukan}</td>
+          <td class="px-4 py-2.5 text-xs text-slate-600">${m.Keterangan || "-"}</td>
+          <td class="px-4 py-2.5 text-right font-extrabold text-emerald-700">${formatRupiah(m.Nominal)}</td>
+          ${isAdmin ? `
+          <td class="px-4 py-2.5 text-center space-x-1 whitespace-nowrap">
+            <button onclick="editPemasukan('${m.ID_Pemasukan}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold">Edit</button>
+            <button onclick="deletePemasukan('${m.ID_Pemasukan}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">Hapus</button>
+          </td>` : ""}
+        </tr>
+      `).join("");
+    }
+
+    function openPemasukanModal() {
+      document.getElementById("modalPemasukanTitle").textContent = "Tambah Pemasukan Bulanan";
+      document.getElementById("editPemasukanId").value = "";
+      document.getElementById("inputPemasukanSumber").value = "";
+      document.getElementById("inputPemasukanKet").value = "";
+      document.getElementById("inputPemasukanNominal").value = "";
+      document.getElementById("modalPemasukan").classList.remove("hidden");
+    }
+
+    function editPemasukan(id) {
+      const m = state.pemasukan.find(x => x.ID_Pemasukan === id);
+      if (!m) return;
+      document.getElementById("modalPemasukanTitle").textContent = "Edit Pemasukan Bulanan";
+      document.getElementById("editPemasukanId").value = m.ID_Pemasukan;
+      document.getElementById("inputPemasukanBulan").value = m.Bulan;
+      document.getElementById("inputPemasukanTanggal").value = m.Tanggal;
+      document.getElementById("inputPemasukanSumber").value = m.Sumber_Pemasukan;
+      document.getElementById("inputPemasukanKet").value = m.Keterangan;
+      document.getElementById("inputPemasukanNominal").value = m.Nominal;
+      document.getElementById("modalPemasukan").classList.remove("hidden");
+    }
+
+    async function savePemasukanForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("editPemasukanId").value;
+      const item = {
+        ID_Pemasukan: id || "MSK-" + Date.now().toString().slice(-5),
+        Bulan: document.getElementById("inputPemasukanBulan").value,
+        Tanggal: document.getElementById("inputPemasukanTanggal").value,
+        Sumber_Pemasukan: document.getElementById("inputPemasukanSumber").value.trim(),
+        Keterangan: document.getElementById("inputPemasukanKet").value.trim(),
+        Nominal: Number(document.getElementById("inputPemasukanNominal").value || 0)
+      };
+
+      if (id) {
+        const idx = state.pemasukan.findIndex(x => x.ID_Pemasukan === id);
+        if (idx > -1) state.pemasukan[idx] = item;
+      } else {
+        state.pemasukan.push(item);
+      }
+
+      persistLocal();
+      closeModal("modalPemasukan");
+      renderKeuangan();
+      if (state.gasUrl) await apiPost({ action: "savePemasukan", data: item });
+    }
+
+    async function deletePemasukan(id) {
+      if (!confirm("Hapus catatan pemasukan ini?")) return;
+      state.pemasukan = state.pemasukan.filter(x => x.ID_Pemasukan !== id);
+      persistLocal();
+      renderKeuangan();
+      if (state.gasUrl) await apiPost({ action: "deletePemasukan", id });
+    }
+
+    // ==================== UTILITAS ====================
+    function toggleGasModal() {
+      document.getElementById("gasUrlInput").value = state.gasUrl;
+      document.getElementById("modalGasUrl").classList.remove("hidden");
+    }
+
+    function saveGasUrl() {
+      state.gasUrl = document.getElementById("gasUrlInput").value.trim();
+      localStorage.setItem("ppg_gas_url", state.gasUrl);
+      closeModal("modalGasUrl");
+      loadInitialData();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    function formatRupiah(angka) {
+      return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+    }
+  </script>
+</body>
+</html>
