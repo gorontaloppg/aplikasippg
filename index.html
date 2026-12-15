@@ -33,7 +33,6 @@
       min-height: 100vh;
       color: #0F172A;
     }
-    /* Background tema kelistrikan estetik biru muda untuk halaman login */
     .electric-bg {
       background-color: #E0F2FE;
       background-image:
@@ -62,7 +61,6 @@
 
   <!-- ==================== 1. HALAMAN LOGIN ==================== -->
   <section id="loginSection" class="electric-bg min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
-    <!-- Dekorasi Garis Sirkuit Listrik Atas & Bawah -->
     <div class="w-full max-w-4xl z-10">
       <!-- Header Identitas Aplikasi -->
       <div class="text-center mb-8">
@@ -92,7 +90,7 @@
             </svg>
           </div>
           <h2 class="text-xl font-bold text-slate-900 mt-5">Role Admin</h2>
-          <p class="text-xs font-semibold text-sky-700 uppercase tracking-wider mt-1">Pengurus Harian</p>
+          <p class="text-xs font-semibold text-sky-700 uppercase tracking-wider mt-1">Pengurus Harian (4 Akun)</p>
           <p class="text-sm text-slate-600 mt-2">Ketua, Wakil Ketua, Sekretaris & Bendahara (Akses Penuh Kelola Data & Cetak PDF)</p>
           <span class="inline-flex items-center gap-1.5 mt-5 px-4 py-2 rounded-xl bg-sky-600 text-white text-sm font-semibold group-hover:bg-blue-800 transition-colors">
             Masuk sebagai Admin &rarr;
@@ -107,7 +105,7 @@
             </svg>
           </div>
           <h2 class="text-xl font-bold text-slate-900 mt-5">Role Pengurus</h2>
-          <p class="text-xs font-semibold text-cyan-700 uppercase tracking-wider mt-1">Pengurus Bidang-Bidang</p>
+          <p class="text-xs font-semibold text-cyan-700 uppercase tracking-wider mt-1">Pengurus Bidang-Bidang (10 Akun)</p>
           <p class="text-sm text-slate-600 mt-2">10 Bidang PPG (Akses Monitoring Absensi, Notulensi, Program Kerja & Keuangan)</p>
           <span class="inline-flex items-center gap-1.5 mt-5 px-4 py-2 rounded-xl bg-cyan-600 text-white text-sm font-semibold group-hover:bg-sky-700 transition-colors">
             Masuk sebagai Pengurus &rarr;
@@ -120,11 +118,17 @@
         <button onclick="backToRoles()" class="text-xs font-semibold text-sky-700 hover:text-sky-900 flex items-center gap-1 mb-4">
           &larr; Kembali pilih Role
         </button>
-        <div class="flex items-center gap-3 mb-6">
+        <div class="flex items-center gap-3 mb-5">
           <div id="selectedRoleBadge" class="px-3 py-1 rounded-lg bg-sky-100 text-sky-800 font-bold text-sm border border-sky-300">
             Role: Admin
           </div>
           <span id="selectedRoleSub" class="text-xs text-slate-500">Pengurus Harian</span>
+        </div>
+
+        <!-- Pilih Akun Siap Pakai (Kemudahan Uji Coba) -->
+        <div class="mb-4 p-3 rounded-2xl bg-sky-50 border border-sky-200">
+          <label class="block text-[11px] font-bold text-sky-900 uppercase mb-1">⚡ Pilih Akun Uji Coba (Isi Otomatis):</label>
+          <select id="quickAccountSelect" onchange="applyQuickAccount()" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
         </div>
 
         <form onsubmit="handleLogin(event)" class="space-y-4">
@@ -141,12 +145,6 @@
             Masuk ke Sistem Terpadu PPG
           </button>
         </form>
-
-        <div class="mt-5 pt-4 border-t border-sky-100 text-[11px] text-slate-500 leading-relaxed">
-          <strong>Akun Default:</strong><br/>
-          &bull; Admin: <code class="bg-sky-100 px-1.5 py-0.5 rounded text-sky-900">admin</code> / <code class="bg-sky-100 px-1.5 py-0.5 rounded text-sky-900">admin123</code><br/>
-          &bull; Pengurus: <code class="bg-sky-100 px-1.5 py-0.5 rounded text-sky-900">pengurus</code> / <code class="bg-sky-100 px-1.5 py-0.5 rounded text-sky-900">ppg123</code>
-        </div>
       </div>
 
       <!-- Konfigurasi URL Google Apps Script -->
@@ -181,10 +179,10 @@
         <div class="flex items-center gap-3">
           <button onclick="toggleGasModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/20 transition">
             <span id="syncStatusDot" class="inline-block w-2 h-2 rounded-full bg-amber-300 mr-1"></span>
-            <span id="syncStatusText">Mode Lokal</span>
+            <span id="syncStatusText">Mode Uji Coba Lokal</span>
           </button>
           <div class="text-right hidden sm:block">
-            <div id="navUserName" class="text-xs font-bold">Pengurus Harian</div>
+            <div id="navUserName" class="text-xs font-bold">Ketua PPG</div>
             <div id="navUserRole" class="text-[11px] text-sky-200">Role: Admin</div>
           </div>
           <button onclick="logout()" class="px-3.5 py-2 rounded-xl bg-rose-500/90 hover:bg-rose-600 text-xs font-bold shadow transition">
@@ -211,7 +209,7 @@
 
     <!-- Banner Mode Read-Only khusus Role Pengurus -->
     <div id="readOnlyBanner" class="hidden bg-sky-100 border-b border-sky-300 text-sky-900 text-xs font-semibold py-2 px-4 text-center">
-      👁️ Anda login sebagai <strong>Role Pengurus (Bidang-bidang)</strong> — Mode Melihat Data (Read-Only). Perubahan data hanya dapat dilakukan oleh Admin (Pengurus Harian).
+      👁️ Anda login sebagai <strong id="bannerNamaPengurus">Pengurus Bidang</strong> (Role Pengurus) — Mode Melihat Data (Read-Only).
     </div>
 
     <!-- Konten Utama -->
@@ -596,6 +594,26 @@
     // OPSIONAL: Tempel permanen URL WebApp Apps Script Anda di bawah ini
     const DEFAULT_GAS_URL = "";
 
+    // DAFTAR 14 AKUN SIAP PAKAI (4 ADMIN + 10 PENGURUS BIDANG)
+    const READY_ACCOUNTS = [
+      // Role Admin (Pengurus Harian)
+      { username: "ketua", password: "ketua2026", role: "Admin", nama: "Ketua PPG" },
+      { username: "wakil", password: "wakil2026", role: "Admin", nama: "Wakil Ketua PPG" },
+      { username: "sekretaris", password: "sekre2026", role: "Admin", nama: "Sekretaris PPG" },
+      { username: "bendahara", password: "benda2026", role: "Admin", nama: "Bendahara PPG" },
+      // Role Pengurus (Bidang-bidang)
+      { username: "kurikulum", password: "ppg2026", role: "Pengurus", nama: "Bidang Kurikulum" },
+      { username: "tendik", password: "ppg2026", role: "Pengurus", nama: "Bidang Tendik" },
+      { username: "tahfidz", password: "ppg2026", role: "Pengurus", nama: "Bidang Tahfidzul Quran" },
+      { username: "kemandirian", password: "ppg2026", role: "Pengurus", nama: "Bidang Kemandirian" },
+      { username: "olahraga", password: "ppg2026", role: "Pengurus", nama: "Bidang Olah Raga dan Seni" },
+      { username: "keputrian", password: "ppg2026", role: "Pengurus", nama: "Bidang Keputrian" },
+      { username: "mudamudi", password: "ppg2026", role: "Pengurus", nama: "Bidang Kegiatan Muda-mudi" },
+      { username: "sarpras", password: "ppg2026", role: "Pengurus", nama: "Bidang Sarana dan Prasarana" },
+      { username: "danappg", password: "ppg2026", role: "Pengurus", nama: "Bidang Penggalangan Dana" },
+      { username: "bkppg", password: "ppg2026", role: "Pengurus", nama: "Bidang BK (Bimbingan Konseling)" }
+    ];
+
     const DAPUKAN_OPTIONS = [
       "Ketua", "Wakil Ketua", "Sekretaris", "Bendahara",
       "Bidang kurikulum", "Bidang tendik", "Bidang tahfidzul Quran",
@@ -618,7 +636,6 @@
       pemasukan: []
     };
 
-    // Inisialisasi awal
     document.addEventListener("DOMContentLoaded", () => {
       populateDropdowns();
       renderBidangInputs();
@@ -660,10 +677,26 @@
       document.getElementById("roleSelectionBox").classList.add("hidden");
       document.getElementById("loginFormBox").classList.remove("hidden");
       document.getElementById("selectedRoleBadge").textContent = `Role: ${role}`;
-      document.getElementById("selectedRoleSub").textContent = role === "Admin" ? "Pengurus Harian" : "Pengurus Bidang-bidang";
-      document.getElementById("loginUser").value = role === "Admin" ? "admin" : "pengurus";
-      document.getElementById("loginPass").value = "";
+      document.getElementById("selectedRoleSub").textContent = role === "Admin" ? "Pengurus Harian (4 Akun)" : "Pengurus Bidang (10 Akun)";
       document.getElementById("loginError").classList.add("hidden");
+
+      // Isi dropdown akun cepat sesuai role yang dipilih
+      const filtered = READY_ACCOUNTS.filter(acc => acc.role === role);
+      const quickSel = document.getElementById("quickAccountSelect");
+      quickSel.innerHTML = filtered.map(acc => `
+        <option value="${acc.username}">${acc.nama} — (${acc.username} / ${acc.password})</option>
+      `).join("");
+
+      applyQuickAccount();
+    }
+
+    function applyQuickAccount() {
+      const selectedUser = document.getElementById("quickAccountSelect").value;
+      const found = READY_ACCOUNTS.find(a => a.username === selectedUser);
+      if (found) {
+        document.getElementById("loginUser").value = found.username;
+        document.getElementById("loginPass").value = found.password;
+      }
     }
 
     function backToRoles() {
@@ -673,38 +706,32 @@
 
     async function handleLogin(e) {
       e.preventDefault();
-      const username = document.getElementById("loginUser").value.trim();
+      const username = document.getElementById("loginUser").value.trim().toLowerCase();
       const password = document.getElementById("loginPass").value.trim();
       const errBox = document.getElementById("loginError");
 
-      // Jika terhubung ke Google Apps Script
+      // Cek ke Google Apps Script jika sudah terhubung
       if (state.gasUrl) {
         try {
           const res = await apiPost({ action: "login", role: state.role, username, password });
-          if (res.status === "success") {
+          if (res && res.status === "success") {
             enterApp(res.user);
-            return;
-          } else {
-            errBox.textContent = res.message;
-            errBox.classList.remove("hidden");
             return;
           }
         } catch (err) {
-          console.warn("Fallback ke login lokal karena GAS tidak merespons.");
+          console.warn("Fallback ke validasi akun lokal siap pakai.");
         }
       }
 
-      // Validasi Lokal / Default
-      const validAdmin = state.role === "Admin" && username === "admin" && password === "admin123";
-      const validPengurus = state.role === "Pengurus" && username === "pengurus" && password === "ppg123";
-      if (validAdmin || validPengurus) {
-        enterApp({
-          username,
-          role: state.role,
-          nama: state.role === "Admin" ? "Pengurus Harian PPG" : "Pengurus Bidang PPG"
-        });
+      // Cek ke 14 Akun Siap Pakai
+      const matched = READY_ACCOUNTS.find(
+        acc => acc.role === state.role && acc.username === username && acc.password === password
+      );
+
+      if (matched) {
+        enterApp(matched);
       } else {
-        errBox.textContent = "Username atau Password salah untuk role " + state.role;
+        errBox.textContent = "Username atau Password tidak sesuai untuk Role " + state.role;
         errBox.classList.remove("hidden");
       }
     }
@@ -716,6 +743,7 @@
       document.getElementById("appSection").classList.remove("hidden");
       document.getElementById("navUserName").textContent = user.nama;
       document.getElementById("navUserRole").textContent = `Role: ${user.role}`;
+      document.getElementById("bannerNamaPengurus").textContent = user.nama;
 
       const isAdmin = user.role === "Admin";
       document.querySelectorAll(".admin-only").forEach(el => {
@@ -748,7 +776,7 @@
       });
     }
 
-    // ==================== SINKRONISASI DATA (SPREADSHEET / LOKAL) ====================
+    // ==================== SINKRONISASI DATA ====================
     async function loadInitialData() {
       if (state.gasUrl) {
         document.getElementById("syncStatusDot").className = "inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1";
@@ -770,17 +798,27 @@
         }
       }
 
-      // Data Default Lokal jika belum dihubungkan ke Google Sheets
-      const savedLocal = localStorage.getItem("ppg_local_db");
+      // Data Default Uji Coba Lengkap 14 Pengurus
+      const savedLocal = localStorage.getItem("ppg_local_db_v2");
       if (savedLocal) {
         const parsed = JSON.parse(savedLocal);
         Object.assign(state, parsed);
       } else {
         state.pengurus = [
           { ID_Pengurus: "PGR-01", Nama_Pengurus: "H. Ahmad Fauzi", Desa: "Desa Pusat", Kelompok: "Kelompok 1", Dapukan: "Ketua", Kategori: "Pengurus Harian" },
-          { ID_Pengurus: "PGR-02", Nama_Pengurus: "Budi Santoso", Desa: "Desa Timur", Kelompok: "Kelompok 2", Dapukan: "Sekretaris", Kategori: "Pengurus Harian" },
-          { ID_Pengurus: "PGR-03", Nama_Pengurus: "Ust. Rahmat Hidayat", Desa: "Desa Barat", Kelompok: "Kelompok 1", Dapukan: "Bidang kurikulum", Kategori: "Bidang-bidang" },
-          { ID_Pengurus: "PGR-04", Nama_Pengurus: "Siti Aminah", Desa: "Desa Selatan", Kelompok: "Kelompok 3", Dapukan: "Bidang keputrian", Kategori: "Bidang-bidang" }
+          { ID_Pengurus: "PGR-02", Nama_Pengurus: "H. Abdul Rahman", Desa: "Desa Utara", Kelompok: "Kelompok 2", Dapukan: "Wakil Ketua", Kategori: "Pengurus Harian" },
+          { ID_Pengurus: "PGR-03", Nama_Pengurus: "Budi Santoso", Desa: "Desa Timur", Kelompok: "Kelompok 2", Dapukan: "Sekretaris", Kategori: "Pengurus Harian" },
+          { ID_Pengurus: "PGR-04", Nama_Pengurus: "Hendra Wijaya", Desa: "Desa Barat", Kelompok: "Kelompok 1", Dapukan: "Bendahara", Kategori: "Pengurus Harian" },
+          { ID_Pengurus: "PGR-05", Nama_Pengurus: "Ust. Rahmat Hidayat", Desa: "Desa Barat", Kelompok: "Kelompok 1", Dapukan: "Bidang kurikulum", Kategori: "Bidang-bidang" },
+          { ID_Pengurus: "PGR-06", Nama_Pengurus: "Ust. Ridwan Kamil", Desa: "Desa Pusat", Kelompok: "Kelompok 3", Dapukan: "Bidang tendik", Kategori: "Bidang-bidang" },
+          { ID_Pengurus: "PGR-07", Nama_Pengurus: "Ust. Salman Al-Farisi", Desa: "Desa Timur", Kelompok: "Kelompok 1", Dapukan: "Bidang tahfidzul Quran", Kategori: "Bidang-bidang" },
+          { ID_Pengurus: "PGR-08", Nama_Pengurus: "Dedi Kurniawan", Desa: "Desa Selatan", Kelompok: "Kelompok 2", Dapukan: "Bidang kemandirian", Kategori: "Bidang-bidang" },
+          { ID_Pengurus: "PGR-09", Nama_Pengurus: "Rizky Pratama", Desa: "Desa Utara", Kelompok: "Kelompok 1", Dapukan: "Bidang olah raga dan seni", Kategori: "Bidang-bidang" },
+          { ID_Pengurus: "PGR-10", Nama_Pengurus: "Siti Aminah", Desa: "Desa Selatan", Kelompok: "Kelompok 3", Dapukan: "Bidang keputrian", Kategori: "Bidang-bidang" },
+          { ID_Pengurus: "PGR-11", Nama_Pengurus: "Fajar Nugroho", Desa: "Desa Pusat", Kelompok: "Kelompok 2", Dapukan: "Bidang kegiatan Muda-mudi", Kategori: "Bidang-bidang" },
+          { ID_Pengurus: "PGR-12", Nama_Pengurus: "Slamet Riyadi", Desa: "Desa Timur", Kelompok: "Kelompok 3", Dapukan: "Bidang sarana dan prasarana", Kategori: "Bidang-bidang" },
+          { ID_Pengurus: "PGR-13", Nama_Pengurus: "H. Bambang Sutrisno", Desa: "Desa Barat", Kelompok: "Kelompok 2", Dapukan: "Bidang penggalangan dana", Kategori: "Bidang-bidang" },
+          { ID_Pengurus: "PGR-14", Nama_Pengurus: "Dra. Nurul Hidayah", Desa: "Desa Selatan", Kelompok: "Kelompok 1", Dapukan: "Bidang BK (Bimbingan Konseling)", Kategori: "Bidang-bidang" }
         ];
         state.proker = [
           { ID_Proker: "PRK-01", Nama_Kegiatan: "Asrama Tahfidz Liburan Sekolah", Penanggungjawab: "Bidang tahfidzul Quran", Tempat: "Masjid Baitul A'la", Waktu_Bulan: "Juni", Nominal_Anggaran: 2500000, Terlaksana: "TRUE" },
@@ -795,7 +833,7 @@
     }
 
     function persistLocal() {
-      localStorage.setItem("ppg_local_db", JSON.stringify({
+      localStorage.setItem("ppg_local_db_v2", JSON.stringify({
         pengurus: state.pengurus,
         absensi: state.absensi,
         notulensi: state.notulensi,
@@ -823,7 +861,7 @@
       renderKeuangan();
     }
 
-    // ==================== RENDER & CRUD PENGURUS ====================
+    // ==================== CRUD PENGURUS ====================
     function renderPengurus() {
       const tbody = document.getElementById("tablePengurusBody");
       const isAdmin = state.role === "Admin";
@@ -901,7 +939,7 @@
       if (state.gasUrl) await apiPost({ action: "deletePengurus", id });
     }
 
-    // ==================== ABSENSI & NOTULENSI MUSYAWARAH ====================
+    // ==================== ABSENSI & NOTULENSI ====================
     function renderAbsensiInput(existingAbsensi = []) {
       const tbody = document.getElementById("tableAbsensiInputBody");
       const isAdmin = state.role === "Admin";
@@ -989,7 +1027,6 @@
         if (res && res.pdfUrl) pdfUrl = res.pdfUrl;
       }
 
-      // Simpan ke state lokal
       state.absensi = state.absensi.filter(a => a.ID_Musyawarah !== idMusy).concat(absensiList);
       state.notulensi = state.notulensi.filter(n => n.ID_Musyawarah !== idMusy);
       state.notulensi.unshift({
@@ -1233,7 +1270,6 @@ _Dikirim otomatis melalui Sistem Terpadu PPG_`;
           ? `Surplus rencana: +${formatRupiah(selisihRencana)}`
           : `Kekurangan dari rencana: ${formatRupiah(selisihRencana)}`;
 
-      // Render tabel rincian anggaran dari Proker
       const tbodyProker = document.getElementById("tableKeuanganProkerBody");
       tbodyProker.innerHTML = state.proker.map(p => {
         const isDone = String(p.Terlaksana).toUpperCase() === "TRUE";
@@ -1255,7 +1291,6 @@ _Dikirim otomatis melalui Sistem Terpadu PPG_`;
         `;
       }).join("");
 
-      // Render tabel pemasukan bulanan
       const tbodyMasuk = document.getElementById("tablePemasukanBody");
       const isAdmin = state.role === "Admin";
       tbodyMasuk.innerHTML = state.pemasukan.map(m => `
