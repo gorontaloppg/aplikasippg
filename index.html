@@ -68,10 +68,9 @@
     <div id="toastContent" class="px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold flex items-center gap-2 bg-slate-900 text-white border-sky-400"></div>
   </div>
 
-  <!-- ==================== 1. HALAMAN LOGIN (SIAP PAKAI) ==================== -->
+  <!-- ==================== 1. HALAMAN LOGIN ==================== -->
   <section id="loginSection" class="electric-bg min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
     <div class="w-full max-w-4xl z-10">
-      <!-- Header Identitas Aplikasi -->
       <div class="text-center mb-8">
         <div class="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-white/95 border-2 border-sky-300 shadow-lg p-2 mb-4 electric-pulse">
           <img
@@ -120,7 +119,7 @@
         </button>
       </div>
 
-      <!-- Step B: Form Login Username & Password (Produksi) -->
+      <!-- Step B: Form Login Username & Password -->
       <div id="loginFormBox" class="hidden glass-card max-w-md mx-auto rounded-3xl p-8">
         <button onclick="backToRoles()" class="text-xs font-semibold text-sky-700 hover:text-sky-900 flex items-center gap-1 mb-4">
           &larr; Kembali pilih Role
@@ -164,7 +163,6 @@
 
   <!-- ==================== 2. HALAMAN INTI APLIKASI ==================== -->
   <section id="appSection" class="hidden min-h-screen flex flex-col">
-    <!-- Top Navbar -->
     <header class="bg-gradient-to-r from-blue-900 via-sky-800 to-sky-600 text-white shadow-lg sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
@@ -229,7 +227,7 @@
 
       <!-- ==================== TAB 1: MUSYAWARAH ==================== -->
       <div id="tabContent-musyawarah" class="space-y-6">
-        <!-- Bagian 1A: Master Data Pengurus Musyawarah + Fitur Geser Urutan -->
+        <!-- Master Data Pengurus -->
         <div class="glass-card rounded-2xl p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
@@ -263,7 +261,7 @@
           </div>
         </div>
 
-        <!-- Bagian 1B & 1C: Form Input Absensi & Notulensi Musyawarah -->
+        <!-- Form Input Absensi & Notulensi -->
         <div class="glass-card rounded-2xl p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-sky-100">
             <div>
@@ -277,7 +275,6 @@
 
           <input type="hidden" id="musyawarahId" />
 
-          <!-- Tanggal & Agenda -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
             <div>
               <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tanggal Musyawarah</label>
@@ -325,7 +322,7 @@
             </table>
           </div>
 
-          <!-- Notulensi: Laporan Setiap Bidang -->
+          <!-- Laporan Setiap Bidang -->
           <div class="mb-6">
             <h3 class="text-sm font-extrabold text-blue-950 uppercase tracking-wide mb-3 flex items-center gap-2">
               <span class="w-2 h-5 bg-sky-500 rounded-full inline-block"></span>
@@ -334,7 +331,7 @@
             <div id="laporanBidangContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
           </div>
 
-          <!-- Notulensi: Kolom Besar Hasil Pembahasan -->
+          <!-- Hasil Pembahasan -->
           <div class="mb-6">
             <label class="block text-sm font-extrabold text-blue-950 uppercase tracking-wide mb-2">
               Hasil Pembahasan & Keputusan Musyawarah (Isian Panjang)
@@ -342,7 +339,7 @@
             <textarea id="hasilPembahasan" rows="6" placeholder="Tuliskan secara rinci hasil pembahasan, keputusan bersama, dan tindak lanjut musyawarah..." class="w-full p-4 rounded-2xl border border-sky-200 bg-sky-50/40 text-sm focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none leading-relaxed"></textarea>
           </div>
 
-          <!-- Tombol Simpan, Cetak PDF & Kirim WA -->
+          <!-- Tombol Aksi -->
           <div class="admin-only flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-sky-100">
             <button id="btnSimpanMusy" onclick="saveMusyawarah(false)" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow transition">
               💾 Simpan ke Spreadsheet
@@ -408,7 +405,6 @@
 
       <!-- ==================== TAB 3: KEUANGAN ==================== -->
       <div id="tabContent-keuangan" class="hidden space-y-6">
-        <!-- Kartu Kalkulasi Keuangan Otomatis -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="glass-card rounded-2xl p-5 border-l-4 border-l-emerald-500">
             <div class="text-xs font-bold text-slate-500 uppercase">Total Pemasukan Kas</div>
@@ -432,7 +428,6 @@
           </div>
         </div>
 
-        <!-- Rincian Penggunaan Anggaran dari Tab Program Kerja -->
         <div class="glass-card rounded-2xl p-5 sm:p-6">
           <h2 class="text-lg font-extrabold text-blue-950 mb-1">Rincian Penggunaan Anggaran Program Kerja</h2>
           <p class="text-xs text-slate-600 mb-4">Otomatis sinkron dengan Tab 2 (Program Kerja). Kegiatan yang diceklis terlaksana dihitung sebagai <strong>Anggaran Terpakai</strong>.</p>
@@ -453,7 +448,6 @@
           </div>
         </div>
 
-        <!-- Pemasukan Setiap Bulannya -->
         <div class="glass-card rounded-2xl p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
@@ -637,9 +631,39 @@
     </div>
   </div>
 
+  <!-- Modal Hasil Simpan & Kirim WhatsApp (Anti Blokir Pop-up) -->
+  <div id="modalWaReady" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-sky-200 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-extrabold text-blue-950">Laporan Musyawarah Siap</h3>
+          <p id="waModalStatus" class="text-xs text-slate-600 mt-1"></p>
+        </div>
+        <button onclick="closeModal('modalWaReady')" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">&times;</button>
+      </div>
+
+      <div id="waModalPdfWarning" class="hidden text-xs bg-amber-50 border border-amber-200 text-amber-800 p-3 rounded-xl"></div>
+
+      <div class="space-y-2.5">
+        <a id="btnOpenWaDirect" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow transition">
+          💬 Buka WhatsApp & Kirim ke Grup
+        </a>
+        <a id="btnOpenPdfDrive" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+          📄 Buka File PDF (Google Drive)
+        </a>
+        <button type="button" onclick="printMusyawarahBrowser()" class="w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs font-bold transition">
+          🖨️ Cetak / Simpan PDF Langsung dari Browser
+        </button>
+        <button type="button" onclick="copyWaReportText()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+          📋 Salin Teks Laporan WA
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // URL WEB APP GOOGLE APPS SCRIPT PERMANEN (TERKONEKSI SPREADSHEET)
+    // URL WEB APP GOOGLE APPS SCRIPT PERMANEN
     const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbz1J5fR-fuA71Nocbe3O0xCo27vm_YXGNPCJrmwTrK75oQBqe_cNIWmqZCIQL8ESvDg/exec";
 
     const DEFAULT_ACCOUNTS = [
@@ -701,7 +725,7 @@
       content.textContent = msg;
       box.classList.remove("hidden");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 3200);
+      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 3500);
     }
 
     function escapeHtml(str) {
@@ -1147,7 +1171,7 @@
       if (state.gasUrl) await apiPost({ action: "deletePengurus", id });
     }
 
-    // ==================== ABSENSI & NOTULENSI ====================
+    // ==================== ABSENSI, NOTULENSI, PDF & WA ====================
     function captureCurrentAbsensiFromDOM() {
       const list = [];
       document.querySelectorAll(".abs-row").forEach(row => {
@@ -1168,6 +1192,11 @@
     function renderAbsensiInput(existingAbsensi = []) {
       const tbody = document.getElementById("tableAbsensiInputBody");
       const isAdmin = state.role === "Admin";
+      if (!state.pengurus.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-slate-500 text-xs">Tambahkan data pengurus terlebih dahulu untuk mengisi absensi.</td></tr>`;
+        updateAbsensiCounter();
+        return;
+      }
       tbody.innerHTML = state.pengurus.map((p, idx) => {
         const prev = existingAbsensi.find(a => a.ID_Pengurus === p.ID_Pengurus);
         const status = prev ? prev.Status : "Hadir";
@@ -1228,63 +1257,95 @@
       btnWa.disabled = true;
       showToast("Menyimpan data & membuat PDF...");
 
+      const idMusy = document.getElementById("musyawarahId").value || "MSY-" + Date.now().toString().slice(-6);
+      const absensiList = [];
+      document.querySelectorAll(".abs-row").forEach(row => {
+        const id = row.dataset.id;
+        const checked = row.querySelector(`input[name="abs_${id}"]:checked`);
+        const status = checked ? checked.value : "Hadir";
+        const alasanEl = row.querySelector(".abs-alasan");
+        const alasan = alasanEl ? alasanEl.value.trim() : "";
+        absensiList.push({
+          ID_Musyawarah: idMusy,
+          Tanggal: tanggal,
+          ID_Pengurus: id,
+          Nama_Pengurus: row.dataset.nama,
+          Dapukan: row.dataset.dapukan,
+          Status: status,
+          Alasan: alasan || "-"
+        });
+      });
+
+      const laporanBidang = {};
+      document.querySelectorAll(".bidang-input").forEach(ta => {
+        laporanBidang[ta.dataset.bidang] = ta.value.trim();
+      });
+
+      let pdfUrl = "#";
+      let serverMsg = "Data tersimpan di Google Spreadsheet.";
+      let pdfWarning = "";
+
       try {
-        const idMusy = document.getElementById("musyawarahId").value || "MSY-" + Date.now().toString().slice(-6);
-        const absensiList = [];
-        document.querySelectorAll(".abs-row").forEach(row => {
-          const id = row.dataset.id;
-          const status = row.querySelector(`input[name="abs_${id}"]:checked`).value;
-          const alasan = row.querySelector(".abs-alasan").value.trim();
-          absensiList.push({
-            ID_Musyawarah: idMusy,
-            Tanggal: tanggal,
-            ID_Pengurus: id,
-            Nama_Pengurus: row.dataset.nama,
-            Dapukan: row.dataset.dapukan,
-            Status: status,
-            Alasan: alasan || "-"
-          });
-        });
-
-        const laporanBidang = {};
-        document.querySelectorAll(".bidang-input").forEach(ta => {
-          laporanBidang[ta.dataset.bidang] = ta.value.trim();
-        });
-
-        let pdfUrl = "#";
         if (state.gasUrl) {
           const res = await apiPost({
             action: "saveMusyawarah",
-            data: { ID_Musyawarah: idMusy, Tanggal: tanggal, Agenda: agenda, absensiList, laporanBidang, Hasil_Pembahasan: hasilPembahasan }
+            data: {
+              ID_Musyawarah: idMusy,
+              Tanggal: tanggal,
+              Agenda: agenda,
+              absensiList,
+              laporanBidang,
+              Hasil_Pembahasan: hasilPembahasan
+            }
           });
-          if (res && res.pdfUrl) pdfUrl = res.pdfUrl;
+          if (!res || res.status !== "success") {
+            throw new Error((res && res.message) || "Server Spreadsheet tidak merespons dengan benar.");
+          }
+          if (res.pdfUrl && res.pdfUrl !== "#") {
+            pdfUrl = res.pdfUrl;
+          } else if (res.pdfError) {
+            pdfWarning = "Data tersimpan di Spreadsheet, namun PDF Drive gagal dibuat: " + res.pdfError;
+          } else {
+            pdfWarning = "Data tersimpan di Spreadsheet, namun link PDF belum dikembalikan oleh Code.gs.";
+          }
+        } else {
+          serverMsg = "Tersimpan di perangkat (mode offline).";
+          pdfWarning = "Koneksi Spreadsheet belum aktif. Gunakan tombol Cetak PDF dari Browser.";
         }
-
-        state.absensi = state.absensi.filter(a => a.ID_Musyawarah !== idMusy).concat(absensiList);
-        state.notulensi = state.notulensi.filter(n => n.ID_Musyawarah !== idMusy);
-        state.notulensi.unshift({
-          ID_Musyawarah: idMusy,
-          Tanggal: tanggal,
-          Agenda: agenda,
-          Laporan_Bidang_JSON: JSON.stringify(laporanBidang),
-          Hasil_Pembahasan: hasilPembahasan,
-          Link_PDF: pdfUrl
-        });
-
-        persistLocal();
-        renderRiwayatMusyawarah();
-        showToast("✅ Data Musyawarah & PDF berhasil disimpan!");
-
-        if (sendToWa) {
-          openWhatsAppReport(tanggal, agenda, absensiList, laporanBidang, hasilPembahasan, pdfUrl);
-        }
+      } catch (err) {
+        console.error("Error saveMusyawarah:", err);
+        serverMsg = "Gagal sinkron ke Spreadsheet (disimpan sementara di perangkat).";
+        pdfWarning = "Detail error: " + (err.message || err) + ". Periksa izin Drive & Deployment di Apps Script.";
+        showToast("Gagal simpan ke server: " + (err.message || "Error koneksi"), true);
       } finally {
         btnSave.disabled = false;
         btnWa.disabled = false;
       }
+
+      state.absensi = state.absensi.filter(a => a.ID_Musyawarah !== idMusy).concat(absensiList);
+      state.notulensi = state.notulensi.filter(n => n.ID_Musyawarah !== idMusy);
+      state.notulensi.unshift({
+        ID_Musyawarah: idMusy,
+        Tanggal: tanggal,
+        Agenda: agenda,
+        Laporan_Bidang_JSON: JSON.stringify(laporanBidang),
+        Hasil_Pembahasan: hasilPembahasan,
+        Link_PDF: pdfUrl
+      });
+
+      persistLocal();
+      renderRiwayatMusyawarah();
+
+      if (!pdfWarning) {
+        showToast("✅ Data Musyawarah & PDF berhasil disimpan!");
+      }
+
+      if (sendToWa) {
+        openWaReadyModal(tanggal, agenda, absensiList, laporanBidang, hasilPembahasan, pdfUrl, serverMsg, pdfWarning);
+      }
     }
 
-    function openWhatsAppReport(tanggal, agenda, absList, laporanBidang, hasil, pdfUrl) {
+    function buildWhatsAppText(tanggal, agenda, absList, laporanBidang, hasil, pdfUrl) {
       const h = absList.filter(x => x.Status === "Hadir").length;
       const s = absList.filter(x => x.Status === "Sakit").length;
       const i = absList.filter(x => x.Status === "Izin").length;
@@ -1296,7 +1357,7 @@
         .map(k => `• *${k}:* ${laporanBidang[k]}`)
         .join("\n") || "_Tidak ada catatan bidang khusus_";
 
-      const text = `*LAPORAN HASIL MUSYAWARAH PPG*
+      return `*LAPORAN HASIL MUSYAWARAH PPG*
 *Sistem Terpadu PPG*
 ━━━━━━━━━━━━━━━━━━━━━━
 📅 *Tanggal:* ${tanggal}
@@ -1316,11 +1377,87 @@ ${ringkasanBidang}
 ${hasil || "-"}
 
 📄 *DOKUMEN RESMI (PDF)*
-${pdfUrl !== "#" ? pdfUrl : "(PDF belum tersedia)"}
+${pdfUrl && pdfUrl !== "#" ? pdfUrl : "(Tersedia lewat cetak PDF browser)"}
 ━━━━━━━━━━━━━━━━━━━━━━
-_Dikirim otomatis melalui Sistem Terpadu PPG_`;
+_Dikirim melalui Sistem Terpadu PPG_`;
+    }
 
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, "_blank");
+    function openWaReadyModal(tanggal, agenda, absList, laporanBidang, hasil, pdfUrl, serverMsg, pdfWarning) {
+      const waText = buildWhatsAppText(tanggal, agenda, absList, laporanBidang, hasil, pdfUrl);
+      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(waText)}`;
+
+      window._lastMusyawarahReport = { tanggal, agenda, absList, laporanBidang, hasil, pdfUrl, waText };
+
+      document.getElementById("waModalStatus").textContent = serverMsg;
+      document.getElementById("btnOpenWaDirect").href = waUrl;
+
+      const warnBox = document.getElementById("waModalPdfWarning");
+      if (pdfWarning) {
+        warnBox.textContent = pdfWarning;
+        warnBox.classList.remove("hidden");
+      } else {
+        warnBox.classList.add("hidden");
+      }
+
+      const pdfBtn = document.getElementById("btnOpenPdfDrive");
+      if (pdfUrl && pdfUrl !== "#") {
+        pdfBtn.href = pdfUrl;
+        pdfBtn.classList.remove("hidden");
+      } else {
+        pdfBtn.classList.add("hidden");
+      }
+
+      document.getElementById("modalWaReady").classList.remove("hidden");
+    }
+
+    async function copyWaReportText() {
+      if (!window._lastMusyawarahReport) return;
+      try {
+        await navigator.clipboard.writeText(window._lastMusyawarahReport.waText);
+        showToast("✅ Teks laporan WA berhasil disalin!");
+      } catch (e) {
+        showToast("Gagal menyalin otomatis. Gunakan tombol Buka WhatsApp.", true);
+      }
+    }
+
+    function printMusyawarahBrowser() {
+      const d = window._lastMusyawarahReport;
+      if (!d) return;
+      const win = window.open("", "_blank");
+      if (!win) {
+        showToast("Izinkan pop-up browser untuk mencetak PDF.", true);
+        return;
+      }
+      const rowsAbs = d.absList.map((a, idx) => `
+        <tr>
+          <td style="text-align:center;">${idx + 1}</td>
+          <td>${escapeHtml(a.Nama_Pengurus)}</td>
+          <td>${escapeHtml(a.Dapukan)}</td>
+          <td style="text-align:center;"><strong>${escapeHtml(a.Status)}</strong></td>
+          <td>${escapeHtml(a.Alasan)}</td>
+        </tr>
+      `).join("");
+      const rowsBidang = Object.keys(d.laporanBidang)
+        .filter(k => d.laporanBidang[k])
+        .map(k => `<li><strong>${escapeHtml(k)}:</strong> ${escapeHtml(d.laporanBidang[k])}</li>`)
+        .join("") || "<li>Tidak ada catatan bidang khusus.</li>";
+
+      win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Notulensi Musyawarah PPG - ${escapeHtml(d.tanggal)}</title>
+        <style>
+          body{font-family:Arial,sans-serif;padding:28px;color:#0f172a;font-size:12px;line-height:1.5;}
+          h1{margin:0;font-size:18px;color:#1e3a8a;} h2{font-size:14px;margin-top:20px;border-bottom:2px solid #0284c7;padding-bottom:4px;color:#0c4a6e;}
+          table{width:100%;border-collapse:collapse;margin-top:8px;} th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;}
+          th{background:#0284c7;color:#fff;} .box{border:1px solid #cbd5e1;padding:12px;border-radius:6px;white-space:pre-wrap;background:#f8fafc;}
+        </style></head><body>
+        <h1>NOTULENSI & ABSENSI MUSYAWARAH PPG</h1>
+        <p><strong>Tanggal:</strong> ${escapeHtml(d.tanggal)} &nbsp;|&nbsp; <strong>Agenda:</strong> ${escapeHtml(d.agenda)}</p>
+        <h2>1. Daftar Kehadiran Pengurus</h2>
+        <table><thead><tr><th>No</th><th>Nama Pengurus</th><th>Dapukan</th><th>Status</th><th>Alasan</th></tr></thead><tbody>${rowsAbs}</tbody></table>
+        <h2>2. Laporan Setiap Bidang</h2><ul>${rowsBidang}</ul>
+        <h2>3. Hasil Pembahasan & Keputusan</h2><div class="box">${escapeHtml(d.hasil || "-")}</div>
+        <script>window.onload=function(){window.print();};<\/script>
+      </body></html>`);
+      win.document.close();
     }
 
     function renderRiwayatMusyawarah() {
