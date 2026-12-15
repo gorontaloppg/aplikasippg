@@ -462,18 +462,42 @@
       <!-- ==================== TAB 3: KEUANGAN (PEMASUKAN, PENGELUARAN & ESTAFET SALDO) ==================== -->
       <div id="tabContent-keuangan" class="hidden space-y-6">
 
-        <!-- BAR FILTER TAHUN ANGGARAN (SINKRON DENGAN PROGRAM KERJA) -->
+        <!-- BAR FILTER TAHUN ANGGARAN & CETAK PDF LAPORAN KAS -->
         <div class="glass-card rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-blue-800">
           <div>
-            <h2 class="text-base font-extrabold text-blue-950">📅 Periode Laporan Keuangan (Saldo Berkelanjutan)</h2>
-            <p class="text-xs text-slate-600">Saldo Akhir tahun sebelumnya otomatis masuk menjadi Saldo Awal tahun terpilih secara berantai</p>
+            <h2 class="text-base font-extrabold text-blue-950">📅 Periode Laporan Keuangan &amp; Cetak PDF Arsip</h2>
+            <p class="text-xs text-slate-600">Pilih bulan &amp; tahun, lalu tekan tombol cetak untuk langsung menyimpan PDF ke folder <strong>Arsip Keuangan</strong> di Google Drive</p>
           </div>
-          <div class="flex items-center gap-2 bg-sky-50 border border-sky-200 px-3 py-2 rounded-xl">
-            <label for="filterTahunKeuangan" class="text-xs font-bold text-sky-900 whitespace-nowrap">Tahun Anggaran:</label>
-            <select id="filterTahunKeuangan" onchange="changeSelectedYear(this.value)" class="px-3 py-1 rounded-lg border border-sky-300 bg-white text-xs font-extrabold text-blue-950 outline-none focus:ring-2 focus:ring-sky-500"></select>
-            <button type="button" onclick="resetToCurrentYear()" class="px-2.5 py-1 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-[11px] font-bold transition">
-              Tahun Ini
-            </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2 bg-sky-50 border border-sky-200 px-3 py-2 rounded-xl">
+              <label for="filterBulanCetakKeuangan" class="text-xs font-bold text-sky-900 whitespace-nowrap">Bulan Cetak:</label>
+              <select id="filterBulanCetakKeuangan" class="px-2.5 py-1 rounded-lg border border-sky-300 bg-white text-xs font-bold text-blue-950 outline-none focus:ring-2 focus:ring-sky-500"></select>
+
+              <label for="filterTahunKeuangan" class="text-xs font-bold text-sky-900 whitespace-nowrap ml-1">Tahun:</label>
+              <select id="filterTahunKeuangan" onchange="changeSelectedYear(this.value)" class="px-2.5 py-1 rounded-lg border border-sky-300 bg-white text-xs font-extrabold text-blue-950 outline-none focus:ring-2 focus:ring-sky-500"></select>
+              <button type="button" onclick="resetToCurrentYear()" class="px-2.5 py-1 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-[11px] font-bold transition">
+                Tahun Ini
+              </button>
+            </div>
+
+            <div class="admin-only flex items-center gap-1.5">
+              <button
+                type="button"
+                id="btnCetakKeuanganPdf"
+                onclick="cetakLaporanKeuanganPdf()"
+                class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-800 to-sky-600 hover:from-blue-900 hover:to-sky-700 text-white text-xs font-extrabold shadow-md transition flex items-center gap-1.5 whitespace-nowrap"
+              >
+                🖨️ Cetak PDF ke Arsip Keuangan
+              </button>
+              <button
+                type="button"
+                onclick="openPejabatKeuanganModal()"
+                title="Atur Nama Ketua, Bendahara & Opsi Proker untuk Cetak PDF"
+                class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-bold transition"
+              >
+                ⚙️ TTD
+              </button>
+            </div>
           </div>
         </div>
 
@@ -543,7 +567,7 @@
           </div>
         </div>
 
-        <!-- BAGIAN B: INPUT & DAFTAR PENGELUARAN KEUANGAN (BARU) -->
+        <!-- BAGIAN B: INPUT & DAFTAR PENGELUARAN KEUANGAN -->
         <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-rose-500">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
@@ -688,6 +712,37 @@
               </thead>
               <tbody id="tableKeuanganProkerBody" class="divide-y divide-sky-100 bg-white"></tbody>
               <tfoot id="tableKeuanganProkerFoot" class="bg-sky-50 font-extrabold text-blue-950 text-xs"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- BAGIAN D: RIWAYAT ARSIP PDF LAPORAN KAS (GOOGLE DRIVE: ARSIP KEUANGAN) -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-blue-800">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-blue-950">
+                4. Arsip PDF Laporan Kas — Tahun <span id="labelTahunArsipKeuangan" class="text-blue-800"></span>
+              </h2>
+              <p class="text-xs text-slate-600 mt-0.5">Daftar file PDF Laporan Kas yang telah dicetak ke folder Google Drive <strong>Arsip Keuangan</strong></p>
+            </div>
+            <span id="badgeCountArsipKeuangan" class="px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-extrabold">0 file PDF</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-sky-200">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-800 text-white text-xs uppercase">
+                <tr>
+                  <th class="px-4 py-3">Periode</th>
+                  <th class="px-4 py-3 text-right">Saldo Awal</th>
+                  <th class="px-4 py-3 text-right">Penerimaan</th>
+                  <th class="px-4 py-3 text-right">Pengeluaran</th>
+                  <th class="px-4 py-3 text-right">Saldo Akhir</th>
+                  <th class="px-4 py-3">Waktu Cetak</th>
+                  <th class="px-4 py-3 text-center">Dokumen PDF</th>
+                  <th class="px-4 py-3 admin-only text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableArsipKeuanganBody" class="divide-y divide-sky-100 bg-white"></tbody>
             </table>
           </div>
         </div>
@@ -996,6 +1051,59 @@
     </div>
   </div>
 
+  <!-- Modal Pengaturan Pejabat TTD & Opsi Cetak PDF Laporan Kas -->
+  <div id="modalPejabatKeuangan" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-sky-200 shadow-2xl">
+      <h3 class="text-lg font-extrabold text-blue-950 mb-1">⚙️ Pengaturan Cetak Laporan Kas</h3>
+      <p class="text-xs text-slate-500 mb-4">Nama pejabat otomatis diambil dari Tab 4 (Data Pengurus) jika dibiarkan kosong.</p>
+      <form onsubmit="savePejabatKeuangan(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Ketua PPG Gorontalo</label>
+          <input type="text" id="inputPdfNamaKetua" placeholder="Otomatis dari Data Pengurus (Ketua)" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Bendahara 1 PPG Gorontalo</label>
+          <input type="text" id="inputPdfNamaBendahara" placeholder="Otomatis dari Data Pengurus (Bendahara)" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
+        </div>
+        <label class="flex items-center gap-2 pt-1 cursor-pointer">
+          <input type="checkbox" id="inputPdfSertakanProker" checked class="w-4 h-4 accent-blue-700 rounded" />
+          <span class="text-xs font-bold text-slate-700">Sertakan Realisasi Anggaran Proker dalam pengeluaran PDF</span>
+        </label>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('modalPejabatKeuangan')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold">Simpan Pengaturan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Hasil Cetak PDF Laporan Kas Berhasil -->
+  <div id="modalKeuanganPdfReady" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-sky-200 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-extrabold text-blue-950">✅ PDF Laporan Kas Tersimpan</h3>
+          <p id="keuPdfModalSub" class="text-xs text-slate-600 mt-1"></p>
+        </div>
+        <button onclick="closeModal('modalKeuanganPdfReady')" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">&times;</button>
+      </div>
+
+      <div id="keuPdfSummaryBox" class="rounded-2xl bg-sky-50 border border-sky-200 p-3.5 text-xs space-y-1.5"></div>
+
+      <div class="space-y-2.5">
+        <a id="btnOpenKeuPdfDrive" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-sm font-bold flex items-center justify-center gap-2 shadow transition">
+          📄 Buka File PDF (Folder Arsip Keuangan)
+        </a>
+        <a id="btnShareKeuWa" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+          💬 Bagikan Ringkasan &amp; Link PDF ke WhatsApp
+        </a>
+        <button type="button" onclick="closeModal('modalKeuanganPdfReady')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
     // URL WEB APP GOOGLE APPS SCRIPT PERMANEN
@@ -1047,7 +1155,8 @@
       notulensi: [],
       proker: [],
       pemasukan: [],
-      pengeluaran: []
+      pengeluaran: [],
+      arsipKeuangan: []
     };
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -1164,16 +1273,19 @@
       const bProker = document.getElementById("inputProkerBulan");
       const bMasuk = document.getElementById("inputPemasukanBulan");
       const bTimeline = document.getElementById("filterBulanTimeline");
+      const bCetakKeu = document.getElementById("filterBulanCetakKeuangan");
       BULAN_OPTIONS.forEach(b => {
         bProker.innerHTML += `<option value="${b}">${b}</option>`;
         bMasuk.innerHTML += `<option value="${b}">${b}</option>`;
         bTimeline.innerHTML += `<option value="${b}">${b}</option>`;
+        if (bCetakKeu) bCetakKeu.innerHTML += `<option value="${b}">${b}</option>`;
       });
 
       const currentMonthName = BULAN_OPTIONS[new Date().getMonth()];
       bTimeline.value = currentMonthName;
       bProker.value = currentMonthName;
       bMasuk.value = currentMonthName;
+      if (bCetakKeu) bCetakKeu.value = currentMonthName;
     }
 
     function populatePenerimaSaran() {
@@ -1221,7 +1333,6 @@
       if (selProker) selProker.value = String(state.selectedYear);
       if (selKeu) selKeu.value = String(state.selectedYear);
 
-      // Sesuaikan tanggal default form pengeluaran jika tidak sedang mode edit
       if (!document.getElementById("editPengeluaranId").value) {
         setDefaultDateForSelectedYear("inputPengeluaranTanggal");
       }
@@ -1473,6 +1584,7 @@
             state.proker = json.proker || [];
             state.pemasukan = json.pemasukan || [];
             state.pengeluaran = json.pengeluaran || [];
+            state.arsipKeuangan = json.arsipKeuangan || [];
             persistLocal();
             populateYearDropdowns();
             populatePenerimaSaran();
@@ -1500,6 +1612,7 @@
         state.proker = parsed.proker || [];
         state.pemasukan = parsed.pemasukan || [];
         state.pengeluaran = parsed.pengeluaran || [];
+        state.arsipKeuangan = parsed.arsipKeuangan || [];
       }
       populateYearDropdowns();
       populatePenerimaSaran();
@@ -1513,7 +1626,8 @@
         notulensi: state.notulensi,
         proker: state.proker,
         pemasukan: state.pemasukan,
-        pengeluaran: state.pengeluaran
+        pengeluaran: state.pengeluaran,
+        arsipKeuangan: state.arsipKeuangan
       }));
     }
 
@@ -2451,10 +2565,8 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       document.getElementById("labelTahunPengeluaran").textContent = selectedYear;
       document.getElementById("labelTahunKeuanganProker").textContent = selectedYear;
 
-      // 1. Saldo Awal = Saldo Akhir kumulatif seluruh tahun sebelum selectedYear
       const saldoAwal = calculateCarryOverSaldoAwal(selectedYear);
 
-      // 2. Data khusus tahun terpilih
       const filteredPemasukan = state.pemasukan
         .filter(m => getPemasukanYear(m) === selectedYear)
         .sort((a, b) => getMonthIndex(a.Bulan) - getMonthIndex(b.Bulan));
@@ -2475,18 +2587,15 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       const totalPengeluaranGabungan = totalTerpakaiProker + totalPengeluaranUmum;
       const totalSisaKegiatan = totalDibutuhkan - totalTerpakaiProker;
 
-      // 3. Saldo Akhir Tahun Terpilih (otomatis jadi Saldo Awal Tahun Berikutnya)
       const saldoAkhir = totalDanaTersedia - totalPengeluaranGabungan;
       const selisihRencana = totalDanaTersedia - (totalDibutuhkan + totalPengeluaranUmum);
 
-      // Update Badge Saldo Awal di header Pemasukan
       const badgeSaldoAwal = document.getElementById("badgeSaldoAwalPemasukan");
       badgeSaldoAwal.textContent = `Saldo Awal (dari ${prevYear}): ${formatRupiah(saldoAwal)}`;
       badgeSaldoAwal.className = saldoAwal < 0
         ? "px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold border border-rose-200"
         : "px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-extrabold border border-indigo-200";
 
-      // Update 5 Kartu Keuangan
       const elSaldoAwal = document.getElementById("finSaldoAwal");
       elSaldoAwal.textContent = formatRupiah(saldoAwal);
       elSaldoAwal.className = `text-xl font-extrabold mt-1 ${saldoAwal < 0 ? "text-rose-700" : "text-indigo-700"}`;
@@ -2631,7 +2740,6 @@ _Dikirim melalui Sistem Terpadu PPG_`;
         }).join("");
       }
 
-      // Ringkasan Penutup Rekap Tahun (termasuk Pengeluaran Umum + Estafet Saldo Akhir)
       tfootProker.innerHTML = `
         ${filteredProker.length ? `
         <tr>
@@ -2654,6 +2762,8 @@ _Dikirim melalui Sistem Terpadu PPG_`;
           <td colspan="${isAdmin ? 2 : 1}"></td>
         </tr>
       `;
+
+      renderArsipKeuangan();
     }
 
     function openPemasukanModal() {
@@ -2719,6 +2829,174 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       renderKeuangan();
       showToast("Catatan pemasukan dihapus");
       if (state.gasUrl) await apiPost({ action: "deletePemasukan", id });
+    }
+
+    // ==================== CETAK PDF & ARSIP LAPORAN KEUANGAN ====================
+    function getSavedPdfConfig() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("ppg_keu_pdf_cfg") || "{}");
+        return {
+          namaKetua: raw.namaKetua || "",
+          namaBendahara: raw.namaBendahara || "",
+          sertakanProker: raw.sertakanProker !== false
+        };
+      } catch (e) {
+        return { namaKetua: "", namaBendahara: "", sertakanProker: true };
+      }
+    }
+
+    function openPejabatKeuanganModal() {
+      const cfg = getSavedPdfConfig();
+      const ketuaAuto = state.pengurus.find(p => String(p.Dapukan || "").trim().toLowerCase() === "ketua");
+      const bendaharaAuto = state.pengurus.find(p => String(p.Dapukan || "").trim().toLowerCase() === "bendahara");
+
+      document.getElementById("inputPdfNamaKetua").value = cfg.namaKetua || (ketuaAuto ? ketuaAuto.Nama_Pengurus : "");
+      document.getElementById("inputPdfNamaBendahara").value = cfg.namaBendahara || (bendaharaAuto ? bendaharaAuto.Nama_Pengurus : "");
+      document.getElementById("inputPdfSertakanProker").checked = cfg.sertakanProker;
+      document.getElementById("modalPejabatKeuangan").classList.remove("hidden");
+    }
+
+    function savePejabatKeuangan(e) {
+      e.preventDefault();
+      const cfg = {
+        namaKetua: document.getElementById("inputPdfNamaKetua").value.trim(),
+        namaBendahara: document.getElementById("inputPdfNamaBendahara").value.trim(),
+        sertakanProker: document.getElementById("inputPdfSertakanProker").checked
+      };
+      localStorage.setItem("ppg_keu_pdf_cfg", JSON.stringify(cfg));
+      closeModal("modalPejabatKeuangan");
+      showToast("✅ Pengaturan tanda tangan PDF disimpan");
+    }
+
+    async function cetakLaporanKeuanganPdf() {
+      if (!state.gasUrl) {
+        showToast("Koneksi Spreadsheet belum aktif. Atur URL Apps Script terlebih dahulu.", true);
+        return;
+      }
+
+      const bulanSel = document.getElementById("filterBulanCetakKeuangan");
+      const bulan = bulanSel ? bulanSel.value : BULAN_OPTIONS[new Date().getMonth()];
+      const tahun = state.selectedYear;
+      const cfg = getSavedPdfConfig();
+
+      const btn = document.getElementById("btnCetakKeuanganPdf");
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = "⏳ Mencetak PDF ke Drive...";
+      showToast(`Membuat PDF Laporan Kas ${bulan} ${tahun}...`);
+
+      try {
+        const res = await apiPost({
+          action: "cetakLaporanKeuangan",
+          data: {
+            bulan: bulan,
+            tahun: tahun,
+            namaKetua: cfg.namaKetua,
+            namaBendahara: cfg.namaBendahara,
+            sertakanProker: cfg.sertakanProker
+          }
+        });
+
+        if (!res || res.status !== "success") {
+          throw new Error((res && res.message) || "Server gagal membuat file PDF.");
+        }
+
+        if (res.arsip) {
+          state.arsipKeuangan.unshift(res.arsip);
+          persistLocal();
+          renderArsipKeuangan();
+        }
+
+        showToast(`✅ PDF tersimpan di folder ${res.folderName || "Arsip Keuangan"}!`);
+        openKeuanganPdfReadyModal(res);
+      } catch (err) {
+        console.error("Error cetakLaporanKeuanganPdf:", err);
+        showToast("Gagal cetak PDF: " + (err.message || err), true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    }
+
+    function openKeuanganPdfReadyModal(res) {
+      const r = res.ringkasan || {};
+      document.getElementById("keuPdfModalSub").textContent =
+        `File "${res.fileName}" berhasil disimpan ke folder Google Drive "${res.folderName || "Arsip Keuangan"}".`;
+
+      document.getElementById("keuPdfSummaryBox").innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-600">Periode Laporan</span><span class="font-extrabold text-blue-950">${escapeHtml(r.bulan || "")} ${escapeHtml(r.tahun || "")}</span></div>
+        <div class="flex justify-between"><span class="text-slate-600">Saldo Awal Bulan</span><span class="font-bold text-indigo-800">${formatRupiah(r.saldoAwal)}</span></div>
+        <div class="flex justify-between"><span class="text-slate-600">Total Penerimaan (${r.jumlahPenerimaan || 0} item)</span><span class="font-bold text-emerald-700">${formatRupiah(r.totalPemasukan)}</span></div>
+        <div class="flex justify-between"><span class="text-slate-600">Total Pengeluaran (${r.jumlahPengeluaran || 0} item)</span><span class="font-bold text-rose-700">${formatRupiah(r.totalPengeluaran)}</span></div>
+        <div class="flex justify-between pt-1.5 border-t border-sky-200"><span class="font-extrabold text-blue-950">Saldo Akhir Bulan</span><span class="font-extrabold text-blue-900">${formatRupiah(r.saldoAkhir)}</span></div>
+      `;
+
+      document.getElementById("btnOpenKeuPdfDrive").href = res.pdfUrl || "#";
+
+      const waText =
+        `*LAPORAN KAS PPG GORONTALO*\n` +
+        `📅 *Periode:* ${r.bulan} ${r.tahun}\n` +
+        `━━━━━━━━━━━━━━━━━━━━━━\n` +
+        `• Saldo Awal: ${formatRupiah(r.saldoAwal)}\n` +
+        `• Total Penerimaan: ${formatRupiah(r.totalPemasukan)}\n` +
+        `• Total Pengeluaran: ${formatRupiah(r.totalPengeluaran)}\n` +
+        `• *Saldo Akhir:* ${formatRupiah(r.saldoAkhir)}\n\n` +
+        `📄 *File PDF (Arsip Keuangan):*\n${res.pdfUrl || "-"}`;
+      document.getElementById("btnShareKeuWa").href =
+        `https://api.whatsapp.com/send?text=${encodeURIComponent(waText)}`;
+
+      document.getElementById("modalKeuanganPdfReady").classList.remove("hidden");
+    }
+
+    function renderArsipKeuangan() {
+      const tbody = document.getElementById("tableArsipKeuanganBody");
+      const labelTahun = document.getElementById("labelTahunArsipKeuangan");
+      const badgeCount = document.getElementById("badgeCountArsipKeuangan");
+      if (!tbody) return;
+
+      const isAdmin = state.role === "Admin";
+      const selectedYear = state.selectedYear;
+      if (labelTahun) labelTahun.textContent = selectedYear;
+
+      const list = (state.arsipKeuangan || [])
+        .filter(a => toSafeNumber(a.Tahun) === selectedYear)
+        .sort((a, b) => String(b.Tanggal_Cetak || "").localeCompare(String(a.Tanggal_Cetak || "")));
+
+      if (badgeCount) badgeCount.textContent = `${list.length} file PDF`;
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="${isAdmin ? 8 : 7}" class="px-4 py-6 text-center text-slate-500 text-xs">Belum ada arsip PDF Laporan Kas untuk tahun ${selectedYear}. Tekan tombol <strong>Cetak PDF ke Arsip Keuangan</strong> di atas.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(a => `
+        <tr class="hover:bg-sky-50/60">
+          <td class="px-4 py-2.5 font-extrabold text-blue-950 whitespace-nowrap">${escapeHtml(a.Bulan)} ${escapeHtml(a.Tahun)}</td>
+          <td class="px-4 py-2.5 text-right text-xs font-semibold text-indigo-800 whitespace-nowrap">${formatRupiah(a.Saldo_Awal)}</td>
+          <td class="px-4 py-2.5 text-right text-xs font-bold text-emerald-700 whitespace-nowrap">${formatRupiah(a.Total_Pemasukan)}</td>
+          <td class="px-4 py-2.5 text-right text-xs font-bold text-rose-700 whitespace-nowrap">${formatRupiah(a.Total_Pengeluaran)}</td>
+          <td class="px-4 py-2.5 text-right text-xs font-extrabold text-blue-900 whitespace-nowrap">${formatRupiah(a.Saldo_Akhir)}</td>
+          <td class="px-4 py-2.5 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(a.Tanggal_Cetak || "-")}</td>
+          <td class="px-4 py-2.5 text-center whitespace-nowrap">
+            ${a.Link_PDF && a.Link_PDF !== "#"
+              ? `<a href="${a.Link_PDF}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-900 text-xs font-bold">📄 Buka PDF</a>`
+              : `<span class="text-[11px] text-slate-400">-</span>`}
+          </td>
+          ${isAdmin ? `
+          <td class="px-4 py-2.5 text-center whitespace-nowrap">
+            <button onclick="deleteArsipKeuangan('${a.ID_Arsip}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">Hapus</button>
+          </td>` : ""}
+        </tr>
+      `).join("");
+    }
+
+    async function deleteArsipKeuangan(id) {
+      if (!confirm("Hapus catatan arsip PDF ini dari daftar? (File PDF di Google Drive tetap aman)")) return;
+      state.arsipKeuangan = state.arsipKeuangan.filter(a => a.ID_Arsip !== id);
+      persistLocal();
+      renderArsipKeuangan();
+      showToast("Riwayat arsip dihapus");
+      if (state.gasUrl) await apiPost({ action: "deleteArsipKeuangan", id });
     }
 
     // ==================== UTILITAS ====================
