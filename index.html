@@ -372,11 +372,59 @@
 
       <!-- ==================== TAB 2: PROGRAM KERJA ==================== -->
       <div id="tabContent-proker" class="hidden space-y-6">
+
+        <!-- POSISI PALING ATAS: TIMELINE BULAN BERJALAN & TERTUNDA BULAN SEBELUMNYA -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-sky-600">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-sky-100">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold uppercase tracking-wide mb-1">
+                📅 Timeline Monitoring Program Kerja
+              </div>
+              <h2 class="text-lg font-extrabold text-blue-950">Agenda Bulan Berjalan & Program Tertunda</h2>
+              <p class="text-xs text-slate-600">Pantau kegiatan terjadwal pada bulan aktif serta program dari bulan sebelumnya yang belum terlaksana</p>
+            </div>
+            <div class="flex items-center gap-2 bg-sky-50 border border-sky-200 px-3 py-2 rounded-xl">
+              <label for="filterBulanTimeline" class="text-xs font-bold text-sky-900 whitespace-nowrap">Bulan Pantau:</label>
+              <select id="filterBulanTimeline" onchange="renderTimelineProker()" class="px-2.5 py-1 rounded-lg border border-sky-300 bg-white text-xs font-bold text-blue-950 outline-none focus:ring-2 focus:ring-sky-500"></select>
+              <button type="button" onclick="resetTimelineToCurrentMonth()" class="px-2 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition" title="Kembali ke bulan saat ini">
+                Bulan Ini
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Panel Kiri: Program pada Bulan Berjalan -->
+            <div class="rounded-2xl border border-sky-200 bg-gradient-to-b from-sky-50/70 to-white p-4 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="text-sm font-extrabold text-blue-950 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block"></span>
+                  Program Bulan <span id="labelBulanBerjalan" class="text-sky-700 underline decoration-sky-300">Ini</span>
+                </h3>
+                <span id="badgeCountBulanBerjalan" class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold">0 kegiatan</span>
+              </div>
+              <div id="listTimelineBulanIni" class="space-y-2.5 flex-1"></div>
+            </div>
+
+            <!-- Panel Kanan: Program Belum Terlaksana dari Bulan Sebelumnya -->
+            <div class="rounded-2xl border border-amber-200 bg-gradient-to-b from-amber-50/70 to-white p-4 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="text-sm font-extrabold text-amber-950 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+                  Belum Terlaksana (Bulan Sebelumnya)
+                </h3>
+                <span id="badgeCountTertunda" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">0 tertunda</span>
+              </div>
+              <div id="listTimelineTertunda" class="space-y-2.5 flex-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABEL LENGKAP SEMUA PROGRAM KERJA -->
         <div class="glass-card rounded-2xl p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
-              <h2 class="text-lg font-extrabold text-blue-950">Program Kerja PPG</h2>
-              <p class="text-xs text-slate-600">Terkoneksi otomatis dengan Laporan Keuangan (Anggaran Dibutuhkan & Anggaran Terpakai saat diceklis terlaksana)</p>
+              <h2 class="text-lg font-extrabold text-blue-950">Daftar Seluruh Program Kerja PPG</h2>
+              <p class="text-xs text-slate-600">Terkoneksi otomatis dengan Timeline di atas dan Laporan Keuangan (Anggaran Dibutuhkan, Terpakai & Sisa Anggaran)</p>
             </div>
             <button onclick="openProkerModal()" class="admin-only px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow transition">
               + Tambah Program Kerja
@@ -405,62 +453,21 @@
 
       <!-- ==================== TAB 3: KEUANGAN ==================== -->
       <div id="tabContent-keuangan" class="hidden space-y-6">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-emerald-500">
-            <div class="text-xs font-bold text-slate-500 uppercase">Total Pemasukan Kas</div>
-            <div id="finTotalPemasukan" class="text-2xl font-extrabold text-emerald-700 mt-1">Rp 0</div>
-            <div class="text-[11px] text-slate-500 mt-1">Akumulasi pemasukan bulanan</div>
-          </div>
-          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-sky-500">
-            <div class="text-xs font-bold text-slate-500 uppercase">Anggaran Dibutuhkan</div>
-            <div id="finAnggaranDibutuhkan" class="text-2xl font-extrabold text-sky-700 mt-1">Rp 0</div>
-            <div class="text-[11px] text-slate-500 mt-1">Total rencana anggaran Program Kerja</div>
-          </div>
-          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-amber-500">
-            <div class="text-xs font-bold text-slate-500 uppercase">Anggaran Terpakai</div>
-            <div id="finAnggaranTerpakai" class="text-2xl font-extrabold text-amber-700 mt-1">Rp 0</div>
-            <div id="finPersenSerapan" class="text-[11px] text-slate-500 mt-1">0% dari total anggaran dibutuhkan</div>
-          </div>
-          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-blue-800">
-            <div class="text-xs font-bold text-slate-500 uppercase">Sisa Saldo Kas Aktual</div>
-            <div id="finSaldoAktual" class="text-2xl font-extrabold text-blue-900 mt-1">Rp 0</div>
-            <div id="finProyeksi" class="text-[11px] text-slate-500 mt-1">Pemasukan - Anggaran Terpakai</div>
-          </div>
-        </div>
 
-        <div class="glass-card rounded-2xl p-5 sm:p-6">
-          <h2 class="text-lg font-extrabold text-blue-950 mb-1">Rincian Penggunaan Anggaran Program Kerja</h2>
-          <p class="text-xs text-slate-600 mb-4">Otomatis sinkron dengan Tab 2 (Program Kerja). Kegiatan yang diceklis terlaksana dihitung sebagai <strong>Anggaran Terpakai</strong>.</p>
-          <div class="overflow-x-auto rounded-xl border border-sky-200">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-blue-900 text-white text-xs uppercase">
-                <tr>
-                  <th class="px-4 py-3">Nama Kegiatan</th>
-                  <th class="px-4 py-3">Penanggungjawab</th>
-                  <th class="px-4 py-3">Bulan</th>
-                  <th class="px-4 py-3 text-right">Anggaran Dibutuhkan</th>
-                  <th class="px-4 py-3 text-right">Anggaran Terpakai</th>
-                  <th class="px-4 py-3 text-center">Status</th>
-                </tr>
-              </thead>
-              <tbody id="tableKeuanganProkerBody" class="divide-y divide-sky-100 bg-white"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <!-- POSISI PALING ATAS: INPUT & DAFTAR PEMASUKAN KEUANGAN BULANAN -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-emerald-500">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h2 class="text-lg font-extrabold text-blue-950">Pemasukan Keuangan Bulanan</h2>
-              <p class="text-xs text-slate-600">Catat sumber pemasukan kas PPG setiap bulannya</p>
+              <p class="text-xs text-slate-600">Catat dan kelola sumber pemasukan kas PPG setiap bulannya</p>
             </div>
-            <button onclick="openPemasukanModal()" class="admin-only px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
+            <button onclick="openPemasukanModal()" class="admin-only px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
               + Tambah Pemasukan Bulanan
             </button>
           </div>
           <div class="overflow-x-auto rounded-xl border border-sky-200">
             <table class="w-full text-sm text-left">
-              <thead class="bg-sky-600 text-white text-xs uppercase">
+              <thead class="bg-emerald-600 text-white text-xs uppercase">
                 <tr>
                   <th class="px-4 py-3">Bulan</th>
                   <th class="px-4 py-3">Tanggal</th>
@@ -471,6 +478,67 @@
                 </tr>
               </thead>
               <tbody id="tablePemasukanBody" class="divide-y divide-sky-100 bg-white"></tbody>
+              <tfoot id="tablePemasukanFoot" class="bg-emerald-50/80 font-extrabold text-emerald-900 text-xs"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- KARTU KALKULASI KEUANGAN OTOMATIS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-emerald-500">
+            <div class="text-xs font-bold text-slate-500 uppercase">Total Pemasukan Kas</div>
+            <div id="finTotalPemasukan" class="text-2xl font-extrabold text-emerald-700 mt-1">Rp 0</div>
+            <div class="text-[11px] text-slate-500 mt-1">Akumulasi pemasukan bulanan</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-sky-500">
+            <div class="text-xs font-bold text-slate-500 uppercase">Total Anggaran Dibutuhkan</div>
+            <div id="finAnggaranDibutuhkan" class="text-2xl font-extrabold text-sky-700 mt-1">Rp 0</div>
+            <div class="text-[11px] text-slate-500 mt-1">Total rencana anggaran Program Kerja</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-amber-500">
+            <div class="text-xs font-bold text-slate-500 uppercase">Total Anggaran Terpakai</div>
+            <div id="finAnggaranTerpakai" class="text-2xl font-extrabold text-amber-700 mt-1">Rp 0</div>
+            <div id="finPersenSerapan" class="text-[11px] text-slate-500 mt-1">0% terserap dari total rencana</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-blue-800">
+            <div class="text-xs font-bold text-slate-500 uppercase">Sisa Saldo Kas Aktual</div>
+            <div id="finSaldoAktual" class="text-2xl font-extrabold text-blue-900 mt-1">Rp 0</div>
+            <div id="finProyeksi" class="text-[11px] text-slate-500 mt-1">Pemasukan - Anggaran Terpakai</div>
+          </div>
+        </div>
+
+        <!-- RINCIAN PENGGUNAAN & SISA ANGGARAN MASING-MASING KEGIATAN -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-blue-950 mb-0.5">Realisasi & Sisa Anggaran Masing-masing Kegiatan</h2>
+              <p class="text-xs text-slate-600">
+                Otomatis sinkron dengan Tab 2 (Program Kerja).
+                <span class="admin-only font-semibold text-sky-700">Klik tombol "✏️ Isi Terpakai" untuk memasukkan realisasi biaya tiap kegiatan.</span>
+              </p>
+            </div>
+            <div class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-right">
+              <div class="text-[10px] font-bold uppercase text-sky-700">Total Sisa Anggaran Kegiatan</div>
+              <div id="finTotalSisaKegiatan" class="text-sm font-extrabold text-blue-950">Rp 0</div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-sky-200">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-blue-900 text-white text-xs uppercase">
+                <tr>
+                  <th class="px-4 py-3">Nama Kegiatan</th>
+                  <th class="px-4 py-3">Penanggungjawab</th>
+                  <th class="px-4 py-3">Bulan</th>
+                  <th class="px-4 py-3 text-right">Anggaran Dibutuhkan</th>
+                  <th class="px-4 py-3 text-right">Anggaran Terpakai</th>
+                  <th class="px-4 py-3 text-right">Sisa Anggaran</th>
+                  <th class="px-4 py-3 text-center">Status</th>
+                  <th class="px-4 py-3 admin-only text-center">Input Realisasi</th>
+                </tr>
+              </thead>
+              <tbody id="tableKeuanganProkerBody" class="divide-y divide-sky-100 bg-white"></tbody>
+              <tfoot id="tableKeuanganProkerFoot" class="bg-sky-50 font-extrabold text-blue-950 text-xs"></tfoot>
             </table>
           </div>
         </div>
@@ -563,9 +631,15 @@
             <select id="inputProkerBulan" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm bg-white"></select>
           </div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nominal Anggaran (Rp)</label>
-          <input type="number" id="inputProkerAnggaran" min="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Anggaran Dibutuhkan (Rp)</label>
+            <input type="number" id="inputProkerAnggaran" min="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Anggaran Terpakai (Rp)</label>
+            <input type="number" id="inputProkerTerpakai" min="0" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm" />
+          </div>
         </div>
         <label class="flex items-center gap-2 pt-1 cursor-pointer">
           <input type="checkbox" id="inputProkerTerlaksana" class="w-4 h-4 accent-emerald-600 rounded" />
@@ -574,6 +648,58 @@
         <div class="flex justify-end gap-2 pt-3">
           <button type="button" onclick="closeModal('modalProker')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
           <button type="submit" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Simpan Program</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Input Realisasi Anggaran Kegiatan (Tab Keuangan) -->
+  <div id="modalRealisasiAnggaran" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-sky-200 shadow-2xl">
+      <h3 class="text-lg font-extrabold text-blue-950 mb-1">💰 Input Anggaran Terpakai</h3>
+      <p id="realisasiNamaKegiatan" class="text-sm font-bold text-sky-800"></p>
+      <p id="realisasiMeta" class="text-xs text-slate-500 mb-4"></p>
+
+      <form onsubmit="saveRealisasiForm(event)" class="space-y-3.5">
+        <input type="hidden" id="realisasiProkerId" />
+        <input type="hidden" id="realisasiAnggaranDibutuhkanRaw" />
+
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-600">Anggaran Dibutuhkan</span>
+          <span id="realisasiAnggaranDibutuhkanText" class="text-sm font-extrabold text-sky-900">Rp 0</span>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold text-slate-700">Anggaran Terpakai (Rp)</label>
+            <button type="button" onclick="fillFullBudgetRealisasi()" class="text-[11px] font-bold text-sky-700 hover:text-sky-900 underline">
+              Isi 100% sesuai anggaran
+            </button>
+          </div>
+          <input
+            type="number"
+            id="inputRealisasiTerpakai"
+            min="0"
+            required
+            oninput="updateRealisasiPreview()"
+            placeholder="Masukkan nominal yang sudah terpakai..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-sky-300 text-sm font-bold focus:ring-2 focus:ring-sky-500 outline-none"
+          />
+        </div>
+
+        <div id="boxPreviewSisa" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+          <span class="text-xs font-bold text-emerald-800">Sisa Anggaran Kegiatan</span>
+          <span id="previewSisaAnggaran" class="text-sm font-extrabold text-emerald-900">Rp 0</span>
+        </div>
+
+        <label class="flex items-center gap-2 pt-1 cursor-pointer">
+          <input type="checkbox" id="inputRealisasiTerlaksana" class="w-4 h-4 accent-emerald-600 rounded" />
+          <span class="text-xs font-bold text-slate-700">Tandai kegiatan ini sudah terlaksana</span>
+        </label>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('modalRealisasiAnggaran')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold">Simpan Realisasi</button>
         </div>
       </form>
     </div>
@@ -692,7 +818,10 @@
     ];
 
     const BIDANG_ONLY = DAPUKAN_OPTIONS.slice(4);
-    const BULAN_OPTIONS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const BULAN_OPTIONS = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
 
     let dragStartIndex = null;
 
@@ -736,6 +865,22 @@
         .replace(/"/g, "&quot;");
     }
 
+    function toSafeNumber(val) {
+      if (typeof val === "number") return isNaN(val) ? 0 : val;
+      if (val === null || val === undefined || val === "") return 0;
+      const direct = Number(val);
+      if (!isNaN(direct)) return direct;
+      const digitsOnly = String(val).replace(/[^0-9-]/g, "");
+      const parsed = Number(digitsOnly);
+      return isNaN(parsed) ? 0 : parsed;
+    }
+
+    function getMonthIndex(bulanStr) {
+      if (!bulanStr) return -1;
+      const normalized = String(bulanStr).trim().toLowerCase();
+      return BULAN_OPTIONS.findIndex(b => b.toLowerCase() === normalized);
+    }
+
     function togglePassVisibility(inputId, btn) {
       const el = document.getElementById(inputId);
       if (el.type === "password") {
@@ -757,10 +902,24 @@
 
       const bProker = document.getElementById("inputProkerBulan");
       const bMasuk = document.getElementById("inputPemasukanBulan");
+      const bTimeline = document.getElementById("filterBulanTimeline");
       BULAN_OPTIONS.forEach(b => {
         bProker.innerHTML += `<option value="${b}">${b}</option>`;
         bMasuk.innerHTML += `<option value="${b}">${b}</option>`;
+        bTimeline.innerHTML += `<option value="${b}">${b}</option>`;
       });
+
+      // Set default bulan berjalan saat ini
+      const currentMonthName = BULAN_OPTIONS[new Date().getMonth()];
+      bTimeline.value = currentMonthName;
+      bProker.value = currentMonthName;
+      bMasuk.value = currentMonthName;
+    }
+
+    function resetTimelineToCurrentMonth() {
+      const currentMonthName = BULAN_OPTIONS[new Date().getMonth()];
+      document.getElementById("filterBulanTimeline").value = currentMonthName;
+      renderTimelineProker();
     }
 
     function renderBidangInputs(savedObj = {}) {
@@ -1020,6 +1179,7 @@
       renderAbsensiInput(captureCurrentAbsensiFromDOM());
       renderBidangInputs();
       renderRiwayatMusyawarah();
+      renderTimelineProker();
       renderProker();
       renderKeuangan();
     }
@@ -1523,7 +1683,101 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       if (state.gasUrl) await apiPost({ action: "deleteMusyawarah", id });
     }
 
-    // ==================== TAB 2: PROGRAM KERJA ====================
+    // ==================== TAB 2: TIMELINE & PROGRAM KERJA ====================
+    function renderTimelineProker() {
+      const sel = document.getElementById("filterBulanTimeline");
+      const selectedMonth = sel ? sel.value : BULAN_OPTIONS[new Date().getMonth()];
+      const selectedIdx = getMonthIndex(selectedMonth);
+      const isAdmin = state.role === "Admin";
+
+      document.getElementById("labelBulanBerjalan").textContent = selectedMonth;
+
+      // 1. Program pada bulan berjalan
+      const bulanIniList = state.proker.filter(p => getMonthIndex(p.Waktu_Bulan) === selectedIdx);
+
+      // 2. Program belum terlaksana dari bulan-bulan sebelumnya
+      const tertundaList = state.proker
+        .filter(p => {
+          const mIdx = getMonthIndex(p.Waktu_Bulan);
+          const isDone = String(p.Terlaksana).toUpperCase() === "TRUE";
+          return mIdx !== -1 && mIdx < selectedIdx && !isDone;
+        })
+        .sort((a, b) => getMonthIndex(a.Waktu_Bulan) - getMonthIndex(b.Waktu_Bulan));
+
+      document.getElementById("badgeCountBulanBerjalan").textContent = `${bulanIniList.length} kegiatan`;
+      document.getElementById("badgeCountTertunda").textContent = `${tertundaList.length} tertunda`;
+
+      const containerIni = document.getElementById("listTimelineBulanIni");
+      if (!bulanIniList.length) {
+        containerIni.innerHTML = `
+          <div class="rounded-xl border border-dashed border-sky-200 bg-white/80 p-5 text-center text-xs text-slate-500">
+            Tidak ada program kerja terjadwal pada bulan <strong>${escapeHtml(selectedMonth)}</strong>.
+          </div>
+        `;
+      } else {
+        containerIni.innerHTML = bulanIniList.map(p => {
+          const isDone = String(p.Terlaksana).toUpperCase() === "TRUE";
+          return `
+            <div class="rounded-xl border ${isDone ? "border-emerald-200 bg-emerald-50/40" : "border-sky-200 bg-white"} p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-sm text-slate-900">${escapeHtml(p.Nama_Kegiatan)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isDone ? "bg-emerald-100 text-emerald-800" : "bg-sky-100 text-sky-800"}">
+                    ${isDone ? "✓ Terlaksana" : "⏳ Jadwal Bulan Ini"}
+                  </span>
+                </div>
+                <div class="text-xs text-slate-600 mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+                  <span>👤 ${escapeHtml(p.Penanggungjawab)}</span>
+                  <span>📍 ${escapeHtml(p.Tempat)}</span>
+                  <span class="font-semibold text-blue-900">💰 ${formatRupiah(p.Nominal_Anggaran)}</span>
+                </div>
+              </div>
+              ${isAdmin ? `
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-sky-200 cursor-pointer shrink-0">
+                  <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleProkerStatus('${p.ID_Proker}', this.checked)" class="w-4 h-4 accent-emerald-600 rounded" />
+                  <span class="text-[11px] font-bold text-slate-700">${isDone ? "Selesai" : "Tandai Selesai"}</span>
+                </label>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+
+      const containerTertunda = document.getElementById("listTimelineTertunda");
+      if (!tertundaList.length) {
+        containerTertunda.innerHTML = `
+          <div class="rounded-xl border border-dashed border-emerald-300 bg-emerald-50/50 p-5 text-center text-xs font-semibold text-emerald-800">
+            ✅ Tidak ada tunggakan program kerja dari bulan sebelum ${escapeHtml(selectedMonth)}.
+          </div>
+        `;
+      } else {
+        containerTertunda.innerHTML = tertundaList.map(p => `
+          <div class="rounded-xl border border-amber-200 bg-white p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[10px] font-extrabold uppercase">
+                  Jadwal: ${escapeHtml(p.Waktu_Bulan)}
+                </span>
+                <span class="font-bold text-sm text-slate-900">${escapeHtml(p.Nama_Kegiatan)}</span>
+              </div>
+              <div class="text-xs text-slate-600 mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+                <span>👤 ${escapeHtml(p.Penanggungjawab)}</span>
+                <span>📍 ${escapeHtml(p.Tempat)}</span>
+                <span class="font-semibold text-amber-800">💰 ${formatRupiah(p.Nominal_Anggaran)}</span>
+              </div>
+            </div>
+            ${isAdmin ? `
+              <button onclick="toggleProkerStatus('${p.ID_Proker}', true)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm transition shrink-0">
+                ✓ Tandai Terlaksana
+              </button>
+            ` : `
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold shrink-0">Belum Terlaksana</span>
+            `}
+          </div>
+        `).join("");
+      }
+    }
+
     function renderProker() {
       const tbody = document.getElementById("tableProkerBody");
       const isAdmin = state.role === "Admin";
@@ -1563,6 +1817,8 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       document.getElementById("inputProkerNama").value = "";
       document.getElementById("inputProkerTempat").value = "";
       document.getElementById("inputProkerAnggaran").value = "";
+      document.getElementById("inputProkerTerpakai").value = "0";
+      document.getElementById("inputProkerBulan").value = BULAN_OPTIONS[new Date().getMonth()];
       document.getElementById("inputProkerTerlaksana").checked = false;
       document.getElementById("modalProker").classList.remove("hidden");
     }
@@ -1576,7 +1832,8 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       document.getElementById("inputProkerPJ").value = p.Penanggungjawab;
       document.getElementById("inputProkerTempat").value = p.Tempat;
       document.getElementById("inputProkerBulan").value = p.Waktu_Bulan;
-      document.getElementById("inputProkerAnggaran").value = p.Nominal_Anggaran;
+      document.getElementById("inputProkerAnggaran").value = toSafeNumber(p.Nominal_Anggaran);
+      document.getElementById("inputProkerTerpakai").value = toSafeNumber(p.Anggaran_Terpakai);
       document.getElementById("inputProkerTerlaksana").checked = String(p.Terlaksana).toUpperCase() === "TRUE";
       document.getElementById("modalProker").classList.remove("hidden");
     }
@@ -1590,8 +1847,9 @@ _Dikirim melalui Sistem Terpadu PPG_`;
         Penanggungjawab: document.getElementById("inputProkerPJ").value,
         Tempat: document.getElementById("inputProkerTempat").value.trim(),
         Waktu_Bulan: document.getElementById("inputProkerBulan").value,
-        Nominal_Anggaran: Number(document.getElementById("inputProkerAnggaran").value || 0),
-        Terlaksana: document.getElementById("inputProkerTerlaksana").checked ? "TRUE" : "FALSE"
+        Nominal_Anggaran: toSafeNumber(document.getElementById("inputProkerAnggaran").value),
+        Terlaksana: document.getElementById("inputProkerTerlaksana").checked ? "TRUE" : "FALSE",
+        Anggaran_Terpakai: toSafeNumber(document.getElementById("inputProkerTerpakai").value)
       };
 
       if (id) {
@@ -1603,6 +1861,7 @@ _Dikirim melalui Sistem Terpadu PPG_`;
 
       persistLocal();
       closeModal("modalProker");
+      renderTimelineProker();
       renderProker();
       renderKeuangan();
       showToast("Program kerja disimpan");
@@ -1613,7 +1872,11 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       const p = state.proker.find(x => x.ID_Proker === id);
       if (!p) return;
       p.Terlaksana = isChecked ? "TRUE" : "FALSE";
+      if (p.Anggaran_Terpakai === undefined || p.Anggaran_Terpakai === "") {
+        p.Anggaran_Terpakai = 0;
+      }
       persistLocal();
+      renderTimelineProker();
       renderProker();
       renderKeuangan();
       showToast(isChecked ? "Kegiatan ditandai terlaksana" : "Status kegiatan diubah ke belum terlaksana");
@@ -1624,19 +1887,89 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       if (!confirm("Hapus program kerja ini?")) return;
       state.proker = state.proker.filter(x => x.ID_Proker !== id);
       persistLocal();
+      renderTimelineProker();
       renderProker();
       renderKeuangan();
       showToast("Program kerja dihapus");
       if (state.gasUrl) await apiPost({ action: "deleteProker", id });
     }
 
-    // ==================== TAB 3: LAPORAN KEUANGAN ====================
+    // ==================== TAB 3: LAPORAN KEUANGAN & REALISASI ====================
+    function openRealisasiModal(id) {
+      const p = state.proker.find(x => x.ID_Proker === id);
+      if (!p) return;
+      const dibutuhkan = toSafeNumber(p.Nominal_Anggaran);
+      const terpakai = toSafeNumber(p.Anggaran_Terpakai);
+
+      document.getElementById("realisasiProkerId").value = p.ID_Proker;
+      document.getElementById("realisasiNamaKegiatan").textContent = p.Nama_Kegiatan;
+      document.getElementById("realisasiMeta").textContent = `${p.Penanggungjawab} • Bulan ${p.Waktu_Bulan} • ${p.Tempat}`;
+      document.getElementById("realisasiAnggaranDibutuhkanRaw").value = dibutuhkan;
+      document.getElementById("realisasiAnggaranDibutuhkanText").textContent = formatRupiah(dibutuhkan);
+      document.getElementById("inputRealisasiTerpakai").value = terpakai;
+      document.getElementById("inputRealisasiTerlaksana").checked = String(p.Terlaksana).toUpperCase() === "TRUE";
+
+      updateRealisasiPreview();
+      document.getElementById("modalRealisasiAnggaran").classList.remove("hidden");
+      setTimeout(() => document.getElementById("inputRealisasiTerpakai").focus(), 100);
+    }
+
+    function fillFullBudgetRealisasi() {
+      const dibutuhkan = toSafeNumber(document.getElementById("realisasiAnggaranDibutuhkanRaw").value);
+      document.getElementById("inputRealisasiTerpakai").value = dibutuhkan;
+      updateRealisasiPreview();
+    }
+
+    function updateRealisasiPreview() {
+      const dibutuhkan = toSafeNumber(document.getElementById("realisasiAnggaranDibutuhkanRaw").value);
+      const terpakai = toSafeNumber(document.getElementById("inputRealisasiTerpakai").value);
+      const sisa = dibutuhkan - terpakai;
+
+      const box = document.getElementById("boxPreviewSisa");
+      const elText = document.getElementById("previewSisaAnggaran");
+
+      if (sisa < 0) {
+        box.className = "p-3 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between";
+        elText.className = "text-sm font-extrabold text-rose-700";
+        elText.textContent = `${formatRupiah(sisa)} (Melebihi anggaran)`;
+      } else {
+        box.className = "p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between";
+        elText.className = "text-sm font-extrabold text-emerald-900";
+        elText.textContent = formatRupiah(sisa);
+      }
+    }
+
+    async function saveRealisasiForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("realisasiProkerId").value;
+      const p = state.proker.find(x => x.ID_Proker === id);
+      if (!p) return;
+
+      const terpakai = toSafeNumber(document.getElementById("inputRealisasiTerpakai").value);
+      const isDone = document.getElementById("inputRealisasiTerlaksana").checked;
+
+      p.Anggaran_Terpakai = terpakai;
+      p.Terlaksana = isDone ? "TRUE" : "FALSE";
+
+      persistLocal();
+      closeModal("modalRealisasiAnggaran");
+      renderTimelineProker();
+      renderProker();
+      renderKeuangan();
+      showToast("✅ Realisasi anggaran kegiatan disimpan!");
+
+      if (state.gasUrl) {
+        await apiPost({ action: "saveProker", data: { ...p, Terlaksana: isDone } });
+      }
+    }
+
     function renderKeuangan() {
-      const totalPemasukan = state.pemasukan.reduce((sum, m) => sum + Number(m.Nominal || 0), 0);
-      const totalDibutuhkan = state.proker.reduce((sum, p) => sum + Number(p.Nominal_Anggaran || 0), 0);
-      const totalTerpakai = state.proker
-        .filter(p => String(p.Terlaksana).toUpperCase() === "TRUE")
-        .reduce((sum, p) => sum + Number(p.Nominal_Anggaran || 0), 0);
+      const isAdmin = state.role === "Admin";
+
+      const totalPemasukan = state.pemasukan.reduce((sum, m) => sum + toSafeNumber(m.Nominal), 0);
+      const totalDibutuhkan = state.proker.reduce((sum, p) => sum + toSafeNumber(p.Nominal_Anggaran), 0);
+      const totalTerpakai = state.proker.reduce((sum, p) => sum + toSafeNumber(p.Anggaran_Terpakai), 0);
+      const totalSisaKegiatan = totalDibutuhkan - totalTerpakai;
 
       const saldoAktual = totalPemasukan - totalTerpakai;
       const persenSerapan = totalDibutuhkan > 0 ? Math.round((totalTerpakai / totalDibutuhkan) * 100) : 0;
@@ -1652,35 +1985,16 @@ _Dikirim melalui Sistem Terpadu PPG_`;
           ? `Surplus rencana: +${formatRupiah(selisihRencana)}`
           : `Kekurangan dari rencana: ${formatRupiah(selisihRencana)}`;
 
-      const tbodyProker = document.getElementById("tableKeuanganProkerBody");
-      if (!state.proker.length) {
-        tbodyProker.innerHTML = `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-500 text-xs">Belum ada rincian anggaran dari Program Kerja.</td></tr>`;
-      } else {
-        tbodyProker.innerHTML = state.proker.map(p => {
-          const isDone = String(p.Terlaksana).toUpperCase() === "TRUE";
-          const dibutuhkan = Number(p.Nominal_Anggaran || 0);
-          const terpakai = isDone ? dibutuhkan : 0;
-          return `
-            <tr class="hover:bg-sky-50/60">
-              <td class="px-4 py-2.5 font-bold text-slate-900">${escapeHtml(p.Nama_Kegiatan)}</td>
-              <td class="px-4 py-2.5 text-xs text-slate-600">${escapeHtml(p.Penanggungjawab)}</td>
-              <td class="px-4 py-2.5 text-xs">${escapeHtml(p.Waktu_Bulan)}</td>
-              <td class="px-4 py-2.5 text-right font-semibold">${formatRupiah(dibutuhkan)}</td>
-              <td class="px-4 py-2.5 text-right font-bold ${isDone ? "text-amber-700" : "text-slate-400"}">${formatRupiah(terpakai)}</td>
-              <td class="px-4 py-2.5 text-center">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isDone ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}">
-                  ${isDone ? "Terpakai (Terlaksana)" : "Rencana"}
-                </span>
-              </td>
-            </tr>
-          `;
-        }).join("");
-      }
+      const elTotalSisa = document.getElementById("finTotalSisaKegiatan");
+      elTotalSisa.textContent = formatRupiah(totalSisaKegiatan);
+      elTotalSisa.className = `text-sm font-extrabold ${totalSisaKegiatan < 0 ? "text-rose-700" : "text-emerald-700"}`;
 
+      // Tabel Pemasukan (Paling Atas di Tab Keuangan)
       const tbodyMasuk = document.getElementById("tablePemasukanBody");
-      const isAdmin = state.role === "Admin";
+      const tfootMasuk = document.getElementById("tablePemasukanFoot");
       if (!state.pemasukan.length) {
         tbodyMasuk.innerHTML = `<tr><td colspan="${isAdmin ? 6 : 5}" class="px-4 py-6 text-center text-slate-500 text-xs">Belum ada pemasukan bulanan tercatat.</td></tr>`;
+        tfootMasuk.innerHTML = "";
       } else {
         tbodyMasuk.innerHTML = state.pemasukan.map(m => `
           <tr class="hover:bg-sky-50/60">
@@ -1696,12 +2010,72 @@ _Dikirim melalui Sistem Terpadu PPG_`;
             </td>` : ""}
           </tr>
         `).join("");
+        tfootMasuk.innerHTML = `
+          <tr>
+            <td colspan="4" class="px-4 py-3 text-right uppercase">Total Pemasukan Kas</td>
+            <td class="px-4 py-3 text-right text-sm text-emerald-800">${formatRupiah(totalPemasukan)}</td>
+            ${isAdmin ? `<td></td>` : ""}
+          </tr>
+        `;
+      }
+
+      // Tabel Rincian Penggunaan & Sisa Anggaran Masing-masing Kegiatan
+      const tbodyProker = document.getElementById("tableKeuanganProkerBody");
+      const tfootProker = document.getElementById("tableKeuanganProkerFoot");
+      if (!state.proker.length) {
+        tbodyProker.innerHTML = `<tr><td colspan="${isAdmin ? 8 : 7}" class="px-4 py-6 text-center text-slate-500 text-xs">Belum ada rincian anggaran dari Program Kerja.</td></tr>`;
+        tfootProker.innerHTML = "";
+      } else {
+        tbodyProker.innerHTML = state.proker.map(p => {
+          const isDone = String(p.Terlaksana).toUpperCase() === "TRUE";
+          const dibutuhkan = toSafeNumber(p.Nominal_Anggaran);
+          const terpakai = toSafeNumber(p.Anggaran_Terpakai);
+          const sisa = dibutuhkan - terpakai;
+          const sisaColor = sisa < 0 ? "text-rose-700" : (sisa === 0 && terpakai > 0 ? "text-slate-600" : "text-emerald-700");
+
+          return `
+            <tr class="hover:bg-sky-50/60">
+              <td class="px-4 py-2.5 font-bold text-slate-900">${escapeHtml(p.Nama_Kegiatan)}</td>
+              <td class="px-4 py-2.5 text-xs text-slate-600">${escapeHtml(p.Penanggungjawab)}</td>
+              <td class="px-4 py-2.5 text-xs font-semibold">${escapeHtml(p.Waktu_Bulan)}</td>
+              <td class="px-4 py-2.5 text-right font-semibold text-slate-800">${formatRupiah(dibutuhkan)}</td>
+              <td class="px-4 py-2.5 text-right font-bold ${terpakai > 0 ? "text-amber-700" : "text-slate-400"}">${formatRupiah(terpakai)}</td>
+              <td class="px-4 py-2.5 text-right font-extrabold ${sisaColor}">
+                ${formatRupiah(sisa)}
+                ${sisa < 0 ? `<div class="text-[10px] font-bold text-rose-600">Melebihi anggaran</div>` : ""}
+              </td>
+              <td class="px-4 py-2.5 text-center">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isDone ? "bg-emerald-100 text-emerald-800" : (terpakai > 0 ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-600")}">
+                  ${isDone ? "Terlaksana" : (terpakai > 0 ? "Berjalan" : "Rencana")}
+                </span>
+              </td>
+              ${isAdmin ? `
+              <td class="px-4 py-2.5 text-center whitespace-nowrap">
+                <button onclick="openRealisasiModal('${p.ID_Proker}')" class="px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">
+                  ✏️ Isi Terpakai
+                </button>
+              </td>` : ""}
+            </tr>
+          `;
+        }).join("");
+
+        tfootProker.innerHTML = `
+          <tr>
+            <td colspan="3" class="px-4 py-3 text-right uppercase">Total Keseluruhan</td>
+            <td class="px-4 py-3 text-right text-sm text-sky-900">${formatRupiah(totalDibutuhkan)}</td>
+            <td class="px-4 py-3 text-right text-sm text-amber-800">${formatRupiah(totalTerpakai)}</td>
+            <td class="px-4 py-3 text-right text-sm ${totalSisaKegiatan < 0 ? "text-rose-700" : "text-emerald-800"}">${formatRupiah(totalSisaKegiatan)}</td>
+            <td colspan="${isAdmin ? 2 : 1}"></td>
+          </tr>
+        `;
       }
     }
 
     function openPemasukanModal() {
       document.getElementById("modalPemasukanTitle").textContent = "Tambah Pemasukan Bulanan";
       document.getElementById("editPemasukanId").value = "";
+      document.getElementById("inputPemasukanBulan").value = BULAN_OPTIONS[new Date().getMonth()];
+      document.getElementById("inputPemasukanTanggal").valueAsDate = new Date();
       document.getElementById("inputPemasukanSumber").value = "";
       document.getElementById("inputPemasukanKet").value = "";
       document.getElementById("inputPemasukanNominal").value = "";
@@ -1717,7 +2091,7 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       document.getElementById("inputPemasukanTanggal").value = formatDateStr(m.Tanggal);
       document.getElementById("inputPemasukanSumber").value = m.Sumber_Pemasukan;
       document.getElementById("inputPemasukanKet").value = m.Keterangan;
-      document.getElementById("inputPemasukanNominal").value = m.Nominal;
+      document.getElementById("inputPemasukanNominal").value = toSafeNumber(m.Nominal);
       document.getElementById("modalPemasukan").classList.remove("hidden");
     }
 
@@ -1730,7 +2104,7 @@ _Dikirim melalui Sistem Terpadu PPG_`;
         Tanggal: document.getElementById("inputPemasukanTanggal").value,
         Sumber_Pemasukan: document.getElementById("inputPemasukanSumber").value.trim(),
         Keterangan: document.getElementById("inputPemasukanKet").value.trim(),
-        Nominal: Number(document.getElementById("inputPemasukanNominal").value || 0)
+        Nominal: toSafeNumber(document.getElementById("inputPemasukanNominal").value)
       };
 
       if (id) {
@@ -1784,7 +2158,9 @@ _Dikirim melalui Sistem Terpadu PPG_`;
     }
 
     function formatRupiah(angka) {
-      return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+      const n = toSafeNumber(angka);
+      const prefix = n < 0 ? "-Rp " : "Rp ";
+      return prefix + Math.abs(n).toLocaleString("id-ID");
     }
 
     function formatDateStr(val) {
