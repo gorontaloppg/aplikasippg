@@ -184,14 +184,16 @@
 
         <div class="flex flex-wrap items-center gap-2.5">
           <button onclick="toggleGasModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/20 transition" title="Status Koneksi Database">
-            <span id="syncStatusDot" class="inline-block w-2 h-2 rounded-full bg-amber-300 mr-1"></span>
-            <span id="syncStatusText">Offline (Lokal)</span>
+            <span id="syncStatusDot" class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1"></span>
+            <span id="syncStatusText">Online (Spreadsheet)</span>
+          </button>
+          <button onclick="refreshFromServer()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition" title="Muat ulang data terbaru dari Spreadsheet">
+            🔄 Refresh
           </button>
           <div class="text-right hidden md:block px-1">
             <div id="navUserName" class="text-xs font-bold">Ketua PPG</div>
             <div id="navUserRole" class="text-[11px] text-sky-200">Role: Admin</div>
           </div>
-          <!-- Tombol Ganti Password -->
           <button onclick="openChangePassModal()" class="px-3 py-2 rounded-xl bg-sky-500/30 hover:bg-sky-400/40 border border-sky-300/40 text-xs font-bold transition flex items-center gap-1">
             🔑 Ganti Password
           </button>
@@ -623,19 +625,22 @@
   <div id="modalGasUrl" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-sky-200 shadow-2xl">
       <h3 class="text-lg font-extrabold text-blue-950 mb-2">Koneksi WebApp Google Spreadsheet</h3>
-      <p class="text-xs text-slate-600 mb-4">Tempel URL hasil Deploy WebApp dari Google Apps Script agar seluruh data, urutan pengurus, perubahan password, dan PDF langsung sinkron.</p>
+      <p class="text-xs text-slate-600 mb-4">URL server Google Apps Script sudah tertanam permanen. Ubah hanya jika Anda membuat deployment baru.</p>
       <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm mb-4" />
-      <div class="flex justify-end gap-2">
-        <button onclick="closeModal('modalGasUrl')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Tutup</button>
-        <button onclick="saveGasUrl()" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Simpan & Sinkronkan</button>
+      <div class="flex justify-between items-center gap-2">
+        <button onclick="resetGasUrl()" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold">Reset ke URL Bawaan</button>
+        <div class="flex gap-2">
+          <button onclick="closeModal('modalGasUrl')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Tutup</button>
+          <button onclick="saveGasUrl()" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Simpan & Sinkronkan</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // TEMPEL PERMANEN URL WEB APP GOOGLE APPS SCRIPT DI SINI UNTUK PRODUKSI:
-    const DEFAULT_GAS_URL = "";
+    // URL WEB APP GOOGLE APPS SCRIPT PERMANEN (TERKONEKSI SPREADSHEET)
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbz1J5fR-fuA71Nocbe3O0xCo27vm_YXGNPCJrmwTrK75oQBqe_cNIWmqZCIQL8ESvDg/exec";
 
     const DEFAULT_ACCOUNTS = [
       { username: "ketua", password: "ketua2026", role: "Admin", nama: "Ketua PPG" },
@@ -787,7 +792,6 @@
           }
         }
 
-        // Validasi Offline/Lokal
         const matched = state.accounts.find(
           acc => acc.role === state.role && acc.username.toLowerCase() === username && acc.password === password
         );
@@ -798,7 +802,7 @@
           errBox.classList.remove("hidden");
         }
       } catch (err) {
-        errBox.textContent = "Gagal menghubungi server Spreadsheet. Periksa koneksi atau URL WebApp.";
+        errBox.textContent = "Gagal menghubungi server Spreadsheet. Periksa koneksi internet atau akses WebApp (Who has access: Anyone).";
         errBox.classList.remove("hidden");
       } finally {
         btn.disabled = false;
@@ -862,7 +866,6 @@
           localStorage.setItem("ppg_accounts_prod", JSON.stringify(state.accounts));
         }
 
-        // Sinkronkan juga ke cache lokal
         const localAcc = state.accounts.find(a => a.username.toLowerCase() === state.user.username.toLowerCase());
         if (localAcc) {
           localAcc.password = newPassword;
@@ -880,7 +883,7 @@
       }
     }
 
-    function enterApp(user) {
+    async function enterApp(user) {
       state.user = user;
       state.role = user.role;
       document.getElementById("loginSection").classList.add("hidden");
@@ -900,6 +903,7 @@
 
       renderAll();
       showToast(`Selamat datang, ${user.nama}!`);
+      await loadInitialData();
     }
 
     function logout() {
@@ -922,10 +926,14 @@
     }
 
     // ==================== SINKRONISASI DATA ====================
+    async function refreshFromServer() {
+      showToast("Memuat data terbaru dari Spreadsheet...");
+      await loadInitialData();
+      showToast("✅ Data berhasil disinkronkan!");
+    }
+
     async function loadInitialData() {
       if (state.gasUrl) {
-        document.getElementById("syncStatusDot").className = "inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1";
-        document.getElementById("syncStatusText").textContent = "Online (Spreadsheet)";
         try {
           const res = await fetch(state.gasUrl);
           const json = await res.json();
@@ -935,11 +943,16 @@
             state.notulensi = json.notulensi || [];
             state.proker = json.proker || [];
             state.pemasukan = json.pemasukan || [];
+            persistLocal();
+            document.getElementById("syncStatusDot").className = "inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1";
+            document.getElementById("syncStatusText").textContent = "Online (Spreadsheet)";
             renderAll();
             return;
           }
         } catch (e) {
           console.error("Gagal memuat dari GAS:", e);
+          document.getElementById("syncStatusDot").className = "inline-block w-2 h-2 rounded-full bg-rose-400 mr-1";
+          document.getElementById("syncStatusText").textContent = "Gagal Sinkron";
         }
       } else {
         document.getElementById("syncStatusDot").className = "inline-block w-2 h-2 rounded-full bg-amber-300 mr-1";
@@ -954,26 +967,6 @@
         state.notulensi = parsed.notulensi || [];
         state.proker = parsed.proker || [];
         state.pemasukan = parsed.pemasukan || [];
-      } else {
-        state.pengurus = [
-          { ID_Pengurus: "PGR-01", Nama_Pengurus: "H. Ahmad Fauzi", Desa: "Desa Pusat", Kelompok: "Kelompok 1", Dapukan: "Ketua", Kategori: "Pengurus Harian" },
-          { ID_Pengurus: "PGR-02", Nama_Pengurus: "H. Abdul Rahman", Desa: "Desa Utara", Kelompok: "Kelompok 2", Dapukan: "Wakil Ketua", Kategori: "Pengurus Harian" },
-          { ID_Pengurus: "PGR-03", Nama_Pengurus: "Budi Santoso", Desa: "Desa Timur", Kelompok: "Kelompok 2", Dapukan: "Sekretaris", Kategori: "Pengurus Harian" },
-          { ID_Pengurus: "PGR-04", Nama_Pengurus: "Hendra Wijaya", Desa: "Desa Barat", Kelompok: "Kelompok 1", Dapukan: "Bendahara", Kategori: "Pengurus Harian" },
-          { ID_Pengurus: "PGR-05", Nama_Pengurus: "Ust. Rahmat Hidayat", Desa: "Desa Barat", Kelompok: "Kelompok 1", Dapukan: "Bidang kurikulum", Kategori: "Bidang-bidang" },
-          { ID_Pengurus: "PGR-06", Nama_Pengurus: "Ust. Ridwan Kamil", Desa: "Desa Pusat", Kelompok: "Kelompok 3", Dapukan: "Bidang tendik", Kategori: "Bidang-bidang" },
-          { ID_Pengurus: "PGR-07", Nama_Pengurus: "Ust. Salman Al-Farisi", Desa: "Desa Timur", Kelompok: "Kelompok 1", Dapukan: "Bidang tahfidzul Quran", Kategori: "Bidang-bidang" },
-          { ID_Pengurus: "PGR-08", Nama_Pengurus: "Dedi Kurniawan", Desa: "Desa Selatan", Kelompok: "Kelompok 2", Dapukan: "Bidang kemandirian", Kategori: "Bidang-bidang" },
-          { ID_Pengurus: "PGR-09", Nama_Pengurus: "Rizky Pratama", Desa: "Desa Utara", Kelompok: "Kelompok 1", Dapukan: "Bidang olah raga dan seni", Kategori: "Bidang-bidang" },
-          { ID_Pengurus: "PGR-10", Nama_Pengurus: "Siti Aminah", Desa: "Desa Selatan", Kelompok: "Kelompok 3", Dapukan: "Bidang keputrian", Kategori: "Bidang-bidang" },
-          { ID_Pengurus: "PGR-11", Nama_Pengurus: "Fajar Nugroho", Desa: "Desa Pusat", Kelompok: "Kelompok 2", Dapukan: "Bidang kegiatan Muda-mudi", Kategori: "Bidang-bidang" },
-          { ID_Pengurus: "PGR-12", Nama_Pengurus: "Slamet Riyadi", Desa: "Desa Timur", Kelompok: "Kelompok 3", Dapukan: "Bidang sarana dan prasarana", Kategori: "Bidang-bidang" },
-          { ID_Pengurus: "PGR-13", Nama_Pengurus: "H. Bambang Sutrisno", Desa: "Desa Barat", Kelompok: "Kelompok 2", Dapukan: "Bidang penggalangan dana", Kategori: "Bidang-bidang" },
-          { ID_Pengurus: "PGR-14", Nama_Pengurus: "Dra. Nurul Hidayah", Desa: "Desa Selatan", Kelompok: "Kelompok 1", Dapukan: "Bidang BK (Bimbingan Konseling)", Kategori: "Bidang-bidang" }
-        ];
-        state.proker = [];
-        state.pemasukan = [];
-        persistLocal();
       }
       renderAll();
     }
@@ -1013,6 +1006,11 @@
       const isAdmin = state.role === "Admin";
       const total = state.pengurus.length;
 
+      if (!total) {
+        tbody.innerHTML = `<tr><td colspan="${isAdmin ? 8 : 6}" class="px-4 py-6 text-center text-slate-500 text-xs">Belum ada data pengurus.</td></tr>`;
+        return;
+      }
+
       tbody.innerHTML = state.pengurus.map((p, idx) => `
         <tr
           class="hover:bg-sky-50/70 transition-colors"
@@ -1041,7 +1039,6 @@
       `).join("");
     }
 
-    // Geser Urutan menggunakan Tombol Naik / Turun
     async function movePengurus(index, direction) {
       const targetIndex = index + direction;
       if (targetIndex < 0 || targetIndex >= state.pengurus.length) return;
@@ -1054,7 +1051,6 @@
       await finalizeReorder(currentAbsensi);
     }
 
-    // Geser Urutan menggunakan Drag & Drop
     function onDragStartPengurus(e, index) {
       dragStartIndex = index;
       e.dataTransfer.effectAllowed = "move";
@@ -1083,9 +1079,10 @@
       persistLocal();
       renderPengurus();
       renderAbsensiInput(currentAbsensi);
-      showToast("Urutan pengurus diperbarui");
+      showToast("Menyimpan urutan pengurus...");
       if (state.gasUrl) {
         await apiPost({ action: "reorderPengurus", data: state.pengurus });
+        showToast("✅ Urutan pengurus tersimpan di Spreadsheet");
       }
     }
 
@@ -1276,7 +1273,7 @@
 
         persistLocal();
         renderRiwayatMusyawarah();
-        showToast("✅ Data Musyawarah berhasil disimpan!");
+        showToast("✅ Data Musyawarah & PDF berhasil disimpan!");
 
         if (sendToWa) {
           openWhatsAppReport(tanggal, agenda, absensiList, laporanBidang, hasilPembahasan, pdfUrl);
@@ -1319,7 +1316,7 @@ ${ringkasanBidang}
 ${hasil || "-"}
 
 📄 *DOKUMEN RESMI (PDF)*
-${pdfUrl !== "#" ? pdfUrl : "(Hubungkan URL Apps Script untuk tautan PDF otomatis)"}
+${pdfUrl !== "#" ? pdfUrl : "(PDF belum tersedia)"}
 ━━━━━━━━━━━━━━━━━━━━━━
 _Dikirim otomatis melalui Sistem Terpadu PPG_`;
 
@@ -1330,7 +1327,7 @@ _Dikirim otomatis melalui Sistem Terpadu PPG_`;
       const tbody = document.getElementById("tableRiwayatMusyawarah");
       const isAdmin = state.role === "Admin";
       if (!state.notulensi.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-slate-500 text-xs">Belum ada riwayat musyawarah tersimpan.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${isAdmin ? 5 : 4}" class="px-4 py-6 text-center text-slate-500 text-xs">Belum ada riwayat musyawarah tersimpan.</td></tr>`;
         return;
       }
       tbody.innerHTML = state.notulensi.map(n => `
@@ -1633,6 +1630,15 @@ _Dikirim otomatis melalui Sistem Terpadu PPG_`;
       localStorage.setItem("ppg_gas_url", state.gasUrl);
       closeModal("modalGasUrl");
       showToast("Menyinkronkan data dengan Spreadsheet...");
+      loadInitialData();
+    }
+
+    function resetGasUrl() {
+      localStorage.removeItem("ppg_gas_url");
+      state.gasUrl = DEFAULT_GAS_URL;
+      document.getElementById("gasUrlInput").value = DEFAULT_GAS_URL;
+      closeModal("modalGasUrl");
+      showToast("URL dikembalikan ke server bawaan & disinkronkan...");
       loadInitialData();
     }
 
