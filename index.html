@@ -152,6 +152,40 @@
         </form>
       </div>
 
+      <!-- Tombol Icon Akses Aplikasi Pengisian Rapot -->
+      <div class="max-w-2xl mx-auto mt-6">
+        <div class="text-center mb-2.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/70 border border-sky-200 text-[11px] font-bold uppercase tracking-wider text-sky-900">
+            🔗 Portal Aplikasi Terhubung
+          </span>
+        </div>
+        <a
+          href="https://script.google.com/macros/s/AKfycbxo2QrshQDVbkgh0tCqg8EmuS6Wk9B5-rF-gtMb1VPM833oZjGU-VIul8pOF8ABfTV7/exec"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Buka Aplikasi Pengisian Rapot"
+          class="glass-card group rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all duration-300 hover:-translate-y-1 hover:border-indigo-400 hover:shadow-xl cursor-pointer"
+        >
+          <div class="flex items-center gap-4 text-left">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-500 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 group-hover:text-indigo-800 transition-colors">Aplikasi Pengisian Rapot</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Akses langsung portal pengisian &amp; rekap nilai rapot generus</p>
+            </div>
+          </div>
+          <span class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 group-hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-colors">
+            Buka
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </span>
+        </a>
+      </div>
+
       <!-- Pengaturan Koneksi Spreadsheet -->
       <div class="max-w-2xl mx-auto mt-6 text-center">
         <button onclick="toggleGasModal()" class="text-xs font-semibold text-sky-800/75 hover:text-sky-950 underline decoration-sky-400">
@@ -909,7 +943,6 @@
         bTimeline.innerHTML += `<option value="${b}">${b}</option>`;
       });
 
-      // Set default bulan berjalan saat ini
       const currentMonthName = BULAN_OPTIONS[new Date().getMonth()];
       bTimeline.value = currentMonthName;
       bProker.value = currentMonthName;
@@ -1692,10 +1725,8 @@ _Dikirim melalui Sistem Terpadu PPG_`;
 
       document.getElementById("labelBulanBerjalan").textContent = selectedMonth;
 
-      // 1. Program pada bulan berjalan
       const bulanIniList = state.proker.filter(p => getMonthIndex(p.Waktu_Bulan) === selectedIdx);
 
-      // 2. Program belum terlaksana dari bulan-bulan sebelumnya
       const tertundaList = state.proker
         .filter(p => {
           const mIdx = getMonthIndex(p.Waktu_Bulan);
