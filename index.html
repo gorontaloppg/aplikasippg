@@ -459,7 +459,7 @@
         </div>
       </div>
 
-      <!-- ==================== TAB 3: KEUANGAN (ESTAFET SALDO ANTAR TAHUN) ==================== -->
+      <!-- ==================== TAB 3: KEUANGAN (PEMASUKAN, PENGELUARAN & ESTAFET SALDO) ==================== -->
       <div id="tabContent-keuangan" class="hidden space-y-6">
 
         <!-- BAR FILTER TAHUN ANGGARAN (SINKRON DENGAN PROGRAM KERJA) -->
@@ -477,13 +477,43 @@
           </div>
         </div>
 
-        <!-- POSISI ATAS: INPUT & DAFTAR PEMASUKAN KEUANGAN BULANAN -->
+        <!-- 5 KARTU KALKULASI KEUANGAN OTOMATIS (DENGAN SALDO AWAL, PENGELUARAN GABUNGAN & SALDO AKHIR BERANTAI) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-indigo-500">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Saldo Awal Kas</div>
+            <div id="finSaldoAwal" class="text-xl font-extrabold text-indigo-700 mt-1">Rp 0</div>
+            <div id="finSubSaldoAwal" class="text-[11px] text-slate-500 mt-1">Dari Saldo Akhir tahun lalu</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-emerald-500">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Pemasukan Kas</div>
+            <div id="finTotalPemasukan" class="text-xl font-extrabold text-emerald-700 mt-1">Rp 0</div>
+            <div id="finSubPemasukan" class="text-[11px] text-slate-500 mt-1">Kas Tersedia: Rp 0</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-sky-500">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Rencana Proker</div>
+            <div id="finAnggaranDibutuhkan" class="text-xl font-extrabold text-sky-700 mt-1">Rp 0</div>
+            <div id="finSubDibutuhkan" class="text-[11px] text-slate-500 mt-1">Total rencana Program Kerja</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-rose-500">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Total Pengeluaran</div>
+            <div id="finAnggaranTerpakai" class="text-xl font-extrabold text-rose-700 mt-1">Rp 0</div>
+            <div id="finPersenSerapan" class="text-[10px] text-slate-600 mt-1 leading-snug">Proker: Rp 0 • Umum: Rp 0</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-blue-800 bg-gradient-to-br from-white to-sky-50">
+            <div class="text-[11px] font-bold text-blue-900 uppercase">Saldo Akhir Kas</div>
+            <div id="finSaldoAktual" class="text-xl font-extrabold text-blue-900 mt-1">Rp 0</div>
+            <div id="finSubSaldoAkhir" class="text-[11px] font-semibold text-sky-800 mt-1">→ Saldo Awal tahun depan</div>
+            <div id="finProyeksi" class="text-[10px] text-slate-500 mt-0.5">Surplus/defisit rencana</div>
+          </div>
+        </div>
+
+        <!-- BAGIAN A: PEMASUKAN KEUANGAN BULANAN -->
         <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-emerald-500">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <h2 class="text-lg font-extrabold text-blue-950">
-                  Pemasukan Keuangan Bulanan — Tahun <span id="labelTahunPemasukan" class="text-emerald-700"></span>
+                  1. Pemasukan Keuangan Bulanan — Tahun <span id="labelTahunPemasukan" class="text-emerald-700"></span>
                 </h2>
                 <span id="badgeSaldoAwalPemasukan" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-extrabold border border-indigo-200">
                   Saldo Awal: Rp 0
@@ -513,42 +543,123 @@
           </div>
         </div>
 
-        <!-- 5 KARTU KALKULASI KEUANGAN OTOMATIS (DENGAN SALDO AWAL & SALDO AKHIR BERANTAI) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-indigo-500">
-            <div class="text-[11px] font-bold text-slate-500 uppercase">Saldo Awal Kas</div>
-            <div id="finSaldoAwal" class="text-xl font-extrabold text-indigo-700 mt-1">Rp 0</div>
-            <div id="finSubSaldoAwal" class="text-[11px] text-slate-500 mt-1">Dari Saldo Akhir tahun lalu</div>
+        <!-- BAGIAN B: INPUT & DAFTAR PENGELUARAN KEUANGAN (BARU) -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-rose-500">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-blue-950">
+                2. Input &amp; Daftar Pengeluaran — Tahun <span id="labelTahunPengeluaran" class="text-rose-700"></span>
+              </h2>
+              <p class="text-xs text-slate-600 mt-0.5">Catat pengeluaran operasional, konsumsi, ATK, atau belanja lainnya — otomatis mengurangi Saldo Akhir Kas</p>
+            </div>
+            <div class="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-right">
+              <div class="text-[10px] font-bold uppercase text-rose-700">Total Pengeluaran (Input)</div>
+              <div id="finTotalPengeluaranUmum" class="text-sm font-extrabold text-rose-800">Rp 0</div>
+            </div>
           </div>
-          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-emerald-500">
-            <div class="text-[11px] font-bold text-slate-500 uppercase">Pemasukan Kas</div>
-            <div id="finTotalPemasukan" class="text-xl font-extrabold text-emerald-700 mt-1">Rp 0</div>
-            <div id="finSubPemasukan" class="text-[11px] text-slate-500 mt-1">Dana Tersedia: Rp 0</div>
+
+          <!-- Form Isian Pengeluaran Langsung (Khusus Admin) -->
+          <div class="admin-only mb-5 rounded-2xl border border-rose-200 bg-rose-50/40 p-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 id="formPengeluaranTitle" class="text-xs font-extrabold uppercase tracking-wide text-rose-900">
+                ➕ Form Isian Pengeluaran Baru
+              </h3>
+              <button
+                type="button"
+                id="btnCancelEditPengeluaran"
+                onclick="resetPengeluaranForm()"
+                class="hidden px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-bold transition"
+              >
+                ✕ Batal Edit
+              </button>
+            </div>
+
+            <form onsubmit="savePengeluaranForm(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+              <input type="hidden" id="editPengeluaranId" />
+
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Tanggal</label>
+                <input
+                  type="date"
+                  id="inputPengeluaranTanggal"
+                  required
+                  class="w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white text-xs font-semibold focus:ring-2 focus:ring-rose-500 outline-none"
+                />
+              </div>
+
+              <div class="lg:col-span-4">
+                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Keterangan Pengeluaran</label>
+                <input
+                  type="text"
+                  id="inputPengeluaranKet"
+                  required
+                  placeholder="Contoh: Konsumsi musyawarah, ATK, cetak banner..."
+                  class="w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white text-xs focus:ring-2 focus:ring-rose-500 outline-none"
+                />
+              </div>
+
+              <div class="lg:col-span-3">
+                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Penerima Anggaran</label>
+                <input
+                  type="text"
+                  id="inputPengeluaranPenerima"
+                  list="listPenerimaSaran"
+                  required
+                  placeholder="Nama penerima / bidang..."
+                  class="w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white text-xs focus:ring-2 focus:ring-rose-500 outline-none"
+                />
+                <datalist id="listPenerimaSaran"></datalist>
+              </div>
+
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Total Anggaran (Rp)</label>
+                <input
+                  type="number"
+                  id="inputPengeluaranTotal"
+                  min="0"
+                  required
+                  placeholder="0"
+                  class="w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white text-xs font-bold focus:ring-2 focus:ring-rose-500 outline-none"
+                />
+              </div>
+
+              <div class="lg:col-span-1">
+                <button
+                  type="submit"
+                  id="btnSubmitPengeluaran"
+                  class="w-full py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow transition whitespace-nowrap"
+                >
+                  Simpan
+                </button>
+              </div>
+            </form>
           </div>
-          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-sky-500">
-            <div class="text-[11px] font-bold text-slate-500 uppercase">Anggaran Dibutuhkan</div>
-            <div id="finAnggaranDibutuhkan" class="text-xl font-extrabold text-sky-700 mt-1">Rp 0</div>
-            <div id="finSubDibutuhkan" class="text-[11px] text-slate-500 mt-1">Rencana Program Kerja</div>
-          </div>
-          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-amber-500">
-            <div class="text-[11px] font-bold text-slate-500 uppercase">Anggaran Terpakai</div>
-            <div id="finAnggaranTerpakai" class="text-xl font-extrabold text-amber-700 mt-1">Rp 0</div>
-            <div id="finPersenSerapan" class="text-[11px] text-slate-500 mt-1">0% terserap dari rencana</div>
-          </div>
-          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-blue-800 bg-gradient-to-br from-white to-sky-50">
-            <div class="text-[11px] font-bold text-blue-900 uppercase">Saldo Akhir Kas</div>
-            <div id="finSaldoAktual" class="text-xl font-extrabold text-blue-900 mt-1">Rp 0</div>
-            <div id="finSubSaldoAkhir" class="text-[11px] font-semibold text-sky-800 mt-1">→ Saldo Awal tahun depan</div>
-            <div id="finProyeksi" class="text-[10px] text-slate-500 mt-0.5">Surplus/defisit rencana</div>
+
+          <!-- Tabel Daftar Pengeluaran -->
+          <div class="overflow-x-auto rounded-xl border border-rose-200">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-rose-600 text-white text-xs uppercase">
+                <tr>
+                  <th class="px-3 py-3 text-center w-12">No</th>
+                  <th class="px-4 py-3">Tanggal</th>
+                  <th class="px-4 py-3">Keterangan Pengeluaran</th>
+                  <th class="px-4 py-3">Penerima Anggaran</th>
+                  <th class="px-4 py-3 text-right">Total Anggaran</th>
+                  <th class="px-4 py-3 admin-only text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tablePengeluaranBody" class="divide-y divide-rose-100 bg-white"></tbody>
+              <tfoot id="tablePengeluaranFoot" class="bg-rose-50/80 font-extrabold text-rose-900 text-xs"></tfoot>
+            </table>
           </div>
         </div>
 
-        <!-- RINCIAN PENGGUNAAN & SISA ANGGARAN MASING-MASING KEGIATAN -->
+        <!-- BAGIAN C: RINCIAN PENGGUNAAN & SISA ANGGARAN MASING-MASING KEGIATAN PROKER -->
         <div class="glass-card rounded-2xl p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h2 class="text-lg font-extrabold text-blue-950 mb-0.5">
-                Realisasi & Sisa Anggaran Kegiatan — Tahun <span id="labelTahunKeuanganProker" class="text-sky-700"></span>
+                3. Realisasi &amp; Sisa Anggaran Kegiatan Proker — Tahun <span id="labelTahunKeuanganProker" class="text-sky-700"></span>
               </h2>
               <p class="text-xs text-slate-600">
                 Otomatis sinkron dengan Tab 2 (Program Kerja).
@@ -935,15 +1046,18 @@
       absensi: [],
       notulensi: [],
       proker: [],
-      pemasukan: []
+      pemasukan: [],
+      pengeluaran: []
     };
 
     document.addEventListener("DOMContentLoaded", () => {
       populateDropdowns();
       populateYearDropdowns();
+      populatePenerimaSaran();
       renderBidangInputs();
       document.getElementById("musyawarahTanggal").valueAsDate = new Date();
       document.getElementById("inputPemasukanTanggal").valueAsDate = new Date();
+      document.getElementById("inputPengeluaranTanggal").valueAsDate = new Date();
       loadInitialData();
     });
 
@@ -998,6 +1112,36 @@
       return CURRENT_YEAR;
     }
 
+    function getPengeluaranYear(k) {
+      const y = toSafeNumber(k && k.Tahun);
+      if (y >= 2000 && y <= 2100) return y;
+      if (k && k.Tanggal) {
+        const match = String(k.Tanggal).match(/^(\d{4})/);
+        if (match) return Number(match[1]);
+      }
+      return CURRENT_YEAR;
+    }
+
+    function extractMonthNameFromDate(dateStr) {
+      if (!dateStr) return BULAN_OPTIONS[new Date().getMonth()];
+      const parts = String(dateStr).split("-");
+      if (parts.length >= 2) {
+        const mIdx = Number(parts[1]) - 1;
+        if (mIdx >= 0 && mIdx < 12) return BULAN_OPTIONS[mIdx];
+      }
+      return BULAN_OPTIONS[new Date().getMonth()];
+    }
+
+    function extractYearFromDate(dateStr) {
+      if (!dateStr) return state.selectedYear;
+      const match = String(dateStr).match(/^(\d{4})/);
+      if (match) {
+        const y = Number(match[1]);
+        if (y >= 2000 && y <= 2100) return y;
+      }
+      return state.selectedYear;
+    }
+
     function togglePassVisibility(inputId, btn) {
       const el = document.getElementById(inputId);
       if (el.type === "password") {
@@ -1032,6 +1176,16 @@
       bMasuk.value = currentMonthName;
     }
 
+    function populatePenerimaSaran() {
+      const dl = document.getElementById("listPenerimaSaran");
+      if (!dl) return;
+      const saranSet = new Set(DAPUKAN_OPTIONS);
+      state.pengurus.forEach(p => {
+        if (p.Nama_Pengurus) saranSet.add(`${p.Nama_Pengurus} (${p.Dapukan || "Pengurus"})`);
+      });
+      dl.innerHTML = Array.from(saranSet).map(val => `<option value="${escapeHtml(val)}"></option>`).join("");
+    }
+
     function populateYearDropdowns() {
       const years = new Set();
       for (let y = CURRENT_YEAR - 2; y <= CURRENT_YEAR + 3; y++) {
@@ -1040,6 +1194,7 @@
       years.add(state.selectedYear);
       state.proker.forEach(p => years.add(getProkerYear(p)));
       state.pemasukan.forEach(m => years.add(getPemasukanYear(m)));
+      state.pengeluaran.forEach(k => years.add(getPengeluaranYear(k)));
 
       const sortedYears = Array.from(years).sort((a, b) => a - b);
       const optionsHtml = sortedYears
@@ -1066,9 +1221,25 @@
       if (selProker) selProker.value = String(state.selectedYear);
       if (selKeu) selKeu.value = String(state.selectedYear);
 
+      // Sesuaikan tanggal default form pengeluaran jika tidak sedang mode edit
+      if (!document.getElementById("editPengeluaranId").value) {
+        setDefaultDateForSelectedYear("inputPengeluaranTanggal");
+      }
+
       renderTimelineProker();
       renderProker();
       renderKeuangan();
+    }
+
+    function setDefaultDateForSelectedYear(inputId) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      if (state.selectedYear === CURRENT_YEAR) {
+        el.valueAsDate = new Date();
+      } else {
+        const m = String(new Date().getMonth() + 1).padStart(2, "0");
+        el.value = `${state.selectedYear}-${m}-01`;
+      }
     }
 
     function resetTimelineToCurrentMonth() {
@@ -1301,8 +1472,10 @@
             state.notulensi = json.notulensi || [];
             state.proker = json.proker || [];
             state.pemasukan = json.pemasukan || [];
+            state.pengeluaran = json.pengeluaran || [];
             persistLocal();
             populateYearDropdowns();
+            populatePenerimaSaran();
             document.getElementById("syncStatusDot").className = "inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1";
             document.getElementById("syncStatusText").textContent = "Online (Spreadsheet)";
             renderAll();
@@ -1326,8 +1499,10 @@
         state.notulensi = parsed.notulensi || [];
         state.proker = parsed.proker || [];
         state.pemasukan = parsed.pemasukan || [];
+        state.pengeluaran = parsed.pengeluaran || [];
       }
       populateYearDropdowns();
+      populatePenerimaSaran();
       renderAll();
     }
 
@@ -1337,7 +1512,8 @@
         absensi: state.absensi,
         notulensi: state.notulensi,
         proker: state.proker,
-        pemasukan: state.pemasukan
+        pemasukan: state.pemasukan,
+        pengeluaran: state.pengeluaran
       }));
     }
 
@@ -1372,6 +1548,7 @@
       document.getElementById("statTotalPengurus").textContent = total;
       document.getElementById("statPengurusHarian").textContent = harianCount;
       document.getElementById("statPengurusBidang").textContent = bidangCount;
+      populatePenerimaSaran();
 
       if (!total) {
         tbody.innerHTML = `<tr><td colspan="${isAdmin ? 8 : 6}" class="px-4 py-6 text-center text-slate-500 text-xs">Belum ada data pengurus.</td></tr>`;
@@ -2097,7 +2274,7 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       if (state.gasUrl) await apiPost({ action: "deleteProker", id });
     }
 
-    // ==================== TAB 3: LAPORAN KEUANGAN & ESTAFET SALDO ANTAR TAHUN ====================
+    // ==================== TAB 3: LAPORAN KEUANGAN, PENGELUARAN & ESTAFET SALDO ====================
     function openRealisasiModal(id) {
       const p = state.proker.find(x => x.ID_Proker === id);
       if (!p) return;
@@ -2167,14 +2344,101 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       }
     }
 
+    // ---- CRUD PENGELUARAN (FORM ISIAN TAB 3) ----
+    async function savePengeluaranForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("editPengeluaranId").value;
+      const tanggal = document.getElementById("inputPengeluaranTanggal").value;
+      const keterangan = document.getElementById("inputPengeluaranKet").value.trim();
+      const penerima = document.getElementById("inputPengeluaranPenerima").value.trim();
+      const total = toSafeNumber(document.getElementById("inputPengeluaranTotal").value);
+
+      if (!tanggal || !keterangan || !penerima) {
+        showToast("Mohon lengkapi seluruh kolom pengeluaran.", true);
+        return;
+      }
+
+      const tahunItem = extractYearFromDate(tanggal);
+      const bulanItem = extractMonthNameFromDate(tanggal);
+
+      const item = {
+        ID_Pengeluaran: id || "KLR-" + Date.now().toString().slice(-6),
+        Tanggal: tanggal,
+        Bulan: bulanItem,
+        Tahun: tahunItem,
+        Keterangan_Pengeluaran: keterangan,
+        Penerima_Anggaran: penerima,
+        Total_Anggaran: total
+      };
+
+      if (id) {
+        const idx = state.pengeluaran.findIndex(x => x.ID_Pengeluaran === id);
+        if (idx > -1) state.pengeluaran[idx] = item;
+      } else {
+        state.pengeluaran.push(item);
+      }
+
+      persistLocal();
+      resetPengeluaranForm();
+      populateYearDropdowns();
+      renderKeuangan();
+      showToast(id ? "✅ Pengeluaran diperbarui" : `✅ Pengeluaran tahun ${tahunItem} disimpan`);
+
+      if (state.gasUrl) {
+        await apiPost({ action: "savePengeluaran", data: item });
+      }
+    }
+
+    function editPengeluaran(id) {
+      const k = state.pengeluaran.find(x => x.ID_Pengeluaran === id);
+      if (!k) return;
+      document.getElementById("editPengeluaranId").value = k.ID_Pengeluaran;
+      document.getElementById("inputPengeluaranTanggal").value = formatDateStr(k.Tanggal);
+      document.getElementById("inputPengeluaranKet").value = k.Keterangan_Pengeluaran || "";
+      document.getElementById("inputPengeluaranPenerima").value = k.Penerima_Anggaran || "";
+      document.getElementById("inputPengeluaranTotal").value = toSafeNumber(k.Total_Anggaran);
+
+      document.getElementById("formPengeluaranTitle").textContent = "✏️ Edit Data Pengeluaran";
+      document.getElementById("btnSubmitPengeluaran").textContent = "Update";
+      document.getElementById("btnCancelEditPengeluaran").classList.remove("hidden");
+      document.getElementById("inputPengeluaranKet").focus();
+    }
+
+    function resetPengeluaranForm() {
+      document.getElementById("editPengeluaranId").value = "";
+      setDefaultDateForSelectedYear("inputPengeluaranTanggal");
+      document.getElementById("inputPengeluaranKet").value = "";
+      document.getElementById("inputPengeluaranPenerima").value = "";
+      document.getElementById("inputPengeluaranTotal").value = "";
+      document.getElementById("formPengeluaranTitle").textContent = "➕ Form Isian Pengeluaran Baru";
+      document.getElementById("btnSubmitPengeluaran").textContent = "Simpan";
+      document.getElementById("btnCancelEditPengeluaran").classList.add("hidden");
+    }
+
+    async function deletePengeluaran(id) {
+      if (!confirm("Hapus catatan pengeluaran ini?")) return;
+      if (document.getElementById("editPengeluaranId").value === id) {
+        resetPengeluaranForm();
+      }
+      state.pengeluaran = state.pengeluaran.filter(x => x.ID_Pengeluaran !== id);
+      persistLocal();
+      populateYearDropdowns();
+      renderKeuangan();
+      showToast("Catatan pengeluaran dihapus");
+      if (state.gasUrl) await apiPost({ action: "deletePengeluaran", id });
+    }
+
     function calculateCarryOverSaldoAwal(targetYear) {
       const prevPemasukan = state.pemasukan
         .filter(m => getPemasukanYear(m) < targetYear)
         .reduce((sum, m) => sum + toSafeNumber(m.Nominal), 0);
-      const prevTerpakai = state.proker
+      const prevProkerTerpakai = state.proker
         .filter(p => getProkerYear(p) < targetYear)
         .reduce((sum, p) => sum + toSafeNumber(p.Anggaran_Terpakai), 0);
-      return prevPemasukan - prevTerpakai;
+      const prevPengeluaranUmum = state.pengeluaran
+        .filter(k => getPengeluaranYear(k) < targetYear)
+        .reduce((sum, k) => sum + toSafeNumber(k.Total_Anggaran), 0);
+      return prevPemasukan - prevProkerTerpakai - prevPengeluaranUmum;
     }
 
     function renderKeuangan() {
@@ -2184,15 +2448,20 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       const nextYear = selectedYear + 1;
 
       document.getElementById("labelTahunPemasukan").textContent = selectedYear;
+      document.getElementById("labelTahunPengeluaran").textContent = selectedYear;
       document.getElementById("labelTahunKeuanganProker").textContent = selectedYear;
 
-      // 1. Saldo Awal = Saldo Akhir kumulatif dari seluruh tahun sebelum selectedYear
+      // 1. Saldo Awal = Saldo Akhir kumulatif seluruh tahun sebelum selectedYear
       const saldoAwal = calculateCarryOverSaldoAwal(selectedYear);
 
       // 2. Data khusus tahun terpilih
       const filteredPemasukan = state.pemasukan
         .filter(m => getPemasukanYear(m) === selectedYear)
         .sort((a, b) => getMonthIndex(a.Bulan) - getMonthIndex(b.Bulan));
+
+      const filteredPengeluaran = state.pengeluaran
+        .filter(k => getPengeluaranYear(k) === selectedYear)
+        .sort((a, b) => formatDateStr(a.Tanggal).localeCompare(formatDateStr(b.Tanggal)));
 
       const filteredProker = state.proker
         .filter(p => getProkerYear(p) === selectedYear)
@@ -2201,13 +2470,14 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       const totalPemasukan = filteredPemasukan.reduce((sum, m) => sum + toSafeNumber(m.Nominal), 0);
       const totalDanaTersedia = saldoAwal + totalPemasukan;
       const totalDibutuhkan = filteredProker.reduce((sum, p) => sum + toSafeNumber(p.Nominal_Anggaran), 0);
-      const totalTerpakai = filteredProker.reduce((sum, p) => sum + toSafeNumber(p.Anggaran_Terpakai), 0);
-      const totalSisaKegiatan = totalDibutuhkan - totalTerpakai;
+      const totalTerpakaiProker = filteredProker.reduce((sum, p) => sum + toSafeNumber(p.Anggaran_Terpakai), 0);
+      const totalPengeluaranUmum = filteredPengeluaran.reduce((sum, k) => sum + toSafeNumber(k.Total_Anggaran), 0);
+      const totalPengeluaranGabungan = totalTerpakaiProker + totalPengeluaranUmum;
+      const totalSisaKegiatan = totalDibutuhkan - totalTerpakaiProker;
 
       // 3. Saldo Akhir Tahun Terpilih (otomatis jadi Saldo Awal Tahun Berikutnya)
-      const saldoAkhir = totalDanaTersedia - totalTerpakai;
-      const persenSerapan = totalDibutuhkan > 0 ? Math.round((totalTerpakai / totalDibutuhkan) * 100) : 0;
-      const selisihRencana = totalDanaTersedia - totalDibutuhkan;
+      const saldoAkhir = totalDanaTersedia - totalPengeluaranGabungan;
+      const selisihRencana = totalDanaTersedia - (totalDibutuhkan + totalPengeluaranUmum);
 
       // Update Badge Saldo Awal di header Pemasukan
       const badgeSaldoAwal = document.getElementById("badgeSaldoAwalPemasukan");
@@ -2228,8 +2498,10 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       document.getElementById("finAnggaranDibutuhkan").textContent = formatRupiah(totalDibutuhkan);
       document.getElementById("finSubDibutuhkan").textContent = `Rencana Proker ${selectedYear}`;
 
-      document.getElementById("finAnggaranTerpakai").textContent = formatRupiah(totalTerpakai);
-      document.getElementById("finPersenSerapan").textContent = `${persenSerapan}% terserap dari rencana`;
+      document.getElementById("finAnggaranTerpakai").textContent = formatRupiah(totalPengeluaranGabungan);
+      document.getElementById("finPersenSerapan").textContent = `Proker: ${formatRupiah(totalTerpakaiProker)} • Umum: ${formatRupiah(totalPengeluaranUmum)}`;
+
+      document.getElementById("finTotalPengeluaranUmum").textContent = formatRupiah(totalPengeluaranUmum);
 
       const elSaldoAkhir = document.getElementById("finSaldoAktual");
       elSaldoAkhir.textContent = formatRupiah(saldoAkhir);
@@ -2238,13 +2510,13 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       document.getElementById("finProyeksi").textContent =
         selisihRencana >= 0
           ? `Surplus rencana: +${formatRupiah(selisihRencana)}`
-          : `Kekurangan dari rencana: ${formatRupiah(selisihRencana)}`;
+          : `Kekurangan rencana: ${formatRupiah(selisihRencana)}`;
 
       const elTotalSisa = document.getElementById("finTotalSisaKegiatan");
       elTotalSisa.textContent = formatRupiah(totalSisaKegiatan);
       elTotalSisa.className = `text-sm font-extrabold ${totalSisaKegiatan < 0 ? "text-rose-700" : "text-emerald-700"}`;
 
-      // Tabel Pemasukan (Filter Tahun Aktif + Footer Estafet Saldo Awal)
+      // ---- 1. Tabel Pemasukan ----
       const tbodyMasuk = document.getElementById("tablePemasukanBody");
       const tfootMasuk = document.getElementById("tablePemasukanFoot");
       if (!filteredPemasukan.length) {
@@ -2288,12 +2560,42 @@ _Dikirim melalui Sistem Terpadu PPG_`;
         tfootMasuk.innerHTML = "";
       }
 
-      // Tabel Rincian Penggunaan & Sisa Anggaran Kegiatan (Filter Tahun Aktif)
+      // ---- 2. Tabel Daftar Pengeluaran ----
+      const tbodyKeluar = document.getElementById("tablePengeluaranBody");
+      const tfootKeluar = document.getElementById("tablePengeluaranFoot");
+      if (!filteredPengeluaran.length) {
+        tbodyKeluar.innerHTML = `<tr><td colspan="${isAdmin ? 6 : 5}" class="px-4 py-6 text-center text-slate-500 text-xs">Belum ada data pengeluaran tercatat untuk tahun ${selectedYear}.</td></tr>`;
+        tfootKeluar.innerHTML = "";
+      } else {
+        tbodyKeluar.innerHTML = filteredPengeluaran.map((k, idx) => `
+          <tr class="hover:bg-rose-50/50">
+            <td class="px-3 py-2.5 text-center font-semibold text-slate-500 text-xs">${idx + 1}</td>
+            <td class="px-4 py-2.5 text-xs font-semibold text-slate-700 whitespace-nowrap">${formatDateStr(k.Tanggal)}</td>
+            <td class="px-4 py-2.5 font-bold text-slate-900">${escapeHtml(k.Keterangan_Pengeluaran)}</td>
+            <td class="px-4 py-2.5 text-xs font-semibold text-sky-900">${escapeHtml(k.Penerima_Anggaran)}</td>
+            <td class="px-4 py-2.5 text-right font-extrabold text-rose-700 whitespace-nowrap">${formatRupiah(k.Total_Anggaran)}</td>
+            ${isAdmin ? `
+            <td class="px-4 py-2.5 text-center space-x-1 whitespace-nowrap">
+              <button onclick="editPengeluaran('${k.ID_Pengeluaran}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold">Edit</button>
+              <button onclick="deletePengeluaran('${k.ID_Pengeluaran}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">Hapus</button>
+            </td>` : ""}
+          </tr>
+        `).join("");
+
+        tfootKeluar.innerHTML = `
+          <tr>
+            <td colspan="4" class="px-4 py-3 text-right uppercase">Total Pengeluaran Tahun ${selectedYear}</td>
+            <td class="px-4 py-3 text-right text-sm text-rose-800">${formatRupiah(totalPengeluaranUmum)}</td>
+            ${isAdmin ? `<td></td>` : ""}
+          </tr>
+        `;
+      }
+
+      // ---- 3. Tabel Rincian Penggunaan & Sisa Anggaran Kegiatan Proker ----
       const tbodyProker = document.getElementById("tableKeuanganProkerBody");
       const tfootProker = document.getElementById("tableKeuanganProkerFoot");
       if (!filteredProker.length) {
         tbodyProker.innerHTML = `<tr><td colspan="${isAdmin ? 8 : 7}" class="px-4 py-6 text-center text-slate-500 text-xs">Belum ada rincian anggaran Program Kerja untuk tahun ${selectedYear}.</td></tr>`;
-        tfootProker.innerHTML = "";
       } else {
         tbodyProker.innerHTML = filteredProker.map(p => {
           const isDone = String(p.Terlaksana).toUpperCase() === "TRUE";
@@ -2327,24 +2629,31 @@ _Dikirim melalui Sistem Terpadu PPG_`;
             </tr>
           `;
         }).join("");
-
-        tfootProker.innerHTML = `
-          <tr>
-            <td colspan="3" class="px-4 py-3 text-right uppercase">Total Kegiatan Tahun ${selectedYear}</td>
-            <td class="px-4 py-3 text-right text-sm text-sky-900">${formatRupiah(totalDibutuhkan)}</td>
-            <td class="px-4 py-3 text-right text-sm text-amber-800">${formatRupiah(totalTerpakai)}</td>
-            <td class="px-4 py-3 text-right text-sm ${totalSisaKegiatan < 0 ? "text-rose-700" : "text-emerald-800"}">${formatRupiah(totalSisaKegiatan)}</td>
-            <td colspan="${isAdmin ? 2 : 1}"></td>
-          </tr>
-          <tr class="border-t border-sky-200 bg-blue-900 text-white">
-            <td colspan="5" class="px-4 py-3 text-right uppercase">
-              Saldo Akhir Kas Tahun ${selectedYear} (Otomatis Menjadi Saldo Awal Tahun ${nextYear})
-            </td>
-            <td class="px-4 py-3 text-right text-sm ${saldoAkhir < 0 ? "text-rose-300" : "text-emerald-300"}">${formatRupiah(saldoAkhir)}</td>
-            <td colspan="${isAdmin ? 2 : 1}"></td>
-          </tr>
-        `;
       }
+
+      // Ringkasan Penutup Rekap Tahun (termasuk Pengeluaran Umum + Estafet Saldo Akhir)
+      tfootProker.innerHTML = `
+        ${filteredProker.length ? `
+        <tr>
+          <td colspan="3" class="px-4 py-2.5 text-right uppercase">Subtotal Realisasi Kegiatan Proker (${selectedYear})</td>
+          <td class="px-4 py-2.5 text-right text-sm text-sky-900">${formatRupiah(totalDibutuhkan)}</td>
+          <td class="px-4 py-2.5 text-right text-sm text-amber-800">${formatRupiah(totalTerpakaiProker)}</td>
+          <td class="px-4 py-2.5 text-right text-sm ${totalSisaKegiatan < 0 ? "text-rose-700" : "text-emerald-800"}">${formatRupiah(totalSisaKegiatan)}</td>
+          <td colspan="${isAdmin ? 2 : 1}"></td>
+        </tr>` : ""}
+        <tr class="border-t border-sky-200 bg-rose-50/70 text-rose-900">
+          <td colspan="4" class="px-4 py-2.5 text-right uppercase">Total Pengeluaran Gabungan (Proker + Pengeluaran Umum ${selectedYear})</td>
+          <td class="px-4 py-2.5 text-right text-sm text-rose-800">${formatRupiah(totalPengeluaranGabungan)}</td>
+          <td colspan="${isAdmin ? 3 : 2}"></td>
+        </tr>
+        <tr class="border-t border-sky-200 bg-blue-900 text-white">
+          <td colspan="5" class="px-4 py-3 text-right uppercase">
+            Saldo Akhir Kas Tahun ${selectedYear} (Otomatis Menjadi Saldo Awal Tahun ${nextYear})
+          </td>
+          <td class="px-4 py-3 text-right text-sm ${saldoAkhir < 0 ? "text-rose-300" : "text-emerald-300"}">${formatRupiah(saldoAkhir)}</td>
+          <td colspan="${isAdmin ? 2 : 1}"></td>
+        </tr>
+      `;
     }
 
     function openPemasukanModal() {
@@ -2352,12 +2661,7 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       document.getElementById("editPemasukanId").value = "";
       document.getElementById("inputPemasukanBulan").value = BULAN_OPTIONS[new Date().getMonth()];
       document.getElementById("inputPemasukanTahun").value = state.selectedYear;
-      if (state.selectedYear === CURRENT_YEAR) {
-        document.getElementById("inputPemasukanTanggal").valueAsDate = new Date();
-      } else {
-        const m = String(new Date().getMonth() + 1).padStart(2, "0");
-        document.getElementById("inputPemasukanTanggal").value = `${state.selectedYear}-${m}-01`;
-      }
+      setDefaultDateForSelectedYear("inputPemasukanTanggal");
       document.getElementById("inputPemasukanSumber").value = "";
       document.getElementById("inputPemasukanKet").value = "";
       document.getElementById("inputPemasukanNominal").value = "";
