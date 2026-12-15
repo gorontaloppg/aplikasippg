@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistem Terpadu PPG Daerah Gorontalo</title>
+  <title>Sistem Terpadu PPG — Absensi & Monitoring Musyawarah</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -82,10 +82,10 @@
         </div>
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-100 border border-sky-300 text-sky-800 text-xs font-semibold mb-2">
           <svg class="w-3.5 h-3.5 text-sky-600" fill="currentColor" viewBox="0 0 20 20"><path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>
-          Digital Evaluating And Monitoring System
+          Digital Governance & Monitoring System
         </div>
         <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Sistem Terpadu PPG</h1>
-        <p class="text-sky-800/80 text-sm md:text-base mt-1 font-medium">Aplikasi Terpadu PPG Daerah Gorontalo</p>
+        <p class="text-sky-800/80 text-sm md:text-base mt-1 font-medium">Aplikasi Absensi, Notulensi Musyawarah, Program Kerja & Keuangan</p>
       </div>
 
       <!-- Step A: Pilihan 2 Role -->
@@ -96,9 +96,9 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
             </svg>
           </div>
-          <h2 class="text-xl font-bold text-slate-900 mt-5">Pengurus Harian</h2>
+          <h2 class="text-xl font-bold text-slate-900 mt-5">Role Admin</h2>
           <p class="text-xs font-semibold text-sky-700 uppercase tracking-wider mt-1">Pengurus Harian</p>
-          <p class="text-sm text-slate-600 mt-2">Ketua, Wakil Ketua, Sekretaris & Bendahara</p>
+          <p class="text-sm text-slate-600 mt-2">Ketua, Wakil Ketua, Sekretaris & Bendahara — Akses Penuh Kelola Data, Urutan & Cetak PDF</p>
           <span class="inline-flex items-center gap-1.5 mt-5 px-4 py-2 rounded-xl bg-sky-600 text-white text-sm font-semibold group-hover:bg-blue-800 transition-colors">
             Masuk sebagai Admin &rarr;
           </span>
@@ -110,9 +110,9 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
             </svg>
           </div>
-          <h2 class="text-xl font-bold text-slate-900 mt-5">Pengurus Bidang </h2>
+          <h2 class="text-xl font-bold text-slate-900 mt-5">Role Pengurus</h2>
           <p class="text-xs font-semibold text-cyan-700 uppercase tracking-wider mt-1">Pengurus Bidang-Bidang</p>
-          <p class="text-sm text-slate-600 mt-2">10 Bidang PPG</p>
+          <p class="text-sm text-slate-600 mt-2">10 Bidang PPG — Akses Monitoring Absensi, Notulensi Musyawarah, Program Kerja & Keuangan</p>
           <span class="inline-flex items-center gap-1.5 mt-5 px-4 py-2 rounded-xl bg-cyan-600 text-white text-sm font-semibold group-hover:bg-sky-700 transition-colors">
             Masuk sebagai Pengurus &rarr;
           </span>
@@ -264,7 +264,6 @@
 
       <!-- ==================== TAB 1: MUSYAWARAH & ABSENSI ==================== -->
       <div id="tabContent-musyawarah" class="space-y-6">
-        <!-- Form Input Absensi & Notulensi -->
         <div class="glass-card rounded-2xl p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-sky-100">
             <div>
@@ -460,14 +459,14 @@
         </div>
       </div>
 
-      <!-- ==================== TAB 3: KEUANGAN ==================== -->
+      <!-- ==================== TAB 3: KEUANGAN (ESTAFET SALDO ANTAR TAHUN) ==================== -->
       <div id="tabContent-keuangan" class="hidden space-y-6">
 
         <!-- BAR FILTER TAHUN ANGGARAN (SINKRON DENGAN PROGRAM KERJA) -->
         <div class="glass-card rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-blue-800">
           <div>
-            <h2 class="text-base font-extrabold text-blue-950">📅 Periode Laporan Keuangan</h2>
-            <p class="text-xs text-slate-600">Seluruh pemasukan, rencana anggaran, realisasi & saldo kas dihitung khusus untuk tahun terpilih</p>
+            <h2 class="text-base font-extrabold text-blue-950">📅 Periode Laporan Keuangan (Saldo Berkelanjutan)</h2>
+            <p class="text-xs text-slate-600">Saldo Akhir tahun sebelumnya otomatis masuk menjadi Saldo Awal tahun terpilih secara berantai</p>
           </div>
           <div class="flex items-center gap-2 bg-sky-50 border border-sky-200 px-3 py-2 rounded-xl">
             <label for="filterTahunKeuangan" class="text-xs font-bold text-sky-900 whitespace-nowrap">Tahun Anggaran:</label>
@@ -482,10 +481,15 @@
         <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-emerald-500">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h2 class="text-lg font-extrabold text-blue-950">
-                Pemasukan Keuangan Bulanan — Tahun <span id="labelTahunPemasukan" class="text-emerald-700"></span>
-              </h2>
-              <p class="text-xs text-slate-600">Catat dan kelola sumber pemasukan kas PPG setiap bulannya</p>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-lg font-extrabold text-blue-950">
+                  Pemasukan Keuangan Bulanan — Tahun <span id="labelTahunPemasukan" class="text-emerald-700"></span>
+                </h2>
+                <span id="badgeSaldoAwalPemasukan" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-extrabold border border-indigo-200">
+                  Saldo Awal: Rp 0
+                </span>
+              </div>
+              <p class="text-xs text-slate-600 mt-0.5">Catat dan kelola sumber pemasukan kas PPG setiap bulannya</p>
             </div>
             <button onclick="openPemasukanModal()" class="admin-only px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
               + Tambah Pemasukan Bulanan
@@ -509,27 +513,33 @@
           </div>
         </div>
 
-        <!-- KARTU KALKULASI KEUANGAN OTOMATIS -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-emerald-500">
-            <div class="text-xs font-bold text-slate-500 uppercase">Total Pemasukan Kas</div>
-            <div id="finTotalPemasukan" class="text-2xl font-extrabold text-emerald-700 mt-1">Rp 0</div>
-            <div id="finSubPemasukan" class="text-[11px] text-slate-500 mt-1">Akumulasi pemasukan tahun aktif</div>
+        <!-- 5 KARTU KALKULASI KEUANGAN OTOMATIS (DENGAN SALDO AWAL & SALDO AKHIR BERANTAI) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-indigo-500">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Saldo Awal Kas</div>
+            <div id="finSaldoAwal" class="text-xl font-extrabold text-indigo-700 mt-1">Rp 0</div>
+            <div id="finSubSaldoAwal" class="text-[11px] text-slate-500 mt-1">Dari Saldo Akhir tahun lalu</div>
           </div>
-          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-sky-500">
-            <div class="text-xs font-bold text-slate-500 uppercase">Total Anggaran Dibutuhkan</div>
-            <div id="finAnggaranDibutuhkan" class="text-2xl font-extrabold text-sky-700 mt-1">Rp 0</div>
-            <div id="finSubDibutuhkan" class="text-[11px] text-slate-500 mt-1">Total rencana Program Kerja tahun aktif</div>
+          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-emerald-500">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Pemasukan Kas</div>
+            <div id="finTotalPemasukan" class="text-xl font-extrabold text-emerald-700 mt-1">Rp 0</div>
+            <div id="finSubPemasukan" class="text-[11px] text-slate-500 mt-1">Dana Tersedia: Rp 0</div>
           </div>
-          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-amber-500">
-            <div class="text-xs font-bold text-slate-500 uppercase">Total Anggaran Terpakai</div>
-            <div id="finAnggaranTerpakai" class="text-2xl font-extrabold text-amber-700 mt-1">Rp 0</div>
-            <div id="finPersenSerapan" class="text-[11px] text-slate-500 mt-1">0% terserap dari total rencana</div>
+          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-sky-500">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Anggaran Dibutuhkan</div>
+            <div id="finAnggaranDibutuhkan" class="text-xl font-extrabold text-sky-700 mt-1">Rp 0</div>
+            <div id="finSubDibutuhkan" class="text-[11px] text-slate-500 mt-1">Rencana Program Kerja</div>
           </div>
-          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-blue-800">
-            <div class="text-xs font-bold text-slate-500 uppercase">Sisa Saldo Kas Aktual</div>
-            <div id="finSaldoAktual" class="text-2xl font-extrabold text-blue-900 mt-1">Rp 0</div>
-            <div id="finProyeksi" class="text-[11px] text-slate-500 mt-1">Pemasukan - Anggaran Terpakai</div>
+          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-amber-500">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Anggaran Terpakai</div>
+            <div id="finAnggaranTerpakai" class="text-xl font-extrabold text-amber-700 mt-1">Rp 0</div>
+            <div id="finPersenSerapan" class="text-[11px] text-slate-500 mt-1">0% terserap dari rencana</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-blue-800 bg-gradient-to-br from-white to-sky-50">
+            <div class="text-[11px] font-bold text-blue-900 uppercase">Saldo Akhir Kas</div>
+            <div id="finSaldoAktual" class="text-xl font-extrabold text-blue-900 mt-1">Rp 0</div>
+            <div id="finSubSaldoAkhir" class="text-[11px] font-semibold text-sky-800 mt-1">→ Saldo Awal tahun depan</div>
+            <div id="finProyeksi" class="text-[10px] text-slate-500 mt-0.5">Surplus/defisit rencana</div>
           </div>
         </div>
 
@@ -574,7 +584,6 @@
 
       <!-- ==================== TAB 4: DATA PENGURUS (TERPISAH) ==================== -->
       <div id="tabContent-pengurus" class="hidden space-y-6">
-        <!-- Ringkasan Jumlah Pengurus -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="glass-card rounded-2xl p-4 border-l-4 border-l-sky-600">
             <div class="text-xs font-bold text-slate-500 uppercase">Total Pengurus Terdaftar</div>
@@ -590,7 +599,6 @@
           </div>
         </div>
 
-        <!-- Master Data Pengurus -->
         <div class="glass-card rounded-2xl p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
@@ -1026,7 +1034,7 @@
 
     function populateYearDropdowns() {
       const years = new Set();
-      for (let y = CURRENT_YEAR - 2; y <= CURRENT_YEAR + 2; y++) {
+      for (let y = CURRENT_YEAR - 2; y <= CURRENT_YEAR + 3; y++) {
         years.add(y);
       }
       years.add(state.selectedYear);
@@ -2089,7 +2097,7 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       if (state.gasUrl) await apiPost({ action: "deleteProker", id });
     }
 
-    // ==================== TAB 3: LAPORAN KEUANGAN & REALISASI (TERHUBUNG TAHUN) ====================
+    // ==================== TAB 3: LAPORAN KEUANGAN & ESTAFET SALDO ANTAR TAHUN ====================
     function openRealisasiModal(id) {
       const p = state.proker.find(x => x.ID_Proker === id);
       if (!p) return;
@@ -2159,15 +2167,29 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       }
     }
 
+    function calculateCarryOverSaldoAwal(targetYear) {
+      const prevPemasukan = state.pemasukan
+        .filter(m => getPemasukanYear(m) < targetYear)
+        .reduce((sum, m) => sum + toSafeNumber(m.Nominal), 0);
+      const prevTerpakai = state.proker
+        .filter(p => getProkerYear(p) < targetYear)
+        .reduce((sum, p) => sum + toSafeNumber(p.Anggaran_Terpakai), 0);
+      return prevPemasukan - prevTerpakai;
+    }
+
     function renderKeuangan() {
       const isAdmin = state.role === "Admin";
       const selectedYear = state.selectedYear;
+      const prevYear = selectedYear - 1;
+      const nextYear = selectedYear + 1;
 
       document.getElementById("labelTahunPemasukan").textContent = selectedYear;
       document.getElementById("labelTahunKeuanganProker").textContent = selectedYear;
-      document.getElementById("finSubPemasukan").textContent = `Akumulasi pemasukan tahun ${selectedYear}`;
-      document.getElementById("finSubDibutuhkan").textContent = `Total rencana Program Kerja tahun ${selectedYear}`;
 
+      // 1. Saldo Awal = Saldo Akhir kumulatif dari seluruh tahun sebelum selectedYear
+      const saldoAwal = calculateCarryOverSaldoAwal(selectedYear);
+
+      // 2. Data khusus tahun terpilih
       const filteredPemasukan = state.pemasukan
         .filter(m => getPemasukanYear(m) === selectedYear)
         .sort((a, b) => getMonthIndex(a.Bulan) - getMonthIndex(b.Bulan));
@@ -2177,19 +2199,42 @@ _Dikirim melalui Sistem Terpadu PPG_`;
         .sort((a, b) => getMonthIndex(a.Waktu_Bulan) - getMonthIndex(b.Waktu_Bulan));
 
       const totalPemasukan = filteredPemasukan.reduce((sum, m) => sum + toSafeNumber(m.Nominal), 0);
+      const totalDanaTersedia = saldoAwal + totalPemasukan;
       const totalDibutuhkan = filteredProker.reduce((sum, p) => sum + toSafeNumber(p.Nominal_Anggaran), 0);
       const totalTerpakai = filteredProker.reduce((sum, p) => sum + toSafeNumber(p.Anggaran_Terpakai), 0);
       const totalSisaKegiatan = totalDibutuhkan - totalTerpakai;
 
-      const saldoAktual = totalPemasukan - totalTerpakai;
+      // 3. Saldo Akhir Tahun Terpilih (otomatis jadi Saldo Awal Tahun Berikutnya)
+      const saldoAkhir = totalDanaTersedia - totalTerpakai;
       const persenSerapan = totalDibutuhkan > 0 ? Math.round((totalTerpakai / totalDibutuhkan) * 100) : 0;
-      const selisihRencana = totalPemasukan - totalDibutuhkan;
+      const selisihRencana = totalDanaTersedia - totalDibutuhkan;
+
+      // Update Badge Saldo Awal di header Pemasukan
+      const badgeSaldoAwal = document.getElementById("badgeSaldoAwalPemasukan");
+      badgeSaldoAwal.textContent = `Saldo Awal (dari ${prevYear}): ${formatRupiah(saldoAwal)}`;
+      badgeSaldoAwal.className = saldoAwal < 0
+        ? "px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold border border-rose-200"
+        : "px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-extrabold border border-indigo-200";
+
+      // Update 5 Kartu Keuangan
+      const elSaldoAwal = document.getElementById("finSaldoAwal");
+      elSaldoAwal.textContent = formatRupiah(saldoAwal);
+      elSaldoAwal.className = `text-xl font-extrabold mt-1 ${saldoAwal < 0 ? "text-rose-700" : "text-indigo-700"}`;
+      document.getElementById("finSubSaldoAwal").textContent = `Estafet Saldo Akhir ${prevYear}`;
 
       document.getElementById("finTotalPemasukan").textContent = formatRupiah(totalPemasukan);
+      document.getElementById("finSubPemasukan").textContent = `Kas Tersedia: ${formatRupiah(totalDanaTersedia)}`;
+
       document.getElementById("finAnggaranDibutuhkan").textContent = formatRupiah(totalDibutuhkan);
+      document.getElementById("finSubDibutuhkan").textContent = `Rencana Proker ${selectedYear}`;
+
       document.getElementById("finAnggaranTerpakai").textContent = formatRupiah(totalTerpakai);
-      document.getElementById("finPersenSerapan").textContent = `${persenSerapan}% terserap dari rencana ${selectedYear}`;
-      document.getElementById("finSaldoAktual").textContent = formatRupiah(saldoAktual);
+      document.getElementById("finPersenSerapan").textContent = `${persenSerapan}% terserap dari rencana`;
+
+      const elSaldoAkhir = document.getElementById("finSaldoAktual");
+      elSaldoAkhir.textContent = formatRupiah(saldoAkhir);
+      elSaldoAkhir.className = `text-xl font-extrabold mt-1 ${saldoAkhir < 0 ? "text-rose-700" : "text-blue-900"}`;
+      document.getElementById("finSubSaldoAkhir").textContent = `→ Menjadi Saldo Awal ${nextYear}`;
       document.getElementById("finProyeksi").textContent =
         selisihRencana >= 0
           ? `Surplus rencana: +${formatRupiah(selisihRencana)}`
@@ -2199,12 +2244,11 @@ _Dikirim melalui Sistem Terpadu PPG_`;
       elTotalSisa.textContent = formatRupiah(totalSisaKegiatan);
       elTotalSisa.className = `text-sm font-extrabold ${totalSisaKegiatan < 0 ? "text-rose-700" : "text-emerald-700"}`;
 
-      // Tabel Pemasukan (Filter Tahun Aktif)
+      // Tabel Pemasukan (Filter Tahun Aktif + Footer Estafet Saldo Awal)
       const tbodyMasuk = document.getElementById("tablePemasukanBody");
       const tfootMasuk = document.getElementById("tablePemasukanFoot");
       if (!filteredPemasukan.length) {
         tbodyMasuk.innerHTML = `<tr><td colspan="${isAdmin ? 6 : 5}" class="px-4 py-6 text-center text-slate-500 text-xs">Belum ada pemasukan bulanan tercatat untuk tahun ${selectedYear}.</td></tr>`;
-        tfootMasuk.innerHTML = "";
       } else {
         tbodyMasuk.innerHTML = filteredPemasukan.map(m => `
           <tr class="hover:bg-sky-50/60">
@@ -2220,13 +2264,28 @@ _Dikirim melalui Sistem Terpadu PPG_`;
             </td>` : ""}
           </tr>
         `).join("");
+      }
+
+      if (filteredPemasukan.length > 0 || saldoAwal !== 0) {
         tfootMasuk.innerHTML = `
-          <tr>
-            <td colspan="4" class="px-4 py-3 text-right uppercase">Total Pemasukan Kas (${selectedYear})</td>
-            <td class="px-4 py-3 text-right text-sm text-emerald-800">${formatRupiah(totalPemasukan)}</td>
+          <tr class="border-t border-emerald-200 bg-indigo-50/70 text-indigo-900">
+            <td colspan="4" class="px-4 py-2.5 text-right uppercase">Saldo Awal Tahun ${selectedYear} (Dari Saldo Akhir ${prevYear})</td>
+            <td class="px-4 py-2.5 text-right text-sm ${saldoAwal < 0 ? "text-rose-700" : "text-indigo-800"}">${formatRupiah(saldoAwal)}</td>
+            ${isAdmin ? `<td></td>` : ""}
+          </tr>
+          <tr class="bg-emerald-50/70 text-emerald-900">
+            <td colspan="4" class="px-4 py-2.5 text-right uppercase">Total Pemasukan Baru Tahun ${selectedYear}</td>
+            <td class="px-4 py-2.5 text-right text-sm text-emerald-800">${formatRupiah(totalPemasukan)}</td>
+            ${isAdmin ? `<td></td>` : ""}
+          </tr>
+          <tr class="border-t border-emerald-300 bg-emerald-100/80 text-blue-950">
+            <td colspan="4" class="px-4 py-3 text-right uppercase">Total Dana Kas Tersedia Tahun ${selectedYear}</td>
+            <td class="px-4 py-3 text-right text-sm ${totalDanaTersedia < 0 ? "text-rose-700" : "text-blue-950"}">${formatRupiah(totalDanaTersedia)}</td>
             ${isAdmin ? `<td></td>` : ""}
           </tr>
         `;
+      } else {
+        tfootMasuk.innerHTML = "";
       }
 
       // Tabel Rincian Penggunaan & Sisa Anggaran Kegiatan (Filter Tahun Aktif)
@@ -2271,10 +2330,17 @@ _Dikirim melalui Sistem Terpadu PPG_`;
 
         tfootProker.innerHTML = `
           <tr>
-            <td colspan="3" class="px-4 py-3 text-right uppercase">Total Keseluruhan (${selectedYear})</td>
+            <td colspan="3" class="px-4 py-3 text-right uppercase">Total Kegiatan Tahun ${selectedYear}</td>
             <td class="px-4 py-3 text-right text-sm text-sky-900">${formatRupiah(totalDibutuhkan)}</td>
             <td class="px-4 py-3 text-right text-sm text-amber-800">${formatRupiah(totalTerpakai)}</td>
             <td class="px-4 py-3 text-right text-sm ${totalSisaKegiatan < 0 ? "text-rose-700" : "text-emerald-800"}">${formatRupiah(totalSisaKegiatan)}</td>
+            <td colspan="${isAdmin ? 2 : 1}"></td>
+          </tr>
+          <tr class="border-t border-sky-200 bg-blue-900 text-white">
+            <td colspan="5" class="px-4 py-3 text-right uppercase">
+              Saldo Akhir Kas Tahun ${selectedYear} (Otomatis Menjadi Saldo Awal Tahun ${nextYear})
+            </td>
+            <td class="px-4 py-3 text-right text-sm ${saldoAkhir < 0 ? "text-rose-300" : "text-emerald-300"}">${formatRupiah(saldoAkhir)}</td>
             <td colspan="${isAdmin ? 2 : 1}"></td>
           </tr>
         `;
