@@ -1376,7 +1376,10 @@
           <div class="glass-card rounded-2xl p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h2 class="text-lg font-extrabold text-teal-950">🎓 Database Induk Siswa / Generus PPG</h2>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-lg font-extrabold text-teal-950">🎓 Database Induk Siswa / Generus PPG</h2>
+                  <span id="badgeWilayahSiswa" class="hidden px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900 border border-teal-200 text-[11px] font-bold"></span>
+                </div>
                 <p class="text-xs text-slate-600">Tambah, edit, dan hapus data siswa (PAUD, SD Kelas 1–6, Pra-Remaja, Remaja, Pra-Nikah). Perubahan langsung terhubung ke Absensi Siswa &amp; Input Nilai.</p>
               </div>
               <button type="button" onclick="openSiswaModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
@@ -1619,6 +1622,9 @@
             <input type="text" id="inputSiswaKelompok" required placeholder="Nama Kelompok..." class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm" />
           </div>
         </div>
+        <p id="modalSiswaWilayahHint" class="hidden text-[11px] font-semibold text-teal-800 bg-teal-50 border border-teal-200 rounded-xl px-3 py-1.5">
+          🔒 Desa &amp; Kelompok otomatis disinkronkan dengan akun pengajar yang login.
+        </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -2114,14 +2120,24 @@
         const uname = String(pg.Username_Akun || "").trim().toLowerCase();
         const pass = String(pg.Password_Akun || "guru2026").trim();
         const nama = String(pg.Nama_Pengajar || "").trim();
+        const desa = String(pg.Desa || "").trim();
+        const kelompok = String(pg.Kelompok || "").trim();
         if (!uname || !nama) return;
 
         const existing = state.accounts.find(a => String(a.username || "").trim().toLowerCase() === uname);
         if (existing) {
-          if (existing.nama !== nama || existing.role !== "Guru" || (pass && existing.password !== pass)) {
+          if (
+            existing.nama !== nama ||
+            existing.role !== "Guru" ||
+            (pass && existing.password !== pass) ||
+            (existing.desa || "") !== desa ||
+            (existing.kelompok || "") !== kelompok
+          ) {
             existing.nama = nama;
             existing.role = "Guru";
             if (pass) existing.password = pass;
+            existing.desa = desa;
+            existing.kelompok = kelompok;
             changed = true;
           }
         } else {
@@ -2129,7 +2145,9 @@
             username: uname,
             password: pass || "guru2026",
             role: "Guru",
-            nama: nama
+            nama: nama,
+            desa: desa,
+            kelompok: kelompok
           });
           changed = true;
         }
@@ -2148,6 +2166,193 @@
 
     function canManageDataPengajar() {
       return state.role === "Admin" || (state.role === "Pengurus" && isTendikUser());
+    }
+
+    // ==================== HELPER WILAYAH AKUN PENGAJAR (DESA & KELOMPOK) ====================
+    function normalizeWilayahText(val) {
+      return String(val || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function getCurrentGuruWilayah() {
+      if (!state.user || String(state.role || "").toLowerCase() !== "guru") {
+        return { desa: "", kelompok: "", linkedPengajar: null };
+      }
+
+      const uLogin = normalizeWilayahText(state.user.username);
+      const nLogin = normalizeWilayahText(state.user.nama);
+
+      const linkedPengajar = (state.pengajar || []).find(
+        p =>
+          (uLogin && normalizeWilayahText(p.Username_Akun) === uLogin) ||
+          (nLogin && normalizeWilayahText(p.Nama_Pengajar) === nLogin)
+      ) || null;
+
+      let desa = String((linkedPengajar && linkedPengajar.Desa) || state.user.desa || "").trim();
+      let kelompok = String((linkedPengajar && linkedPengajar.Kelompok) || state.user.kelompok || "").trim();
+
+      if ((!desa || !kelompok) && nLogin) {
+        const linkedPengurus = (state.pengurus || []).find(
+          p => normalizeWilayahText(p.Nama_Pengurus) === nLogin
+        );
+        if (linkedPengurus) {
+          if (!desa) desa = String(linkedPengurus.Desa || "").trim();
+          if (!kelompok) kelompok = String(linkedPengurus.Kelompok || "").trim();
+        }
+      }
+
+      return { desa, kelompok, linkedPengajar };
+    }
+
+    function isSiswaInGuruWilayah(siswaItem) {
+      if (String(state.role || "").toLowerCase() !== "guru") return true;
+      const { desa, kelompok } = getCurrentGuruWilayah();
+      if (!desa && !kelompok) return true;
+
+      const sDesa = normalizeWilayahText(siswaItem && siswaItem.Desa);
+      const sKel = normalizeWilayahText(siswaItem && siswaItem.Kelompok);
+      const gDesa = normalizeWilayahText(desa);
+      const gKel = normalizeWilayahText(kelompok);
+
+      if (gDesa && sDesa !== gDesa) return false;
+      if (gKel && sKel !== gKel) return false;
+      return true;
+    }
+
+    function getScopedSiswaList() {
+      return (state.siswa || []).filter(isSiswaInGuruWilayah);
+    }
+
+    function isAbsensiSiswaInGuruWilayah(item) {
+      if (String(state.role || "").toLowerCase() !== "guru") return true;
+      const { desa, kelompok } = getCurrentGuruWilayah();
+      if (!desa && !kelompok) return true;
+
+      const sid = String((item && item.ID_Siswa) || "").trim();
+      if (sid) {
+        const siswaObj = (state.siswa || []).find(s => String(s.ID_Siswa || "").trim() === sid);
+        if (siswaObj) return isSiswaInGuruWilayah(siswaObj);
+      }
+
+      if (kelompok) {
+        return normalizeWilayahText(item && item.Kelompok) === normalizeWilayahText(kelompok);
+      }
+      return false;
+    }
+
+    function isNilaiSiswaInGuruWilayah(item) {
+      if (String(state.role || "").toLowerCase() !== "guru") return true;
+      const { desa, kelompok } = getCurrentGuruWilayah();
+      if (!desa && !kelompok) return true;
+
+      const sid = String((item && item.ID_Siswa) || "").trim();
+      if (!sid) return false;
+      const siswaObj = (state.siswa || []).find(s => String(s.ID_Siswa || "").trim() === sid);
+      return siswaObj ? isSiswaInGuruWilayah(siswaObj) : false;
+    }
+
+    function isJurnalInGuruWilayah(item) {
+      if (String(state.role || "").toLowerCase() !== "guru") return true;
+      const { kelompok } = getCurrentGuruWilayah();
+      if (!kelompok) return true;
+
+      const jKel = normalizeWilayahText(item && item.Kelompok);
+      return !jKel || jKel === normalizeWilayahText(kelompok);
+    }
+
+    function getGuruActorMeta() {
+      const { desa, kelompok } = getCurrentGuruWilayah();
+      return {
+        actorRole: state.role || "",
+        actorUsername: (state.user && state.user.username) || "",
+        actorDesa: desa,
+        actorKelompok: kelompok
+      };
+    }
+
+    function refreshGuruBannerAndWilayah() {
+      if (!state.user || String(state.role || "").toLowerCase() !== "guru") return;
+      const { desa, kelompok, linkedPengajar } = getCurrentGuruWilayah();
+      if (desa) state.user.desa = desa;
+      if (kelompok) state.user.kelompok = kelompok;
+
+      const bannerEl = document.getElementById("bannerNamaGuru");
+      if (bannerEl) {
+        const displayName = (linkedPengajar && linkedPengajar.Nama_Pengajar) || state.user.nama || "";
+        const statusLabel = (linkedPengajar && linkedPengajar.Status) || "Pengajar";
+        const wilayahParts = [desa, kelompok].filter(Boolean).join(" / ");
+        bannerEl.textContent = wilayahParts
+          ? `${displayName} (${statusLabel} — ${wilayahParts})`
+          : displayName;
+      }
+
+      const badgeEl = document.getElementById("badgeWilayahSiswa");
+      if (badgeEl) {
+        const wilayahParts = [desa, kelompok].filter(Boolean).join(" / ");
+        if (wilayahParts) {
+          badgeEl.textContent = `📍 Wilayah: ${wilayahParts}`;
+          badgeEl.classList.remove("hidden");
+        } else {
+          badgeEl.classList.add("hidden");
+        }
+      }
+
+      applyGuruWilayahToJurnalForm();
+    }
+
+    function applyGuruWilayahToSiswaModal() {
+      const desaInput = document.getElementById("inputSiswaDesa");
+      const kelInput = document.getElementById("inputSiswaKelompok");
+      const hintEl = document.getElementById("modalSiswaWilayahHint");
+      if (!desaInput || !kelInput) return;
+
+      const isGuru = String(state.role || "").toLowerCase() === "guru";
+      const { desa, kelompok } = getCurrentGuruWilayah();
+      let lockedAny = false;
+
+      if (isGuru && desa) {
+        desaInput.value = desa;
+        desaInput.readOnly = true;
+        desaInput.classList.add("bg-slate-100", "text-slate-600", "cursor-not-allowed");
+        lockedAny = true;
+      } else {
+        desaInput.readOnly = false;
+        desaInput.classList.remove("bg-slate-100", "text-slate-600", "cursor-not-allowed");
+      }
+
+      if (isGuru && kelompok) {
+        kelInput.value = kelompok;
+        kelInput.readOnly = true;
+        kelInput.classList.add("bg-slate-100", "text-slate-600", "cursor-not-allowed");
+        lockedAny = true;
+      } else {
+        kelInput.readOnly = false;
+        kelInput.classList.remove("bg-slate-100", "text-slate-600", "cursor-not-allowed");
+      }
+
+      if (hintEl) {
+        if (lockedAny) {
+          const wilayahParts = [desa, kelompok].filter(Boolean).join(" / ");
+          hintEl.textContent = `🔒 Desa & Kelompok otomatis disinkronkan dengan akun pengajar (${wilayahParts}).`;
+          hintEl.classList.remove("hidden");
+        } else {
+          hintEl.classList.add("hidden");
+        }
+      }
+    }
+
+    function applyGuruWilayahToJurnalForm() {
+      const kelInput = document.getElementById("jurnalKelompok");
+      if (!kelInput) return;
+      const isGuru = String(state.role || "").toLowerCase() === "guru";
+      const { kelompok } = getCurrentGuruWilayah();
+      if (isGuru && kelompok) {
+        kelInput.value = kelompok;
+        kelInput.readOnly = true;
+        kelInput.classList.add("bg-slate-100", "text-slate-600", "cursor-not-allowed");
+      } else {
+        kelInput.readOnly = false;
+        kelInput.classList.remove("bg-slate-100", "text-slate-600", "cursor-not-allowed");
+      }
     }
 
     function matchesJenjangFilter(itemJenjang, filterVal) {
@@ -2643,18 +2848,8 @@
         document.getElementById("readOnlyBanner").classList.add("hidden");
         document.getElementById("guruRoleBanner").classList.remove("hidden");
 
-        // Cek apakah guru ini terhubung dengan Data Pengajar dari Tendik
-        const linkedPengajar = state.pengajar.find(
-          p =>
-            String(p.Username_Akun || "").trim().toLowerCase() === String(user.username || "").trim().toLowerCase() ||
-            String(p.Nama_Pengajar || "").trim().toLowerCase() === String(user.nama || "").trim().toLowerCase()
-        );
-        if (linkedPengajar) {
-          document.getElementById("bannerNamaGuru").textContent = `${linkedPengajar.Nama_Pengajar} (${linkedPengajar.Status || "Pengajar"} — ${linkedPengajar.Desa} / ${linkedPengajar.Kelompok})`;
-          if (!document.getElementById("jurnalKelompok").value) {
-            document.getElementById("jurnalKelompok").value = linkedPengajar.Kelompok || "";
-          }
-        }
+        // Sinkronkan banner & wilayah Desa/Kelompok akun Guru Pengajar
+        refreshGuruBannerAndWilayah();
 
         document.getElementById("absSiswaGuruNama").value = user.nama;
         document.getElementById("jurnalGuruNama").value = user.nama;
@@ -2761,7 +2956,18 @@
     async function loadInitialData() {
       if (state.gasUrl) {
         try {
-          const res = await fetch(state.gasUrl);
+          let fetchUrl = state.gasUrl;
+          if (state.user && String(state.role || "").toLowerCase() === "guru") {
+            const { desa, kelompok } = getCurrentGuruWilayah();
+            const qs = new URLSearchParams({
+              role: "Guru",
+              username: state.user.username || "",
+              desa: desa || "",
+              kelompok: kelompok || ""
+            }).toString();
+            fetchUrl += (fetchUrl.includes("?") ? "&" : "?") + qs;
+          }
+          const res = await fetch(fetchUrl);
           const json = await res.json();
           if (json.status === "success") {
             state.pengurus = json.pengurus || [];
@@ -2857,6 +3063,7 @@
       renderKeuangan();
 
       // Render fitur Guru Pengajar
+      refreshGuruBannerAndWilayah();
       renderDatabaseSiswa();
       renderAbsensiSiswaInput();
       renderRiwayatAbsensiSiswa();
@@ -3234,12 +3441,16 @@
           existingAcc.nama = item.Nama_Pengajar;
           existingAcc.role = "Guru";
           existingAcc.password = item.Password_Akun;
+          existingAcc.desa = item.Desa;
+          existingAcc.kelompok = item.Kelompok;
         } else {
           state.accounts.push({
             username: item.Username_Akun,
             password: item.Password_Akun,
             role: "Guru",
-            nama: item.Nama_Pengajar
+            nama: item.Nama_Pengajar,
+            desa: item.Desa,
+            kelompok: item.Kelompok
           });
         }
 
@@ -4686,7 +4897,7 @@
       const tbody = document.getElementById("tableDatabaseSiswaBody");
       if (!tbody) return;
 
-      const allSiswa = state.siswa || [];
+      const allSiswa = getScopedSiswaList();
       const aktifCount = allSiswa.filter(s => String(s.Status || "Aktif").toLowerCase() === "aktif").length;
       const lakiCount = allSiswa.filter(s => String(s.Jenis_Kelamin || "").toLowerCase().startsWith("laki")).length;
       const perempuanCount = allSiswa.filter(s => String(s.Jenis_Kelamin || "").toLowerCase().startsWith("perempuan")).length;
@@ -4710,7 +4921,12 @@
       });
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-8 text-center text-slate-500 text-xs">Belum ada data siswa yang cocok. Klik <strong>"+ Tambah Siswa Baru"</strong> untuk mengisi database siswa.</td></tr>`;
+        const { desa, kelompok } = getCurrentGuruWilayah();
+        const wilayahInfo = [desa, kelompok].filter(Boolean).join(" / ");
+        const emptyMsg = wilayahInfo
+          ? `Belum ada data siswa pada wilayah <strong>${escapeHtml(wilayahInfo)}</strong>. Klik <strong>"+ Tambah Siswa Baru"</strong> untuk mengisi database siswa.`
+          : `Belum ada data siswa yang cocok. Klik <strong>"+ Tambah Siswa Baru"</strong> untuk mengisi database siswa.`;
+        tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-8 text-center text-slate-500 text-xs">${emptyMsg}</td></tr>`;
         return;
       }
 
@@ -4757,12 +4973,17 @@
       document.getElementById("inputSiswaOrtu").value = "";
       document.getElementById("inputSiswaHp").value = "";
       document.getElementById("inputSiswaStatus").value = "Aktif";
+      applyGuruWilayahToSiswaModal();
       document.getElementById("modalSiswa").classList.remove("hidden");
     }
 
     function editSiswa(id) {
       const s = state.siswa.find(x => x.ID_Siswa === id);
       if (!s) return;
+      if (!isSiswaInGuruWilayah(s)) {
+        showToast("Anda hanya dapat mengedit siswa di Desa & Kelompok Anda.", true);
+        return;
+      }
       document.getElementById("modalSiswaTitle").textContent = "✏️ Edit Data Siswa";
       document.getElementById("editSiswaId").value = s.ID_Siswa;
       document.getElementById("inputSiswaNis").value = s.NIS || "";
@@ -4774,6 +4995,7 @@
       document.getElementById("inputSiswaOrtu").value = s.Nama_Ortu || "";
       document.getElementById("inputSiswaHp").value = s.No_HP || "";
       document.getElementById("inputSiswaStatus").value = s.Status || "Aktif";
+      applyGuruWilayahToSiswaModal();
       document.getElementById("modalSiswa").classList.remove("hidden");
     }
 
@@ -4783,14 +5005,23 @@
       const nisInput = document.getElementById("inputSiswaNis").value.trim();
       const generatedNis = nisInput || ("PPG-" + String(state.siswa.length + 1).padStart(3, "0"));
 
+      const isGuru = String(state.role || "").toLowerCase() === "guru";
+      const guruWilayah = getCurrentGuruWilayah();
+      const finalDesa = (isGuru && guruWilayah.desa)
+        ? guruWilayah.desa
+        : document.getElementById("inputSiswaDesa").value.trim();
+      const finalKelompok = (isGuru && guruWilayah.kelompok)
+        ? guruWilayah.kelompok
+        : document.getElementById("inputSiswaKelompok").value.trim();
+
       const item = {
         ID_Siswa: id || "SIS-" + Date.now().toString().slice(-6),
         NIS: generatedNis,
         Nama_Siswa: document.getElementById("inputSiswaNama").value.trim(),
         Jenis_Kelamin: document.getElementById("inputSiswaJK").value,
         Jenjang_Kelas: document.getElementById("inputSiswaJenjang").value,
-        Desa: document.getElementById("inputSiswaDesa").value.trim(),
-        Kelompok: document.getElementById("inputSiswaKelompok").value.trim(),
+        Desa: finalDesa,
+        Kelompok: finalKelompok,
         Nama_Ortu: document.getElementById("inputSiswaOrtu").value.trim(),
         No_HP: document.getElementById("inputSiswaHp").value.trim(),
         Status: document.getElementById("inputSiswaStatus").value
@@ -4810,12 +5041,25 @@
       renderNilaiBatchInput();
       showToast("Menyimpan data siswa ke Spreadsheet...");
       try {
-        await apiPost({ action: "saveSiswa", data: item });
+        const res = await apiPost({ action: "saveSiswa", data: item, ...getGuruActorMeta() });
+        if (res && res.status === "success" && res.data) {
+          const idx = state.siswa.findIndex(x => x.ID_Siswa === item.ID_Siswa);
+          if (idx > -1) state.siswa[idx] = res.data;
+          persistLocal();
+          renderDatabaseSiswa();
+          renderAbsensiSiswaInput();
+          renderNilaiBatchInput();
+        }
         showToast("✅ Data siswa tersimpan & sinkron dengan Absensi & Nilai!");
       } catch (err) {}
     }
 
     async function deleteSiswa(id) {
+      const target = state.siswa.find(x => x.ID_Siswa === id);
+      if (target && !isSiswaInGuruWilayah(target)) {
+        showToast("Tidak diizinkan menghapus siswa dari Desa/Kelompok lain.", true);
+        return;
+      }
       if (!confirm("Hapus siswa ini dari database?")) return;
       state.siswa = state.siswa.filter(x => x.ID_Siswa !== id);
       persistLocal();
@@ -4824,7 +5068,11 @@
       renderNilaiBatchInput();
       showToast("Data siswa dihapus.");
       try {
-        await apiPost({ action: "deleteSiswa", id });
+        const res = await apiPost({ action: "deleteSiswa", id, ...getGuruActorMeta() });
+        if (res && res.status === "error") {
+          showToast("❌ " + res.message, true);
+          await loadInitialData();
+        }
       } catch (err) {}
     }
 
@@ -4836,7 +5084,7 @@
       const tanggal = document.getElementById("absSiswaTanggal").value;
       const jenjangFilter = document.getElementById("absSiswaJenjangFilter").value || "ALL";
 
-      const siswaAktif = (state.siswa || []).filter(s => {
+      const siswaAktif = getScopedSiswaList().filter(s => {
         const isAktif = String(s.Status || "Aktif").toLowerCase() === "aktif";
         const matchJenjang = matchesJenjangFilter(s.Jenjang_Kelas, jenjangFilter);
         return isAktif && matchJenjang;
@@ -4973,7 +5221,8 @@
       try {
         await apiPost({
           action: "saveAbsensiSiswa",
-          data: { tanggal, sesi, jenjangFilter, namaGuru, list }
+          data: { tanggal, sesi, jenjangFilter, namaGuru, list },
+          ...getGuruActorMeta()
         });
       } catch (err) {}
 
@@ -5015,7 +5264,7 @@
       if (!tbody) return;
 
       const grouped = {};
-      (state.absensiSiswa || []).forEach(item => {
+      (state.absensiSiswa || []).filter(isAbsensiSiswaInGuruWilayah).forEach(item => {
         const tgl = formatDateStr(item.Tanggal);
         if (!grouped[tgl]) {
           grouped[tgl] = {
@@ -5074,13 +5323,15 @@
 
     async function deleteAbsensiSiswaByDate(tgl) {
       if (!confirm(`Hapus seluruh rekaman absensi siswa pada tanggal ${tgl}?`)) return;
-      state.absensiSiswa = state.absensiSiswa.filter(x => formatDateStr(x.Tanggal) !== tgl);
+      state.absensiSiswa = state.absensiSiswa.filter(
+        x => !(formatDateStr(x.Tanggal) === tgl && isAbsensiSiswaInGuruWilayah(x))
+      );
       persistLocal();
       renderRiwayatAbsensiSiswa();
       renderAbsensiSiswaInput();
       showToast("Rekaman absensi siswa dihapus.");
       try {
-        await apiPost({ action: "deleteAbsensiSiswa", tanggal: tgl });
+        await apiPost({ action: "deleteAbsensiSiswa", tanggal: tgl, ...getGuruActorMeta() });
       } catch (err) {}
     }
 
@@ -5088,12 +5339,18 @@
     async function saveJurnalForm(e) {
       e.preventDefault();
       const id = document.getElementById("editJurnalId").value;
+      const isGuru = String(state.role || "").toLowerCase() === "guru";
+      const guruWilayah = getCurrentGuruWilayah();
+      const finalKelompok = (isGuru && guruWilayah.kelompok)
+        ? guruWilayah.kelompok
+        : document.getElementById("jurnalKelompok").value.trim();
+
       const item = {
         ID_Jurnal: id || "JRN-" + Date.now().toString().slice(-6),
         Tanggal: document.getElementById("jurnalTanggal").value,
         Waktu_Belajar: document.getElementById("jurnalWaktu").value.trim(),
         Jenjang_Kelas: document.getElementById("jurnalJenjang").value,
-        Kelompok: document.getElementById("jurnalKelompok").value.trim(),
+        Kelompok: finalKelompok,
         Mata_Pelajaran: document.getElementById("jurnalMapel").value,
         Materi_Pokok: document.getElementById("jurnalMateri").value.trim(),
         Metode_Kegiatan: document.getElementById("jurnalMetode").value.trim(),
@@ -5114,7 +5371,7 @@
       renderJurnalList();
       showToast("Menyimpan jurnal pembelajaran...");
       try {
-        await apiPost({ action: "saveJurnal", data: item });
+        await apiPost({ action: "saveJurnal", data: item, ...getGuruActorMeta() });
         showToast("✅ Jurnal pembelajaran tersimpan!");
       } catch (err) {}
     }
@@ -5146,6 +5403,7 @@
       document.getElementById("jurnalMetode").value = "";
       document.getElementById("jurnalEvaluasi").value = "";
       if (state.user) document.getElementById("jurnalGuruNama").value = state.user.nama;
+      applyGuruWilayahToJurnalForm();
     }
 
     async function deleteJurnal(id) {
@@ -5165,7 +5423,7 @@
 
       const filterJenjang = document.getElementById("filterJurnalJenjang").value || "ALL";
       const list = (state.jurnal || [])
-        .filter(j => matchesJenjangFilter(j.Jenjang_Kelas, filterJenjang))
+        .filter(j => isJurnalInGuruWilayah(j) && matchesJenjangFilter(j.Jenjang_Kelas, filterJenjang))
         .sort((a, b) => formatDateStr(b.Tanggal).localeCompare(formatDateStr(a.Tanggal)));
 
       if (!list.length) {
@@ -5213,7 +5471,7 @@
       if (!tbody) return;
 
       const jenjangFilter = document.getElementById("nilaiJenjangFilter").value || "ALL";
-      const siswaAktif = (state.siswa || []).filter(s => {
+      const siswaAktif = getScopedSiswaList().filter(s => {
         const isAktif = String(s.Status || "Aktif").toLowerCase() === "aktif";
         const matchJenjang = matchesJenjangFilter(s.Jenjang_Kelas, jenjangFilter);
         return isAktif && matchJenjang;
@@ -5342,9 +5600,10 @@
 
       const filtered = (state.nilaiSiswa || [])
         .filter(n => {
+          const matchWilayah = isNilaiSiswaInGuruWilayah(n);
           const matchMapel = mapelFilter === "ALL" || n.Mata_Pelajaran === mapelFilter;
           const matchKey = !keyword || String(n.Nama_Siswa || "").toLowerCase().includes(keyword);
-          return matchMapel && matchKey;
+          return matchWilayah && matchMapel && matchKey;
         })
         .sort((a, b) => formatDateStr(b.Tanggal).localeCompare(formatDateStr(a.Tanggal)));
 
