@@ -308,26 +308,17 @@
         </div>
       </div>
 
-      <!-- Navigasi 5 Tab Khusus Role Guru Pengajar -->
+      <!-- Navigasi 3 Tab Khusus Role Guru Pengajar -->
       <div id="navTabsGuru" class="hidden bg-teal-950/30 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-2 overflow-x-auto py-2">
-          <button type="button" onclick="switchGuruTab('guru-absensi')" id="guruTabBtn-guru-absensi" class="guru-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-teal-900 shadow whitespace-nowrap">
-            ✅ 1. Absensi Siswa
+          <button type="button" onclick="switchGuruTab('guru-lap-akademik')" id="guruTabBtn-guru-lap-akademik" class="guru-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-teal-900 shadow whitespace-nowrap">
+            📘 1. Laporan Akademik
           </button>
-          <button type="button" onclick="switchGuruTab('guru-jurnal')" id="guruTabBtn-guru-jurnal" class="guru-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10 whitespace-nowrap">
-            📖 2. Jurnal Pembelajaran
+          <button type="button" onclick="switchGuruTab('guru-lap-sarpras')" id="guruTabBtn-guru-lap-sarpras" class="guru-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10 whitespace-nowrap">
+            🏗️ 2. Pengajuan Sarpras
           </button>
-          <button type="button" onclick="switchGuruTab('guru-nilai')" id="guruTabBtn-guru-nilai" class="guru-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10 whitespace-nowrap">
-            📝 3. Input Nilai
-          </button>
-          <button type="button" onclick="switchGuruTab('guru-siswa')" id="guruTabBtn-guru-siswa" class="guru-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10 whitespace-nowrap">
-            🎓 4. Database Siswa
-          </button>
-          <button type="button" onclick="switchGuruTab('guru-proker')" id="guruTabBtn-guru-proker" class="guru-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10 whitespace-nowrap">
-            🎯 5. Proker Bulan Berjalan
-          </button>
-          <button type="button" onclick="switchGuruTab('guru-laporan')" id="guruTabBtn-guru-laporan" class="guru-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10 whitespace-nowrap">
-            📤 6. Laporan &amp; Ajuan
+          <button type="button" onclick="switchGuruTab('guru-lap-bk')" id="guruTabBtn-guru-lap-bk" class="guru-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10 whitespace-nowrap">
+            💬 3. Laporan Siswa BK
           </button>
         </div>
       </div>
@@ -1474,593 +1465,220 @@
       </div>
 
       <!-- ========================================================================= -->
-      <!-- BAGIAN KHUSUS ROLE GURU PENGAJAR (6 TAB PEMBELAJARAN, PROKER & LAPORAN)   -->
+      <!-- BAGIAN KHUSUS ROLE GURU PENGAJAR (3 TAB LAPORAN TERINTEGRASI)            -->
       <!-- ========================================================================= -->
       <div id="guruTabsWrapper" class="hidden space-y-6">
 
-        <!-- ==================== GURU TAB 1: ABSENSI KEHADIRAN SISWA ==================== -->
-        <div id="guruTabContent-guru-absensi" class="space-y-6">
-          <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-emerald-600">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-sky-100">
-              <div>
-                <h2 class="text-lg font-extrabold text-teal-950" id="formAbsensiSiswaTitle">✅ Input Absensi Kehadiran Siswa</h2>
-                <p class="text-xs text-slate-600">Daftar siswa otomatis tersinkron dari Database Siswa. Pilih tanggal &amp; jenjang kelas, lalu tandai kehadiran.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="markAllSiswaHadir()" class="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold transition">
-                  ✓ Tandai Semua Hadir
-                </button>
-                <button type="button" onclick="resetAbsensiSiswaForm()" class="px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">
-                  + Sesi Baru
-                </button>
-              </div>
+        <!-- TAB 1: LAPORAN AKADEMIK (TERKONEKSI KE AKADEMIK > TAB KURIKULUM) -->
+        <div id="guruTabContent-guru-lap-akademik" class="space-y-6">
+          <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-teal-600">
+            <div class="mb-4">
+              <h2 class="text-lg font-extrabold text-teal-950">📘 Laporan Akademik Kelompok</h2>
+              <p class="text-xs text-slate-600">Otomatis masuk ke <b>Role Akademik → Tab Kurikulum</b> dan monitoring Admin.</p>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+            <form onsubmit="saveLaporanAkademikGuruForm(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-teal-50/70 p-4 rounded-xl border border-teal-200">
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tanggal Pertemuan</label>
-                <input type="date" id="absSiswaTanggal" onchange="renderAbsensiSiswaInput()" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50/40 text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+                <label class="block text-xs font-bold text-teal-900 mb-1">Tanggal Laporan</label>
+                <input type="date" id="glAkTanggal" required class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Sesi / Waktu Belajar</label>
-                <input type="text" id="absSiswaSesi" value="Pengajian Rutin" placeholder="Contoh: Pengajian Ba'da Maghrib" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50/40 text-sm focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+                <label class="block text-xs font-bold text-teal-900 mb-1">Periode Bulan</label>
+                <select id="glAkBulan" required class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white"></select>
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Filter Jenjang / Kelas</label>
-                <select id="absSiswaJenjangFilter" onchange="renderAbsensiSiswaInput()" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white text-sm font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
-                  <option value="ALL">Semua Jenjang Aktif</option>
-                </select>
+                <label class="block text-xs font-bold text-teal-900 mb-1">Tahun</label>
+                <input type="number" id="glAkTahun" required min="2020" max="2035" class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Guru Pengajar</label>
-                <input type="text" id="absSiswaGuruNama" placeholder="Nama Guru Pengajar" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50/40 text-sm focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+                <label class="block text-xs font-bold text-teal-900 mb-1">Kelompok</label>
+                <input type="text" id="glAkKelompok" required placeholder="Nama Kelompok" class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
               </div>
-            </div>
-
-            <!-- Rekap Singkat Kehadiran Siswa -->
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">
-              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">
-                <div class="text-[11px] font-bold text-emerald-700">HADIR</div>
-                <div id="siswaCountHadir" class="text-xl font-extrabold text-emerald-800">0</div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-teal-900 mb-1">Rekapitulasi Kehadiran</label>
+                <input type="text" id="glAkRekapHadir" required placeholder="Mis: Hadir 24, Izin 2, Sakit 1, Alfa 1 (dari 28 siswa)" class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
               </div>
-              <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-center">
-                <div class="text-[11px] font-bold text-amber-700">SAKIT</div>
-                <div id="siswaCountSakit" class="text-xl font-extrabold text-amber-800">0</div>
-              </div>
-              <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-center">
-                <div class="text-[11px] font-bold text-sky-700">IZIN</div>
-                <div id="siswaCountIzin" class="text-xl font-extrabold text-sky-800">0</div>
-              </div>
-              <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 text-center">
-                <div class="text-[11px] font-bold text-rose-700">ALPA</div>
-                <div id="siswaCountAlpa" class="text-xl font-extrabold text-rose-800">0</div>
-              </div>
-              <div class="col-span-2 sm:col-span-1 bg-teal-50 border border-teal-200 rounded-xl p-3 text-center">
-                <div class="text-[11px] font-bold text-teal-700">KEHADIRAN</div>
-                <div id="siswaPersenHadir" class="text-xl font-extrabold text-teal-900">0%</div>
-              </div>
-            </div>
-
-            <!-- Tabel Input Absensi Siswa -->
-            <div class="overflow-x-auto rounded-xl border border-sky-200 mb-5">
-              <table class="w-full text-sm text-left">
-                <thead class="bg-teal-800 text-white text-xs uppercase">
-                  <tr>
-                    <th class="px-3 py-3 text-center w-12">No</th>
-                    <th class="px-4 py-3">Nama Siswa</th>
-                    <th class="px-4 py-3">Jenjang / Kelas</th>
-                    <th class="px-4 py-3">Kelompok</th>
-                    <th class="px-4 py-3">Status Kehadiran</th>
-                    <th class="px-4 py-3">Keterangan</th>
-                  </tr>
-                </thead>
-                <tbody id="tableAbsensiSiswaInputBody" class="divide-y divide-sky-100 bg-white"></tbody>
-              </table>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-sky-100">
-              <button type="button" onclick="shareAbsensiSiswaWa()" class="px-4 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">
-                💬 Kirim Rekap ke WhatsApp
-              </button>
-              <button type="button" id="btnSaveAbsensiSiswa" onclick="saveAbsensiSiswa()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white text-sm font-bold shadow-md transition">
-                💾 Simpan Absensi Kehadiran Siswa
-              </button>
-            </div>
-          </div>
-
-          <!-- Riwayat Sesi Absensi Siswa -->
-          <div class="glass-card rounded-2xl p-5 sm:p-6">
-            <h3 class="text-base font-extrabold text-teal-950 mb-3">📋 Riwayat Rekaman Absensi Siswa</h3>
-            <div class="overflow-x-auto rounded-xl border border-sky-200">
-              <table class="w-full text-sm text-left">
-                <thead class="bg-emerald-700 text-white text-xs uppercase">
-                  <tr>
-                    <th class="px-4 py-3">Tanggal</th>
-                    <th class="px-4 py-3">Sesi &amp; Jenjang</th>
-                    <th class="px-4 py-3">Guru Pengajar</th>
-                    <th class="px-4 py-3 text-center">Rekap (H / S / I / A)</th>
-                    <th class="px-4 py-3 text-center">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody id="tableRiwayatAbsensiSiswa" class="divide-y divide-sky-100 bg-white"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== GURU TAB 2: JURNAL PEMBELAJARAN ==================== -->
-        <div id="guruTabContent-guru-jurnal" class="hidden space-y-6">
-          <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-sky-600">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-sky-100">
               <div>
-                <h2 id="formJurnalTitle" class="text-lg font-extrabold text-blue-950">📖 Input Jurnal Pembelajaran Harian</h2>
-                <p class="text-xs text-slate-600">Catat materi ajar, target kurikulum, metode penyampaian, dan evaluasi perkembangan siswa</p>
+                <label class="block text-xs font-bold text-teal-900 mb-1">% Kehadiran</label>
+                <input type="number" id="glAkPctHadir" required min="0" max="100" step="0.1" placeholder="0–100" class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
               </div>
-              <button type="button" onclick="resetJurnalForm()" class="px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold">
-                + Jurnal Baru
-              </button>
-            </div>
-
-            <form onsubmit="saveJurnalForm(event)" class="space-y-4">
-              <input type="hidden" id="editJurnalId" />
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tanggal Mengajar</label>
-                  <input type="date" id="jurnalTanggal" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50/40 text-sm focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Waktu / Sesi</label>
-                  <input type="text" id="jurnalWaktu" required placeholder="Contoh: Ba'da Maghrib - 20.00" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50/40 text-sm focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jenjang / Kelas</label>
-                  <select id="jurnalJenjang" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none"></select>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kelompok / Tempat</label>
-                  <input type="text" id="jurnalKelompok" required placeholder="Contoh: Masjid Al-Ikhlas / Kelompok 1" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50/40 text-sm focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Bidang / Mata Pelajaran</label>
-                  <select id="jurnalMapel" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none"></select>
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Materi Pokok / Target Kurikulum</label>
-                  <input type="text" id="jurnalMateri" required placeholder="Contoh: Makna &amp; Keterangan Surat Al-Baqarah ayat 1-10, Praktik Wudhu..." class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50/40 text-sm focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="sm:col-span-2">
-                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Metode &amp; Jalannya Kegiatan Pembelajaran</label>
-                  <textarea id="jurnalMetode" rows="3" required placeholder="Uraikan metode penyampaian materi (simakan, hafalan, tanya jawab, praktik) dan respon siswa..." class="w-full p-3 rounded-xl border border-sky-200 bg-sky-50/40 text-sm focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none"></textarea>
-                </div>
-                <div class="space-y-3">
-                  <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jumlah Siswa Hadir</label>
-                    <input type="number" id="jurnalJumlahHadir" min="0" value="0" class="w-full px-3.5 py-2 rounded-xl border border-sky-200 bg-sky-50/40 text-sm font-bold focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Guru Pengajar</label>
-                    <input type="text" id="jurnalGuruNama" required class="w-full px-3.5 py-2 rounded-xl border border-sky-200 bg-sky-50/40 text-sm focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none" />
-                  </div>
-                </div>
-              </div>
-
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Catatan Evaluasi &amp; Tindak Lanjut</label>
-                <input type="text" id="jurnalEvaluasi" placeholder="Catatan kendala pembelajaran, siswa yang perlu bimbingan khusus, atau rencana pertemuan berikutnya..." class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50/40 text-sm focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none" />
+                <label class="block text-xs font-bold text-teal-900 mb-1">% Ketercapaian Materi</label>
+                <input type="number" id="glAkPctMateri" required min="0" max="100" step="0.1" placeholder="0–100" class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
               </div>
-
-              <div class="flex flex-wrap justify-end gap-2.5 pt-3 border-t border-sky-100">
-                <button type="submit" id="btnSaveJurnal" class="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow transition">
-                  💾 Simpan Jurnal Pembelajaran
+              <div class="sm:col-span-4">
+                <label class="block text-xs font-bold text-teal-900 mb-1">Materi yang Sudah Diajarkan</label>
+                <textarea id="glAkMateri" required rows="2" placeholder="Tuliskan materi/bahasan yang telah diajarkan..." class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white"></textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-teal-900 mb-1">Kendala yang Dihadapi <span class="font-normal text-slate-500">(opsional)</span></label>
+                <textarea id="glAkKendala" rows="2" placeholder="Kosongkan jika tidak ada kendala" class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white"></textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-teal-900 mb-1">Usulan Peningkatan SDM <span class="font-normal text-slate-500">(opsional)</span></label>
+                <textarea id="glAkUsulan" rows="2" placeholder="Kosongkan jika tidak ada usulan" class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white"></textarea>
+              </div>
+              <div class="sm:col-span-4 flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow transition">
+                  📤 Kirim Laporan Akademik
                 </button>
               </div>
             </form>
           </div>
 
-          <!-- Daftar Riwayat Jurnal Pembelajaran -->
           <div class="glass-card rounded-2xl p-5 sm:p-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div>
-                <h3 class="text-base font-extrabold text-blue-950">📚 Riwayat Jurnal Pembelajaran</h3>
-                <p class="text-xs text-slate-600">Arsip catatan kegiatan belajar mengajar yang tersimpan di Spreadsheet</p>
-              </div>
-              <select id="filterJurnalJenjang" onchange="renderJurnalList()" class="px-3 py-1.5 rounded-xl border border-sky-200 bg-white text-xs font-bold text-blue-950 outline-none">
-                <option value="ALL">Semua Jenjang</option>
-              </select>
-            </div>
-            <div class="overflow-x-auto rounded-xl border border-sky-200">
-              <table class="w-full text-sm text-left">
-                <thead class="bg-blue-900 text-white text-xs uppercase">
+            <h3 class="text-sm font-extrabold text-teal-950 mb-3">📋 Riwayat Laporan Akademik Terkirim</h3>
+            <div class="overflow-x-auto rounded-xl border border-teal-200">
+              <table class="w-full text-xs">
+                <thead class="bg-teal-700 text-white">
                   <tr>
-                    <th class="px-4 py-3">Tanggal &amp; Waktu</th>
-                    <th class="px-4 py-3">Jenjang / Kelompok</th>
-                    <th class="px-4 py-3">Mata Pelajaran &amp; Materi</th>
-                    <th class="px-4 py-3">Evaluasi &amp; Pengajar</th>
-                    <th class="px-4 py-3 text-center">Aksi</th>
+                    <th class="px-3 py-2 text-left">Tgl / Periode</th>
+                    <th class="px-3 py-2 text-left">Kehadiran</th>
+                    <th class="px-3 py-2 text-center">Capaian Materi</th>
+                    <th class="px-3 py-2 text-left">Materi Diajarkan</th>
+                    <th class="px-3 py-2 text-left">Kendala / Usulan SDM</th>
+                    <th class="px-3 py-2 text-left">Status &amp; Tanggapan Kurikulum</th>
+                    <th class="px-3 py-2 text-center">Aksi</th>
                   </tr>
                 </thead>
-                <tbody id="tableJurnalBody" class="divide-y divide-sky-100 bg-white"></tbody>
+                <tbody id="glTable-akademik" class="divide-y divide-teal-100 bg-white"></tbody>
               </table>
             </div>
           </div>
         </div>
 
-        <!-- ==================== GURU TAB 3: INPUT NILAI SISWA ==================== -->
-        <div id="guruTabContent-guru-nilai" class="hidden space-y-6">
-          <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-indigo-600">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-sky-100">
-              <div>
-                <h2 class="text-lg font-extrabold text-blue-950">📝 Input Nilai Hasil Belajar &amp; Evaluasi Siswa</h2>
-                <p class="text-xs text-slate-600">Isi nilai (0–100) untuk setiap siswa berdasarkan jenjang dan mata pelajaran. Predikat dihitung otomatis.</p>
-              </div>
-              <div class="px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-right">
-                <div class="text-[10px] font-bold uppercase text-indigo-700">Rata-rata Kelas (Input)</div>
-                <div id="nilaiRataKelasPreview" class="text-base font-extrabold text-indigo-950">0.0</div>
-              </div>
+        <!-- TAB 2: PENGAJUAN SARPRAS (TERKONEKSI KE SARPRAS > TAB SARPRAS) -->
+        <div id="guruTabContent-guru-lap-sarpras" class="hidden space-y-6">
+          <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-amber-500">
+            <div class="mb-4">
+              <h2 class="text-lg font-extrabold text-amber-950">🏗️ Pengajuan Sarana &amp; Prasarana Kelompok</h2>
+              <p class="text-xs text-slate-600">Otomatis masuk sebagai laporan ajuan pengadaan di <b>Role Sarpras → Tab Sarpras</b>.</p>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 mb-5">
+            <form onsubmit="saveAjuanSarprasForm(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-amber-50/70 p-4 rounded-xl border border-amber-200">
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tanggal Penilaian</label>
-                <input type="date" id="nilaiTanggal" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-sky-50/40 text-xs font-semibold focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none" />
+                <label class="block text-xs font-bold text-amber-900 mb-1">Tanggal Ajuan</label>
+                <input type="date" id="glAjTanggal" required class="w-full px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Semester &amp; Tahun</label>
-                <div class="flex gap-1.5">
-                  <select id="nilaiSemester" class="w-1/2 px-2 py-2.5 rounded-xl border border-sky-200 bg-white text-xs font-bold outline-none">
-                    <option value="Ganjil">Ganjil</option>
-                    <option value="Genap">Genap</option>
-                  </select>
-                  <input type="text" id="nilaiTahunAjaran" value="2026/2027" class="w-1/2 px-2 py-2.5 rounded-xl border border-sky-200 bg-white text-xs font-bold outline-none" />
-                </div>
+                <label class="block text-xs font-bold text-amber-900 mb-1">Kelompok</label>
+                <input type="text" id="glAjKelompok" required placeholder="Nama Kelompok" class="w-full px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-amber-900 mb-1">Nama Barang / Sarpras</label>
+                <input type="text" id="glAjBarang" required placeholder="Mis: Papan tulis, Meja lipat, Speaker..." class="w-full px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Filter Jenjang Siswa</label>
-                <select id="nilaiJenjangFilter" onchange="renderNilaiBatchInput()" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white text-xs font-bold focus:ring-2 focus:ring-indigo-500 outline-none">
-                  <option value="ALL">Semua Jenjang Aktif</option>
+                <label class="block text-xs font-bold text-amber-900 mb-1">Jumlah</label>
+                <input type="number" id="glAjJumlah" required min="1" value="1" class="w-full px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-amber-900 mb-1">Estimasi Harga Satuan (Rp)</label>
+                <input type="number" id="glAjHarga" min="0" value="0" class="w-full px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-amber-900 mb-1">Tingkat Urgensi</label>
+                <select id="glAjUrgensi" class="w-full px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white">
+                  <option value="Rendah">Rendah</option>
+                  <option value="Sedang" selected>Sedang</option>
+                  <option value="Tinggi">Tinggi</option>
+                  <option value="Mendesak">Mendesak</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Mata Pelajaran / Materi</label>
-                <select id="nilaiMapel" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white text-xs font-bold focus:ring-2 focus:ring-indigo-500 outline-none"></select>
+                <label class="block text-xs font-bold text-amber-900 mb-1">Keterangan / Alasan</label>
+                <input type="text" id="glAjKet" placeholder="Kebutuhan kelas/kelompok" class="w-full px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
               </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jenis Penilaian</label>
-                <select id="nilaiJenis" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white text-xs font-bold focus:ring-2 focus:ring-indigo-500 outline-none">
-                  <option value="Harian / Hafalan">Harian / Hafalan</option>
-                  <option value="Ujian Tengah Semester">Ujian Tengah Semester</option>
-                  <option value="Ujian Akhir / Munaqosyah">Ujian Akhir / Munaqosyah</option>
-                  <option value="Praktik Ibadah">Praktik Ibadah</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Tabel Input Nilai Massal -->
-            <div class="overflow-x-auto rounded-xl border border-indigo-200 mb-5">
-              <table class="w-full text-sm text-left">
-                <thead class="bg-indigo-800 text-white text-xs uppercase">
-                  <tr>
-                    <th class="px-3 py-3 text-center w-12">No</th>
-                    <th class="px-4 py-3">Nama Siswa</th>
-                    <th class="px-4 py-3">Jenjang / Kelompok</th>
-                    <th class="px-4 py-3 text-center w-32">Nilai (0-100)</th>
-                    <th class="px-4 py-3 text-center w-44">Predikat Otomatis</th>
-                    <th class="px-4 py-3">Catatan Guru</th>
-                  </tr>
-                </thead>
-                <tbody id="tableNilaiBatchBody" class="divide-y divide-indigo-100 bg-white"></tbody>
-              </table>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-sky-100">
-              <span class="text-xs text-slate-500">* Kosongkan kolom nilai untuk siswa yang belum mengikuti ujian pada sesi ini.</span>
-              <button type="button" id="btnSaveNilaiBatch" onclick="saveNilaiBatch()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-800 hover:from-indigo-700 hover:to-blue-900 text-white text-sm font-bold shadow-md transition">
-                💾 Simpan Semua Nilai Terisi
-              </button>
-            </div>
-          </div>
-
-          <!-- Rekap & Daftar Nilai Tersimpan -->
-          <div class="glass-card rounded-2xl p-5 sm:p-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div>
-                <h3 class="text-base font-extrabold text-blue-950">📊 Rekap Daftar Nilai Tersimpan</h3>
-                <p class="text-xs text-slate-600">Filter berdasarkan mata pelajaran atau cari nama siswa</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <input type="text" id="searchRekapNilai" oninput="renderRekapNilaiTable()" placeholder="Cari nama siswa..." class="px-3 py-1.5 rounded-xl border border-sky-200 bg-white text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
-                <select id="filterRekapNilaiMapel" onchange="renderRekapNilaiTable()" class="px-3 py-1.5 rounded-xl border border-sky-200 bg-white text-xs font-bold text-blue-950 outline-none">
-                  <option value="ALL">Semua Mapel</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="overflow-x-auto rounded-xl border border-sky-200">
-              <table class="w-full text-sm text-left">
-                <thead class="bg-slate-800 text-white text-xs uppercase">
-                  <tr>
-                    <th class="px-4 py-3">Tanggal</th>
-                    <th class="px-4 py-3">Nama Siswa</th>
-                    <th class="px-4 py-3">Jenjang</th>
-                    <th class="px-4 py-3">Mata Pelajaran &amp; Jenis</th>
-                    <th class="px-4 py-3 text-center">Nilai</th>
-                    <th class="px-4 py-3 text-center">Predikat</th>
-                    <th class="px-4 py-3">Catatan</th>
-                    <th class="px-4 py-3 text-center">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody id="tableRekapNilaiBody" class="divide-y divide-sky-100 bg-white"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== GURU TAB 4: DATABASE SISWA (TAMBAH, EDIT, HAPUS) ==================== -->
-        <div id="guruTabContent-guru-siswa" class="hidden space-y-6">
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div class="glass-card rounded-2xl p-4 border-l-4 border-l-teal-600">
-              <div class="text-xs font-bold text-slate-500 uppercase">Total Siswa Database</div>
-              <div id="statTotalSiswa" class="text-2xl font-extrabold text-teal-950 mt-1">0</div>
-            </div>
-            <div class="glass-card rounded-2xl p-4 border-l-4 border-l-emerald-500">
-              <div class="text-xs font-bold text-slate-500 uppercase">Siswa Aktif</div>
-              <div id="statSiswaAktif" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
-            </div>
-            <div class="glass-card rounded-2xl p-4 border-l-4 border-l-sky-600">
-              <div class="text-xs font-bold text-slate-500 uppercase">Laki-laki</div>
-              <div id="statSiswaLaki" class="text-2xl font-extrabold text-sky-800 mt-1">0</div>
-            </div>
-            <div class="glass-card rounded-2xl p-4 border-l-4 border-l-pink-500">
-              <div class="text-xs font-bold text-slate-500 uppercase">Perempuan</div>
-              <div id="statSiswaPerempuan" class="text-2xl font-extrabold text-pink-700 mt-1">0</div>
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5 sm:p-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <h2 class="text-lg font-extrabold text-teal-950">🎓 Database Induk Siswa / Generus PPG</h2>
-                  <span id="badgeWilayahSiswa" class="hidden px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900 border border-teal-200 text-[11px] font-bold"></span>
-                </div>
-                <p class="text-xs text-slate-600">Tambah, edit, dan hapus data siswa (PAUD, SD Kelas 1–6, Pra-Remaja, Remaja, Pra-Nikah). Perubahan langsung terhubung ke Absensi Siswa &amp; Input Nilai.</p>
-              </div>
-              <button type="button" onclick="openSiswaModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
-                + Tambah Siswa Baru
-              </button>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3 mb-4">
-              <input type="text" id="searchDatabaseSiswa" oninput="renderDatabaseSiswa()" placeholder="🔍 Cari nama siswa, NIS, atau kelompok..." class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-sky-200 bg-sky-50/40 text-xs focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
-              <select id="filterDatabaseSiswaJenjang" onchange="renderDatabaseSiswa()" class="px-3.5 py-2 rounded-xl border border-sky-200 bg-white text-xs font-bold text-slate-800 outline-none">
-                <option value="ALL">Semua Jenjang</option>
-              </select>
-            </div>
-
-            <div class="overflow-x-auto rounded-xl border border-sky-200">
-              <table class="w-full text-sm text-left">
-                <thead class="bg-teal-800 text-white text-xs uppercase">
-                  <tr>
-                    <th class="px-3 py-3 text-center w-12">No</th>
-                    <th class="px-4 py-3">NIS</th>
-                    <th class="px-4 py-3">Nama Siswa</th>
-                    <th class="px-4 py-3 text-center">L/P</th>
-                    <th class="px-4 py-3">Jenjang / Kelas</th>
-                    <th class="px-4 py-3">Desa / Kelompok</th>
-                    <th class="px-4 py-3">Orang Tua / HP</th>
-                    <th class="px-4 py-3 text-center">Status</th>
-                    <th class="px-4 py-3 text-center">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody id="tableDatabaseSiswaBody" class="divide-y divide-sky-100 bg-white"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== GURU TAB 5: PROKER BULAN BERJALAN ==================== -->
-        <div id="guruTabContent-guru-proker" class="hidden space-y-6">
-          <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-sky-600">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-sky-100">
-              <div>
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold uppercase tracking-wide mb-1">
-                  🔗 Terkoneksi Langsung dengan Tab Program Kerja Pengurus
-                </div>
-                <h2 class="text-lg font-extrabold text-blue-950">🎯 Monitoring Program Kerja Bulan Berjalan</h2>
-                <p class="text-xs text-slate-600">Menampilkan agenda Program Kerja PPG pada bulan berjalan agar selaras dengan kegiatan pembelajaran</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 bg-sky-50 border border-sky-200 px-3 py-2 rounded-xl">
-                <label for="guruFilterTahunProker" class="text-xs font-bold text-sky-900">Tahun:</label>
-                <select id="guruFilterTahunProker" onchange="renderGuruProkerBulanBerjalan()" class="px-2.5 py-1 rounded-lg border border-sky-300 bg-white text-xs font-extrabold text-blue-950 outline-none"></select>
-
-                <label for="guruFilterBulanProker" class="text-xs font-bold text-sky-900 ml-1">Bulan:</label>
-                <select id="guruFilterBulanProker" onchange="renderGuruProkerBulanBerjalan()" class="px-2.5 py-1 rounded-lg border border-sky-300 bg-white text-xs font-bold text-blue-950 outline-none"></select>
-
-                <button type="button" onclick="resetGuruProkerCurrent()" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition">
-                  Bulan Ini
+              <div class="sm:col-span-4 flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow transition">
+                  📤 Kirim Ajuan Sarpras
                 </button>
               </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-              <!-- Panel Kiri: Proker Bulan Berjalan -->
-              <div class="rounded-2xl border border-sky-200 bg-gradient-to-b from-sky-50/70 to-white p-4 flex flex-col">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <h3 class="text-sm font-extrabold text-blue-950 flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block"></span>
-                    Agenda Proker <span id="guruLabelBulanProker" class="text-sky-700 underline decoration-sky-300">Bulan Ini</span>
-                  </h3>
-                  <span id="guruBadgeProkerBulanIni" class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold">0 kegiatan</span>
-                </div>
-                <div id="guruListProkerBulanIni" class="space-y-2.5 flex-1"></div>
-              </div>
-
-              <!-- Panel Kanan: Proker Tertunda Bulan Sebelumnya -->
-              <div class="rounded-2xl border border-amber-200 bg-gradient-to-b from-amber-50/70 to-white p-4 flex flex-col">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <h3 class="text-sm font-extrabold text-amber-950 flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
-                    Proker Belum Terlaksana (<span id="guruLabelTahunTertunda">Sebelumnya</span>)
-                  </h3>
-                  <span id="guruBadgeProkerTertunda" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">0 tertunda</span>
-                </div>
-                <div id="guruListProkerTertunda" class="space-y-2.5 flex-1"></div>
-              </div>
-            </div>
+            </form>
           </div>
 
-          <!-- Tabel Seluruh Program Kerja Tahun Berjalan -->
           <div class="glass-card rounded-2xl p-5 sm:p-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div>
-                <h3 class="text-base font-extrabold text-blue-950">📅 Seluruh Jadwal Program Kerja PPG — Tahun <span id="guruLabelTahunAllProker" class="text-sky-700"></span></h3>
-                <p class="text-xs text-slate-600">Data otomatis disinkronkan dari Tab Program Kerja Role Pengurus &amp; Admin</p>
-              </div>
-              <button type="button" onclick="refreshFromServer()" class="px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">
-                🔄 Sinkronkan Proker Terbaru
-              </button>
-            </div>
-            <div class="overflow-x-auto rounded-xl border border-sky-200">
-              <table class="w-full text-sm text-left">
-                <thead class="bg-sky-700 text-white text-xs uppercase">
+            <h3 class="text-sm font-extrabold text-amber-950 mb-3">📋 Riwayat Ajuan Sarpras Kelompok</h3>
+            <div class="overflow-x-auto rounded-xl border border-amber-200">
+              <table class="w-full text-xs">
+                <thead class="bg-amber-600 text-white">
                   <tr>
-                    <th class="px-4 py-3">No</th>
-                    <th class="px-4 py-3">Nama Kegiatan</th>
-                    <th class="px-4 py-3">Penanggungjawab / Bidang</th>
-                    <th class="px-4 py-3">Tempat</th>
-                    <th class="px-4 py-3">Bulan Pelaksanaan</th>
-                    <th class="px-4 py-3 text-center">Status Pelaksanaan</th>
+                    <th class="px-3 py-2 text-left">Tanggal</th>
+                    <th class="px-3 py-2 text-left">Barang</th>
+                    <th class="px-3 py-2 text-center">Jml</th>
+                    <th class="px-3 py-2 text-right">Estimasi Total</th>
+                    <th class="px-3 py-2 text-center">Urgensi</th>
+                    <th class="px-3 py-2 text-left">Status &amp; Tanggapan Sarpras</th>
+                    <th class="px-3 py-2 text-center">Aksi</th>
                   </tr>
                 </thead>
-                <tbody id="guruTableAllProkerBody" class="divide-y divide-sky-100 bg-white"></tbody>
+                <tbody id="glTable-sarpras" class="divide-y divide-amber-100 bg-white"></tbody>
               </table>
             </div>
           </div>
         </div>
 
-        <!-- ==================== GURU TAB 6: LAPORAN & AJUAN GURU ==================== -->
-        <div id="guruTabContent-guru-laporan" class="hidden space-y-6">
-          <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-teal-600">
-            <h2 class="text-lg font-extrabold text-teal-950 mb-1">📤 Laporan Pembelajaran &amp; Ajuan Sarpras</h2>
-            <p class="text-xs text-slate-600 mb-4">Terkirim otomatis ke Role Akademik (Kurikulum/Tendik), Role Sarpras, dan Admin.</p>
-            <div class="flex flex-wrap gap-2 mb-5">
-              <button type="button" onclick="switchGuruLaporanSub('progress')" id="glSubBtn-progress" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 text-white transition">1. Progress Materi</button>
-              <button type="button" onclick="switchGuruLaporanSub('admin')" id="glSubBtn-admin" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. Administrasi Belajar</button>
-              <button type="button" onclick="switchGuruLaporanSub('kendala')" id="glSubBtn-kendala" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. Kendala (ke Tendik)</button>
-              <button type="button" onclick="switchGuruLaporanSub('sarpras')" id="glSubBtn-sarpras" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">4. Ajuan Sarpras</button>
+        <!-- TAB 3: LAPORAN SISWA BK (TERKONEKSI KE BK > TAB LAPORAN DARI KELOMPOK) -->
+        <div id="guruTabContent-guru-lap-bk" class="hidden space-y-6">
+          <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-purple-600">
+            <div class="mb-4">
+              <h2 class="text-lg font-extrabold text-purple-950">💬 Laporan Siswa yang Perlu Ditangani BK</h2>
+              <p class="text-xs text-slate-600">Otomatis masuk ke <b>Role BK → Tab Laporan dari Kelompok</b>.</p>
             </div>
-
-            <!-- Sub 1: Progress Materi -->
-            <div id="glPanel-progress" class="space-y-4">
-              <form onsubmit="saveProgressMateriForm(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-teal-50/60 p-4 rounded-xl border border-teal-200">
-                <input type="hidden" id="glProgId" />
-                <input type="date" id="glProgTanggal" required class="px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
-                <select id="glProgJenjang" class="px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white"></select>
-                <select id="glProgMapel" class="px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white"></select>
-                <input type="text" id="glProgTarget" required placeholder="Materi target..." class="px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white sm:col-span-2" />
-                <input type="number" id="glProgPct" min="0" max="100" required placeholder="Progress (%)" class="px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
-                <input type="text" id="glProgCatatan" placeholder="Catatan..." class="px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white sm:col-span-2" />
-                <button type="submit" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">Simpan Progress</button>
-              </form>
-              <div class="overflow-x-auto rounded-xl border border-teal-200">
-                <table class="w-full text-xs">
-                  <thead class="bg-teal-700 text-white">
-                    <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Jenjang / Mapel</th><th class="px-3 py-2 text-left">Target</th><th class="px-3 py-2 text-center">%</th><th class="px-3 py-2 text-left">Catatan</th><th class="px-3 py-2 text-center">Aksi</th></tr>
-                  </thead>
-                  <tbody id="glTable-progress" class="divide-y divide-teal-100 bg-white"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Sub 2: Administrasi Pembelajaran -->
-            <div id="glPanel-admin" class="hidden space-y-4">
-              <form onsubmit="saveAdminBelajarForm(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-sky-50/60 p-4 rounded-xl border border-sky-200">
-                <input type="hidden" id="glAdmId" />
-                <input type="date" id="glAdmTanggal" required class="px-3 py-2 rounded-lg border border-sky-200 text-xs bg-white" />
-                <select id="glAdmJenjang" class="px-3 py-2 rounded-lg border border-sky-200 text-xs bg-white"></select>
-                <select id="glAdmJenis" class="px-3 py-2 rounded-lg border border-sky-200 text-xs bg-white">
-                  <option>RPP / Silabus</option>
-                  <option>Program Semester</option>
-                  <option>Jadwal Mengajar</option>
-                  <option>Bahan Ajar</option>
-                  <option>Lainnya</option>
+            <form onsubmit="saveLaporanBkGuruForm(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-purple-50/70 p-4 rounded-xl border border-purple-200">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-purple-900 mb-1">Pilih dari Database Siswa <span class="font-normal text-slate-500">(opsional — otomatis mengisi)</span></label>
+                <select id="glBkSiswaPick" onchange="onBkSiswaSelectChange(this.value)" class="w-full px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white">
+                  <option value="">-- Isi manual atau pilih siswa --</option>
                 </select>
-                <input type="text" id="glAdmJudul" required placeholder="Judul dokumen..." class="px-3 py-2 rounded-lg border border-sky-200 text-xs bg-white sm:col-span-2" />
-                <select id="glAdmStatus" class="px-3 py-2 rounded-lg border border-sky-200 text-xs bg-white">
-                  <option>Lengkap</option>
-                  <option>Proses</option>
-                  <option>Belum Ada</option>
-                </select>
-                <input type="url" id="glAdmLink" placeholder="Link Drive (opsional)..." class="px-3 py-2 rounded-lg border border-sky-200 text-xs bg-white" />
-                <input type="text" id="glAdmKet" placeholder="Keterangan..." class="px-3 py-2 rounded-lg border border-sky-200 text-xs bg-white" />
-                <button type="submit" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">Simpan Administrasi</button>
-              </form>
-              <div class="overflow-x-auto rounded-xl border border-sky-200">
-                <table class="w-full text-xs">
-                  <thead class="bg-sky-700 text-white">
-                    <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Jenis / Judul</th><th class="px-3 py-2 text-left">Jenjang</th><th class="px-3 py-2 text-center">Status</th><th class="px-3 py-2 text-center">Link</th><th class="px-3 py-2 text-center">Aksi</th></tr>
-                  </thead>
-                  <tbody id="glTable-admin" class="divide-y divide-sky-100 bg-white"></tbody>
-                </table>
               </div>
-            </div>
+              <div>
+                <label class="block text-xs font-bold text-purple-900 mb-1">Tanggal Laporan</label>
+                <input type="date" id="glBkTanggal" required class="w-full px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-purple-900 mb-1">Kategori <span class="font-normal text-slate-500">(opsional)</span></label>
+                <input type="text" id="glBkKategori" placeholder="Mis: Kehadiran / Perilaku / Keluarga" class="w-full px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-purple-900 mb-1">Nama Siswa</label>
+                <input type="text" id="glBkNama" required placeholder="Nama lengkap siswa" class="w-full px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-purple-900 mb-1">Kelompok</label>
+                <input type="text" id="glBkKelompok" required placeholder="Nama Kelompok" class="w-full px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-purple-900 mb-1">Nama Orang Tua</label>
+                <input type="text" id="glBkOrtu" required placeholder="Nama ayah / ibu / wali" class="w-full px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white" />
+              </div>
+              <div class="sm:col-span-4">
+                <label class="block text-xs font-bold text-purple-900 mb-1">Masalah</label>
+                <textarea id="glBkMasalah" required rows="3" placeholder="Jelaskan masalah siswa yang perlu ditangani BK..." class="w-full px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white"></textarea>
+              </div>
+              <div class="sm:col-span-4 flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow transition">
+                  📤 Kirim Laporan ke BK
+                </button>
+              </div>
+            </form>
+          </div>
 
-            <!-- Sub 3: Kendala Pembelajaran -->
-            <div id="glPanel-kendala" class="hidden space-y-4">
-              <form onsubmit="saveKendalaForm(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-rose-50/60 p-4 rounded-xl border border-rose-200">
-                <input type="hidden" id="glKenId" />
-                <input type="date" id="glKenTanggal" required class="px-3 py-2 rounded-lg border border-rose-200 text-xs bg-white" />
-                <select id="glKenJenjang" class="px-3 py-2 rounded-lg border border-rose-200 text-xs bg-white"></select>
-                <select id="glKenKategori" class="px-3 py-2 rounded-lg border border-rose-200 text-xs bg-white">
-                  <option>Kehadiran Siswa</option>
-                  <option>Kurikulum / Materi</option>
-                  <option>Tenaga Pengajar</option>
-                  <option>Sarana Belajar</option>
-                  <option>Lainnya</option>
-                </select>
-                <input type="text" id="glKenDesk" required placeholder="Jelaskan kendala pembelajaran..." class="px-3 py-2 rounded-lg border border-rose-200 text-xs bg-white sm:col-span-2" />
-                <button type="submit" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">Kirim ke Tendik</button>
-              </form>
-              <div class="overflow-x-auto rounded-xl border border-rose-200">
-                <table class="w-full text-xs">
-                  <thead class="bg-rose-700 text-white">
-                    <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Kategori / Jenjang</th><th class="px-3 py-2 text-left">Deskripsi Kendala</th><th class="px-3 py-2 text-center">Status</th><th class="px-3 py-2 text-left">Tanggapan Tendik</th><th class="px-3 py-2 text-center">Aksi</th></tr>
-                  </thead>
-                  <tbody id="glTable-kendala" class="divide-y divide-rose-100 bg-white"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Sub 4: Ajuan Sarpras -->
-            <div id="glPanel-sarpras" class="hidden space-y-4">
-              <form onsubmit="saveAjuanSarprasForm(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-amber-50/60 p-4 rounded-xl border border-amber-200">
-                <input type="hidden" id="glAjId" />
-                <input type="date" id="glAjTanggal" required class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
-                <input type="text" id="glAjBarang" required placeholder="Nama barang / sarana..." class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white sm:col-span-2" />
-                <input type="number" id="glAjJumlah" min="1" required placeholder="Jumlah" class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
-                <input type="number" id="glAjHarga" min="0" placeholder="Estimasi Harga (Rp)" class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
-                <select id="glAjUrgensi" class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white">
-                  <option>Normal</option>
-                  <option>Mendesak</option>
-                  <option>Sangat Mendesak</option>
-                </select>
-                <input type="text" id="glAjKet" placeholder="Keterangan kebutuhan..." class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
-                <button type="submit" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">Kirim Ajuan</button>
-              </form>
-              <div class="overflow-x-auto rounded-xl border border-amber-200">
-                <table class="w-full text-xs">
-                  <thead class="bg-amber-600 text-white">
-                    <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Barang</th><th class="px-3 py-2 text-center">Jml</th><th class="px-3 py-2 text-right">Estimasi</th><th class="px-3 py-2 text-center">Status</th><th class="px-3 py-2 text-left">Tanggapan Sarpras</th><th class="px-3 py-2 text-center">Aksi</th></tr>
-                  </thead>
-                  <tbody id="glTable-sarpras" class="divide-y divide-amber-100 bg-white"></tbody>
-                </table>
-              </div>
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <h3 class="text-sm font-extrabold text-purple-950 mb-3">📋 Riwayat Laporan Siswa BK dari Kelompok</h3>
+            <div class="overflow-x-auto rounded-xl border border-purple-200">
+              <table class="w-full text-xs">
+                <thead class="bg-purple-700 text-white">
+                  <tr>
+                    <th class="px-3 py-2 text-left">Tanggal</th>
+                    <th class="px-3 py-2 text-left">Nama Siswa</th>
+                    <th class="px-3 py-2 text-left">Kelompok</th>
+                    <th class="px-3 py-2 text-left">Nama Orang Tua</th>
+                    <th class="px-3 py-2 text-left">Masalah</th>
+                    <th class="px-3 py-2 text-center">Status / Progress BK</th>
+                    <th class="px-3 py-2 text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="glTable-bk" class="divide-y divide-purple-100 bg-white"></tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -2840,7 +2458,28 @@
       user: null,
       selectedYear: CURRENT_YEAR,
       gasUrl: localStorage.getItem("ppg_gas_url") || DEFAULT_GAS_URL,
-      accounts: JSON.parse(localStorage.getItem("ppg_accounts_prod") || "null") || DEFAULT_ACCOUNTS,
+      accounts: (() => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem("ppg_accounts_prod") || "null");
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed
+              .filter(a => a && typeof a === "object")
+              .map(a => ({
+                username: String(a.username || a.Username || "").trim().toLowerCase(),
+                password: String(a.password !== undefined ? a.password : (a.Password || "")).trim(),
+                role: String(a.role || a.Role || "").trim(),
+                nama: String(a.nama || a.Nama || "").trim(),
+                desa: String(a.desa || a.Desa || "").trim(),
+                kelompok: String(a.kelompok || a.Kelompok || "").trim(),
+                wilayahSource: String(a.wilayahSource || "")
+              }))
+              .filter(a => a.username && a.role);
+          }
+        } catch (err) {
+          localStorage.removeItem("ppg_accounts_prod");
+        }
+        return DEFAULT_ACCOUNTS.map(d => ({ ...d }));
+      })(),
       pengurus: [],
       pengajar: [],
       absensi: [],
@@ -2863,6 +2502,7 @@
       ajuanSarpras: [],
       supervisiKmm: [],
       penangananBk: [],
+      laporanAkademikGuru: [],
       activeBidangSub: ""
     };
 
@@ -2878,9 +2518,10 @@
       document.getElementById("musyawarahTanggal").valueAsDate = today;
       document.getElementById("inputPemasukanTanggal").valueAsDate = today;
       document.getElementById("inputPengeluaranTanggal").valueAsDate = today;
-      document.getElementById("absSiswaTanggal").valueAsDate = today;
-      document.getElementById("jurnalTanggal").valueAsDate = today;
-      document.getElementById("nilaiTanggal").valueAsDate = today;
+      ["absSiswaTanggal", "jurnalTanggal", "nilaiTanggal"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.valueAsDate = today;
+      });
 
       const uInput = document.getElementById("inputPengajarUsername");
       if (uInput) {
@@ -2947,20 +2588,23 @@
         const kelompok = String(pg.Kelompok || "").trim();
         if (!uname || !nama) return;
 
-        const existing = state.accounts.find(a => String(a.username || "").trim().toLowerCase() === uname);
+        const existing = state.accounts.find(a => String((a && a.username) || "").trim().toLowerCase() === uname);
         if (existing) {
+          const lockedByAkun = existing.wilayahSource === "akun";
+          const nextDesa = lockedByAkun ? (existing.desa || desa) : (desa || existing.desa || "");
+          const nextKelompok = lockedByAkun ? (existing.kelompok || kelompok) : (kelompok || existing.kelompok || "");
           if (
             existing.nama !== nama ||
-            existing.role !== "Guru" ||
+            String(existing.role || "").toLowerCase() !== "guru" ||
             (pass && existing.password !== pass) ||
-            (existing.desa || "") !== desa ||
-            (existing.kelompok || "") !== kelompok
+            (existing.desa || "") !== nextDesa ||
+            (existing.kelompok || "") !== nextKelompok
           ) {
             existing.nama = nama;
             existing.role = "Guru";
             if (pass) existing.password = pass;
-            existing.desa = desa;
-            existing.kelompok = kelompok;
+            existing.desa = nextDesa;
+            existing.kelompok = nextKelompok;
             changed = true;
           }
         } else {
@@ -2970,7 +2614,8 @@
             role: "Guru",
             nama: nama,
             desa: desa,
-            kelompok: kelompok
+            kelompok: kelompok,
+            wilayahSource: ""
           });
           changed = true;
         }
@@ -3010,8 +2655,9 @@
           (nLogin && normalizeWilayahText(p.Nama_Pengajar) === nLogin)
       ) || null;
 
-      let desa = String((linkedPengajar && linkedPengajar.Desa) || state.user.desa || "").trim();
-      let kelompok = String((linkedPengajar && linkedPengajar.Kelompok) || state.user.kelompok || "").trim();
+      // Prioritas utama dari akun login (sheet Akun_Pengguna / Akun)
+      let desa = String(state.user.desa || (linkedPengajar && linkedPengajar.Desa) || "").trim();
+      let kelompok = String(state.user.kelompok || (linkedPengajar && linkedPengajar.Kelompok) || "").trim();
 
       if ((!desa || !kelompok) && nLogin) {
         const linkedPengurus = (state.pengurus || []).find(
@@ -3130,36 +2776,29 @@
 
       const isGuru = String(state.role || "").toLowerCase() === "guru";
       const { desa, kelompok } = getCurrentGuruWilayah();
-      let lockedAny = false;
 
-      if (isGuru && desa) {
-        desaInput.value = desa;
+      if (isGuru) {
+        desaInput.value = desa || "";
         desaInput.readOnly = true;
         desaInput.classList.add("bg-slate-100", "text-slate-600", "cursor-not-allowed");
-        lockedAny = true;
+
+        kelInput.value = kelompok || "";
+        kelInput.readOnly = true;
+        kelInput.classList.add("bg-slate-100", "text-slate-600", "cursor-not-allowed");
+
+        if (hintEl) {
+          const wilayahParts = [desa, kelompok].filter(Boolean).join(" / ");
+          hintEl.textContent = wilayahParts
+            ? `🔒 Desa & Kelompok dikunci dari sheet Akun (${wilayahParts}).`
+            : "⚠️ Desa/Kelompok belum diisi pada sheet Akun. Hubungi Admin/Tendik.";
+          hintEl.classList.remove("hidden");
+        }
       } else {
         desaInput.readOnly = false;
         desaInput.classList.remove("bg-slate-100", "text-slate-600", "cursor-not-allowed");
-      }
-
-      if (isGuru && kelompok) {
-        kelInput.value = kelompok;
-        kelInput.readOnly = true;
-        kelInput.classList.add("bg-slate-100", "text-slate-600", "cursor-not-allowed");
-        lockedAny = true;
-      } else {
         kelInput.readOnly = false;
         kelInput.classList.remove("bg-slate-100", "text-slate-600", "cursor-not-allowed");
-      }
-
-      if (hintEl) {
-        if (lockedAny) {
-          const wilayahParts = [desa, kelompok].filter(Boolean).join(" / ");
-          hintEl.textContent = `🔒 Desa & Kelompok otomatis disinkronkan dengan akun pengajar (${wilayahParts}).`;
-          hintEl.classList.remove("hidden");
-        } else {
-          hintEl.classList.add("hidden");
-        }
+        if (hintEl) hintEl.classList.add("hidden");
       }
     }
 
@@ -3168,8 +2807,8 @@
       if (!kelInput) return;
       const isGuru = String(state.role || "").toLowerCase() === "guru";
       const { kelompok } = getCurrentGuruWilayah();
-      if (isGuru && kelompok) {
-        kelInput.value = kelompok;
+      if (isGuru) {
+        kelInput.value = kelompok || "";
         kelInput.readOnly = true;
         kelInput.classList.add("bg-slate-100", "text-slate-600", "cursor-not-allowed");
       } else {
@@ -3481,14 +3120,54 @@
       document.getElementById("roleSelectionBox").classList.remove("hidden");
     }
 
+    function normalizeRoleKeyFront(roleVal, usernameVal) {
+      const raw = String(roleVal || "").trim().toLowerCase().replace(/[\s&_-]+/g, "");
+      const u = String(usernameVal || "").trim().toLowerCase();
+      if (raw === "pengurus" && ROLE_MIGRATION_MAP[u]) {
+        return ROLE_MIGRATION_MAP[u].toLowerCase();
+      }
+      if (raw === "admin" || raw === "administrator" || raw === "pengurusharian") return "admin";
+      if (raw === "akademik" || raw === "bidangakademik" || raw === "pendidikan") return "akademik";
+      if (raw === "sarprasdana" || raw === "sarprasdandana" || raw === "sarpras" || raw === "dana" || raw === "penggalangandana") return "sarprasdana";
+      if (raw === "kmmkeputrian" || raw === "kmmdankeputrian" || raw === "kmm" || raw === "keputrian" || raw === "mudamudi") return "kmmkeputrian";
+      if (raw === "bk" || raw === "bimbingankonseling" || raw === "bkppg") return "bk";
+      if (raw === "guru" || raw === "gurupengajar" || raw === "pengajar" || raw === "tendikguru") return "guru";
+      return raw;
+    }
+
+    function getCanonicalRoleFront(roleVal, usernameVal) {
+      const key = normalizeRoleKeyFront(roleVal, usernameVal);
+      const map = {
+        admin: "Admin",
+        akademik: "Akademik",
+        sarprasdana: "SarprasDana",
+        kmmkeputrian: "KMMKeputrian",
+        bk: "BK",
+        guru: "Guru"
+      };
+      return map[key] || String(roleVal || "").trim();
+    }
+
     async function handleLogin(e) {
       e.preventDefault();
-      const username = document.getElementById("loginUser").value.trim().toLowerCase();
-      const password = document.getElementById("loginPass").value.trim();
+      const username = String(document.getElementById("loginUser").value || "").trim().toLowerCase();
+      const password = String(document.getElementById("loginPass").value || "").trim();
       const errBox = document.getElementById("loginError");
       const btn = document.getElementById("btnLoginSubmit");
 
       errBox.classList.add("hidden");
+
+      if (!state.role) {
+        errBox.textContent = "Silakan pilih kartu Role terlebih dahulu.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (!username || !password) {
+        errBox.textContent = "Username dan Password wajib diisi.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
       btn.disabled = true;
       btn.textContent = "Memverifikasi akun ke Spreadsheet...";
 
@@ -3498,60 +3177,85 @@
             method: "POST",
             body: JSON.stringify({ action: "login", role: state.role, username, password })
           });
-          const json = await res.json();
-          if (json.status === "success") {
-            const idx = state.accounts.findIndex(a => a.username.toLowerCase() === username);
+          const rawText = await res.text();
+          let json = null;
+          try {
+            json = JSON.parse(rawText);
+          } catch (parseErr) {
+            throw new Error("Respons server bukan JSON (cek URL/Deploy Web App Apps Script).");
+          }
+
+          if (json && json.status === "success" && json.user) {
+            const canonicalRole = getCanonicalRoleFront(json.user.role, json.user.username);
+            const userWithSource = {
+              username: String(json.user.username || username).trim(),
+              role: canonicalRole,
+              nama: String(json.user.nama || username).trim(),
+              desa: String(json.user.desa || "").trim(),
+              kelompok: String(json.user.kelompok || "").trim(),
+              wilayahSource: "akun"
+            };
+            const idx = state.accounts.findIndex(
+              a => String((a && a.username) || "").trim().toLowerCase() === username
+            );
             if (idx > -1) {
               state.accounts[idx].password = password;
-              state.accounts[idx].nama = json.user.nama;
-              state.accounts[idx].role = json.user.role;
-              state.accounts[idx].desa = json.user.desa || "";
-              state.accounts[idx].kelompok = json.user.kelompok || "";
+              state.accounts[idx].nama = userWithSource.nama;
+              state.accounts[idx].role = userWithSource.role;
+              state.accounts[idx].desa = userWithSource.desa;
+              state.accounts[idx].kelompok = userWithSource.kelompok;
+              state.accounts[idx].wilayahSource = "akun";
             } else {
               state.accounts.push({
-                username,
+                username: userWithSource.username.toLowerCase(),
                 password,
-                role: json.user.role,
-                nama: json.user.nama,
-                desa: json.user.desa || "",
-                kelompok: json.user.kelompok || ""
+                role: userWithSource.role,
+                nama: userWithSource.nama,
+                desa: userWithSource.desa,
+                kelompok: userWithSource.kelompok,
+                wilayahSource: "akun"
               });
             }
             localStorage.setItem("ppg_accounts_prod", JSON.stringify(state.accounts));
             btn.disabled = false;
             btn.textContent = "Masuk ke Sistem Terpadu PPG";
-            enterApp(json.user);
+            enterApp(userWithSource);
             return;
           } else {
-            errBox.textContent = json.message || "Username atau Password tidak sesuai.";
+            errBox.textContent = (json && json.message) || "Username atau Password tidak sesuai.";
             errBox.classList.remove("hidden");
             btn.disabled = false;
             btn.textContent = "Masuk ke Sistem Terpadu PPG";
             return;
           }
         } catch (err) {
-          console.warn("Server offline, menggunakan verifikasi cache lokal.");
+          console.warn("Gagal login ke server, mencoba verifikasi cache lokal:", err);
         }
       }
 
-      const foundLocal = state.accounts.find(
-        acc =>
-          acc.role.toLowerCase() === state.role.toLowerCase() &&
-          acc.username.toLowerCase() === username &&
-          acc.password === password
-      );
+      const targetRoleKey = normalizeRoleKeyFront(state.role, username);
+      const foundLocal = (state.accounts || []).find(acc => {
+        if (!acc) return false;
+        const aUser = String(acc.username || "").trim().toLowerCase();
+        const aPass = String(acc.password !== undefined ? acc.password : "").trim();
+        const aRoleKey = normalizeRoleKeyFront(acc.role, aUser);
+        return aRoleKey === targetRoleKey && aUser === username && aPass === password;
+      });
 
       btn.disabled = false;
       btn.textContent = "Masuk ke Sistem Terpadu PPG";
 
       if (!foundLocal) {
         const roleLabel = state.role === "Guru" ? "Guru Pengajar" : state.role;
-        errBox.textContent = `Username atau Password salah untuk Role ${roleLabel}!`;
+        errBox.textContent = `Username atau Password salah untuk Role ${roleLabel}! (Pastikan URL Web App sudah di-deploy sebagai versi terbaru.)`;
         errBox.classList.remove("hidden");
         return;
       }
 
-      enterApp(foundLocal);
+      enterApp({
+        ...foundLocal,
+        role: getCanonicalRoleFront(foundLocal.role, foundLocal.username)
+      });
     }
 
     async function enterApp(user) {
@@ -3578,7 +3282,7 @@
         // Konfigurasi UI khusus Role Guru Pengajar
         document.getElementById("navUserRole").textContent = "Role: Guru Pengajar";
         headerBar.className = "bg-gradient-to-r from-teal-900 via-emerald-800 to-teal-700 text-white shadow-lg sticky top-0 z-30";
-        subtitleEl.textContent = "Portal Pembelajaran: Absensi Siswa, Jurnal, Input Nilai, Database Siswa & Proker";
+        subtitleEl.textContent = "Portal Laporan Guru: Laporan Akademik, Pengajuan Sarpras & Laporan Siswa BK";
 
         navOrg.classList.add("hidden");
         orgWrapper.classList.add("hidden");
@@ -3589,11 +3293,8 @@
         guruBanner.classList.remove("hidden");
 
         refreshGuruBannerAndWilayah();
-
-        document.getElementById("absSiswaGuruNama").value = user.nama;
-        document.getElementById("jurnalGuruNama").value = user.nama;
-
-        switchGuruTab("guru-absensi");
+        initGuruLaporanDefaults();
+        switchGuruTab("guru-lap-akademik");
         await refreshFromServer(true);
       } else if (BIDANG_ROLES.includes(user.role)) {
         document.getElementById("navUserRole").textContent = `Role: ${user.role}`;
@@ -3717,22 +3418,18 @@
     }
 
     function switchGuruTab(tabName) {
-      ["guru-absensi", "guru-jurnal", "guru-nilai", "guru-siswa", "guru-proker", "guru-laporan"].forEach(t => {
-        document.getElementById(`guruTabContent-${t}`).classList.toggle("hidden", t !== tabName);
+      ["guru-lap-akademik", "guru-lap-sarpras", "guru-lap-bk"].forEach(t => {
+        const contentEl = document.getElementById(`guruTabContent-${t}`);
         const btn = document.getElementById(`guruTabBtn-${t}`);
-        if (t === tabName) {
-          btn.className = "guru-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-teal-900 shadow whitespace-nowrap";
-        } else {
-          btn.className = "guru-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10 whitespace-nowrap";
+        if (contentEl) contentEl.classList.toggle("hidden", t !== tabName);
+        if (btn) {
+          btn.className = t === tabName
+            ? "guru-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-teal-900 shadow whitespace-nowrap"
+            : "guru-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10 whitespace-nowrap";
         }
       });
-
-      if (tabName === "guru-absensi") renderAbsensiSiswaAll();
-      if (tabName === "guru-jurnal") renderJurnalList();
-      if (tabName === "guru-nilai") { renderNilaiBatchInput(); renderRekapNilaiTable(); }
-      if (tabName === "guru-siswa") renderDatabaseSiswa();
-      if (tabName === "guru-proker") renderGuruProkerBulanBerjalan();
-      if (tabName === "guru-laporan") renderGuruLaporanAll();
+      initGuruLaporanDefaults();
+      renderGuruLaporanAll();
     }
 
     // ==================== GANTI PASSWORD ====================
@@ -3788,7 +3485,9 @@
         }
       }
 
-      const accIdx = state.accounts.findIndex(a => a.username.toLowerCase() === state.user.username.toLowerCase());
+      const accIdx = state.accounts.findIndex(
+        a => String((a && a.username) || "").trim().toLowerCase() === String((state.user && state.user.username) || "").trim().toLowerCase()
+      );
       if (accIdx > -1) {
         if (!state.gasUrl && state.accounts[accIdx].password !== oldPassword) {
           errBox.textContent = "Password lama tidak sesuai.";
@@ -3888,6 +3587,24 @@
           state.ajuanSarpras = Array.isArray(data.ajuanSarpras) ? data.ajuanSarpras : [];
           state.supervisiKmm = Array.isArray(data.supervisiKmm) ? data.supervisiKmm : [];
           state.penangananBk = Array.isArray(data.penangananBk) ? data.penangananBk : [];
+          state.laporanAkademikGuru = Array.isArray(data.laporanAkademikGuru) ? data.laporanAkademikGuru : [];
+
+          if (data.guruWilayah && state.user && String(state.role || "").toLowerCase() === "guru") {
+            const gDesa = String(data.guruWilayah.desa || "").trim();
+            const gKel = String(data.guruWilayah.kelompok || "").trim();
+            if (gDesa) state.user.desa = gDesa;
+            if (gKel) state.user.kelompok = gKel;
+            state.user.wilayahSource = "akun";
+            const accIdx = state.accounts.findIndex(
+              a => String((a && a.username) || "").trim().toLowerCase() === String(state.user.username || "").trim().toLowerCase()
+            );
+            if (accIdx > -1) {
+              if (gDesa) state.accounts[accIdx].desa = gDesa;
+              if (gKel) state.accounts[accIdx].kelompok = gKel;
+              state.accounts[accIdx].wilayahSource = "akun";
+              localStorage.setItem("ppg_accounts_prod", JSON.stringify(state.accounts));
+            }
+          }
 
           syncPengajarToLocalAccounts();
           refreshGuruBannerAndWilayah();
@@ -3954,7 +3671,8 @@
           kebutuhanSarpras: state.kebutuhanSarpras,
           ajuanSarpras: state.ajuanSarpras,
           supervisiKmm: state.supervisiKmm,
-          penangananBk: state.penangananBk
+          penangananBk: state.penangananBk,
+          laporanAkademikGuru: state.laporanAkademikGuru
         })
       );
     }
@@ -3986,6 +3704,7 @@
         state.ajuanSarpras = c.ajuanSarpras || [];
         state.supervisiKmm = c.supervisiKmm || [];
         state.penangananBk = c.penangananBk || [];
+        state.laporanAkademikGuru = c.laporanAkademikGuru || [];
         syncPengajarToLocalAccounts();
         refreshGuruBannerAndWilayah();
         populateYearDropdowns();
@@ -3996,12 +3715,7 @@
     function renderAll() {
       if (state.role === "Guru") {
         refreshGuruBannerAndWilayah();
-        renderAbsensiSiswaAll();
-        renderJurnalList();
-        renderNilaiBatchInput();
-        renderRekapNilaiTable();
-        renderDatabaseSiswa();
-        renderGuruProkerBulanBerjalan();
+        initGuruLaporanDefaults();
         renderGuruLaporanAll();
       } else if (BIDANG_ROLES.includes(state.role)) {
         renderBidangWorkspace();
@@ -4360,7 +4074,8 @@
       }
 
       const conflictNonGuru = state.accounts.find(
-        a => a.username.toLowerCase() === usernameAkun && a.role.toLowerCase() !== "guru"
+        a => String((a && a.username) || "").trim().toLowerCase() === usernameAkun &&
+             String((a && a.role) || "").trim().toLowerCase() !== "guru"
       );
       if (conflictNonGuru) {
         showToast(`Username '${usernameAkun}' sudah digunakan akun ${conflictNonGuru.role}. Pilih username lain.`, true);
@@ -4401,7 +4116,8 @@
 
       if (oldUsername && oldUsername !== usernameAkun) {
         state.accounts = state.accounts.filter(
-          a => !(a.username.toLowerCase() === oldUsername && a.role.toLowerCase() === "guru")
+          a => !(String((a && a.username) || "").trim().toLowerCase() === oldUsername &&
+                 String((a && a.role) || "").trim().toLowerCase() === "guru")
         );
       }
       syncPengajarToLocalAccounts();
@@ -4422,7 +4138,8 @@
       if (target && target.Username_Akun) {
         const uDel = String(target.Username_Akun).trim().toLowerCase();
         state.accounts = state.accounts.filter(
-          a => !(a.username.toLowerCase() === uDel && a.role.toLowerCase() === "guru")
+          a => !(String((a && a.username) || "").trim().toLowerCase() === uDel &&
+                 String((a && a.role) || "").trim().toLowerCase() === "guru")
         );
         localStorage.setItem("ppg_accounts_prod", JSON.stringify(state.accounts));
       }
@@ -8058,8 +7775,8 @@
           document.getElementById("inputSiswaNama").value = item.Nama_Siswa || "";
           document.getElementById("inputSiswaJK").value = item.Jenis_Kelamin || "Laki-laki";
           document.getElementById("inputSiswaJenjang").value = item.Jenjang_Kelas || JENJANG_OPTIONS[0];
-          document.getElementById("inputSiswaDesa").value = item.Desa || guruDesa || "";
-          document.getElementById("inputSiswaKelompok").value = item.Kelompok || guruKelompok || "";
+          document.getElementById("inputSiswaDesa").value = (String(state.role || "").toLowerCase() === "guru" && guruDesa) ? guruDesa : (item.Desa || guruDesa || "");
+          document.getElementById("inputSiswaKelompok").value = (String(state.role || "").toLowerCase() === "guru" && guruKelompok) ? guruKelompok : (item.Kelompok || guruKelompok || "");
           document.getElementById("inputSiswaOrtu").value = item.Nama_Ortu || "";
           document.getElementById("inputSiswaHp").value = item.No_HP || "";
           document.getElementById("inputSiswaStatus").value = item.Status || "Aktif";
@@ -8306,7 +8023,7 @@
             <td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td>
             <td class="px-3 py-2">${escapeHtml(r.Barang)}</td>
             <td class="px-3 py-2 text-center">${escapeHtml(r.Jumlah)}</td>
-            <td class="px-3 py-2 text-right">${formatRupiah(r.Estimasi_Harga || 0)}</td>
+            <td class="px-3 py-2 text-right">${formatRupiah(Number(r.Jumlah || 0) * Number(r.Estimasi_Harga || 0))}</td>
             <td class="px-3 py-2">${escapeHtml(r.Status_Ajuan || "Menunggu")}</td>
           </tr>`)
       ];
@@ -8315,6 +8032,15 @@
         : `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada data sarpras.</td></tr>`;
 
       const akRows = [
+        ...(state.laporanAkademikGuru || []).map(r => `
+          <tr>
+            <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td>
+            <td class="px-3 py-2 font-bold text-emerald-800">Lap. Akademik</td>
+            <td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td>
+            <td class="px-3 py-2">${escapeHtml(r.Periode_Bulan)} ${escapeHtml(r.Tahun)}: ${escapeHtml(r.Materi_Sudah_Diajarkan)}</td>
+            <td class="px-3 py-2 font-bold">Hadir ${escapeHtml(r.Persentase_Kehadiran)}% / Materi ${escapeHtml(r.Persentase_Ketercapaian_Materi)}%</td>
+            <td class="px-3 py-2">${escapeHtml(r.Nama_Guru)}</td>
+          </tr>`),
         ...(state.progressMateri || []).map(r => `
           <tr>
             <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td>
@@ -8360,140 +8086,141 @@
         : `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada data penanganan BK.</td></tr>`;
     }
 
-    // ==================== 9G. GURU TAB 6: LAPORAN & AJUAN ====================
-    function switchGuruLaporanSub(sub) {
-      ["progress", "admin", "kendala", "sarpras"].forEach(k => {
-        const panel = document.getElementById(`glPanel-${k}`);
-        const btn = document.getElementById(`glSubBtn-${k}`);
-        if (panel) panel.classList.toggle("hidden", k !== sub);
-        if (btn) {
-          btn.className = k === sub
-            ? "px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 text-white transition"
-            : "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
-        }
-      });
+    // ==================== 9G. PORTAL 3 TAB LAPORAN GURU PENGAJAR ====================
+    function initGuruLaporanDefaults() {
+      const today = new Date().toISOString().slice(0, 10);
+      const curMonth = BULAN_OPTIONS[new Date().getMonth()];
+      const { kelompok } = getCurrentGuruWilayah();
+
+      const bulanSel = document.getElementById("glAkBulan");
+      if (bulanSel && !bulanSel.options.length) {
+        bulanSel.innerHTML = BULAN_OPTIONS.map(b =>
+          `<option value="${b}" ${b === curMonth ? "selected" : ""}>${b}</option>`
+        ).join("");
+      }
+
+      const akTgl = document.getElementById("glAkTanggal");
+      if (akTgl && !akTgl.value) akTgl.value = today;
+      const akThn = document.getElementById("glAkTahun");
+      if (akThn && !akThn.value) akThn.value = CURRENT_YEAR;
+      const akKel = document.getElementById("glAkKelompok");
+      if (akKel && !akKel.value && kelompok) akKel.value = kelompok;
+
+      const ajTgl = document.getElementById("glAjTanggal");
+      if (ajTgl && !ajTgl.value) ajTgl.value = today;
+      const ajKel = document.getElementById("glAjKelompok");
+      if (ajKel && !ajKel.value && kelompok) ajKel.value = kelompok;
+
+      const bkTgl = document.getElementById("glBkTanggal");
+      if (bkTgl && !bkTgl.value) bkTgl.value = today;
+      const bkKel = document.getElementById("glBkKelompok");
+      if (bkKel && !bkKel.value && kelompok) bkKel.value = kelompok;
+
+      populateBkSiswaSelect();
+    }
+
+    function populateBkSiswaSelect() {
+      const sel = document.getElementById("glBkSiswaPick");
+      if (!sel) return;
+      const cur = sel.value;
+      const list = (state.siswa || []).filter(s => isSiswaInGuruWilayah(s));
+      sel.innerHTML = `<option value="">-- Isi manual atau pilih siswa --</option>` +
+        list.map(s =>
+          `<option value="${escapeHtml(s.ID_Siswa)}">${escapeHtml(s.Nama_Siswa)} (${escapeHtml(s.Kelompok || "-")})</option>`
+        ).join("");
+      if (cur) sel.value = cur;
+    }
+
+    function onBkSiswaSelectChange(siswaId) {
+      if (!siswaId) return;
+      const s = (state.siswa || []).find(x => String(x.ID_Siswa) === String(siswaId));
+      if (!s) return;
+      const namaEl = document.getElementById("glBkNama");
+      const kelEl = document.getElementById("glBkKelompok");
+      const ortuEl = document.getElementById("glBkOrtu");
+      if (namaEl) namaEl.value = s.Nama_Siswa || "";
+      if (kelEl && s.Kelompok) kelEl.value = s.Kelompok;
+      if (ortuEl) ortuEl.value = s.Nama_Ortu || "";
     }
 
     function renderGuruLaporanAll() {
-      const pBody = document.getElementById("glTable-progress");
-      if (!pBody) return;
-      pBody.innerHTML = (state.progressMateri || []).map(r => `
-        <tr>
-          <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td>
-          <td class="px-3 py-2">${escapeHtml(r.Jenjang_Kelas)} / ${escapeHtml(r.Mata_Pelajaran)}</td>
-          <td class="px-3 py-2">${escapeHtml(r.Materi_Target)}</td>
-          <td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Persentase_Progress)}%</td>
-          <td class="px-3 py-2">${escapeHtml(r.Catatan || "-")}</td>
-          <td class="px-3 py-2 text-center"><button type="button" onclick="delGuruLap('progressMateri','deleteProgressMateri','ID_Progress','${escapeHtml(r.ID_Progress)}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Hapus</button></td>
-        </tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada data progress materi.</td></tr>`;
+      const akBody = document.getElementById("glTable-akademik");
+      if (akBody) {
+        akBody.innerHTML = (state.laporanAkademikGuru || []).map(r => `
+          <tr>
+            <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}<br/><span class="text-slate-500">${escapeHtml(r.Periode_Bulan)} ${escapeHtml(r.Tahun)}</span></td>
+            <td class="px-3 py-2"><b>${escapeHtml(r.Persentase_Kehadiran)}%</b><br/><span class="text-slate-600">${escapeHtml(r.Rekap_Kehadiran)}</span></td>
+            <td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Persentase_Ketercapaian_Materi)}%</td>
+            <td class="px-3 py-2">${escapeHtml(r.Materi_Sudah_Diajarkan)}</td>
+            <td class="px-3 py-2"><b>Kendala:</b> ${escapeHtml(r.Kendala_Dihadapi || "-")}<br/><b>Usulan SDM:</b> ${escapeHtml(r.Usulan_Peningkatan_SDM || "-")}</td>
+            <td class="px-3 py-2"><b>${escapeHtml(r.Status_Laporan || "Terkirim")}</b><br/><span class="text-slate-600">${escapeHtml(r.Tanggapan_Kurikulum || "-")}</span></td>
+            <td class="px-3 py-2 text-center"><button type="button" onclick="delGuruLap('laporanAkademikGuru','deleteLaporanAkademikGuru','ID_Laporan_Akademik','${escapeHtml(r.ID_Laporan_Akademik)}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Hapus</button></td>
+          </tr>`).join("") || `<tr><td colspan="7" class="p-4 text-center text-slate-400">Belum ada laporan akademik terkirim.</td></tr>`;
+      }
 
-      document.getElementById("glTable-admin").innerHTML = (state.administrasiPembelajaran || []).map(r => `
-        <tr>
-          <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td>
-          <td class="px-3 py-2"><b>${escapeHtml(r.Jenis_Dokumen)}</b><br/>${escapeHtml(r.Judul_Dokumen)}</td>
-          <td class="px-3 py-2">${escapeHtml(r.Jenjang_Kelas)}</td>
-          <td class="px-3 py-2 text-center">${escapeHtml(r.Status_Kelengkapan)}</td>
-          <td class="px-3 py-2 text-center">${r.Link_Dokumen ? `<a href="${escapeHtml(r.Link_Dokumen)}" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Buka</a>` : "-"}</td>
-          <td class="px-3 py-2 text-center"><button type="button" onclick="delGuruLap('administrasiPembelajaran','deleteAdministrasiPembelajaran','ID_Admin_Belajar','${escapeHtml(r.ID_Admin_Belajar)}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Hapus</button></td>
-        </tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada data administrasi.</td></tr>`;
+      const srBody = document.getElementById("glTable-sarpras");
+      if (srBody) {
+        srBody.innerHTML = (state.ajuanSarpras || []).map(r => `
+          <tr>
+            <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td>
+            <td class="px-3 py-2 font-bold">${escapeHtml(r.Barang)}<br/><span class="font-normal text-slate-500">${escapeHtml(r.Keterangan || "-")}</span></td>
+            <td class="px-3 py-2 text-center">${escapeHtml(r.Jumlah)}</td>
+            <td class="px-3 py-2 text-right">${formatRupiah(Number(r.Jumlah || 0) * Number(r.Estimasi_Harga || 0))}</td>
+            <td class="px-3 py-2 text-center">${escapeHtml(r.Urgensi || "Sedang")}</td>
+            <td class="px-3 py-2"><b>${escapeHtml(r.Status_Ajuan || "Menunggu")}</b><br/><span class="text-slate-600">${escapeHtml(r.Tanggapan_Sarpras || "-")}</span></td>
+            <td class="px-3 py-2 text-center"><button type="button" onclick="delGuruLap('ajuanSarpras','deleteAjuanSarpras','ID_Ajuan','${escapeHtml(r.ID_Ajuan)}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Hapus</button></td>
+          </tr>`).join("") || `<tr><td colspan="7" class="p-4 text-center text-slate-400">Belum ada pengajuan sarpras.</td></tr>`;
+      }
 
-      document.getElementById("glTable-kendala").innerHTML = (state.kendalaPembelajaran || []).map(r => `
-        <tr>
-          <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td>
-          <td class="px-3 py-2">${escapeHtml(r.Kategori_Kendala)} (${escapeHtml(r.Jenjang_Kelas)})</td>
-          <td class="px-3 py-2">${escapeHtml(r.Deskripsi_Kendala)}</td>
-          <td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Status_Penanganan || "Baru")}</td>
-          <td class="px-3 py-2">${escapeHtml(r.Tanggapan_Tendik || "-")}</td>
-          <td class="px-3 py-2 text-center"><button type="button" onclick="delGuruLap('kendalaPembelajaran','deleteKendalaPembelajaran','ID_Kendala','${escapeHtml(r.ID_Kendala)}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Hapus</button></td>
-        </tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada laporan kendala.</td></tr>`;
-
-      document.getElementById("glTable-sarpras").innerHTML = (state.ajuanSarpras || []).map(r => `
-        <tr>
-          <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td>
-          <td class="px-3 py-2 font-bold">${escapeHtml(r.Barang)}</td>
-          <td class="px-3 py-2 text-center">${escapeHtml(r.Jumlah)}</td>
-          <td class="px-3 py-2 text-right">${formatRupiah(r.Estimasi_Harga || 0)}</td>
-          <td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Status_Ajuan || "Menunggu")}</td>
-          <td class="px-3 py-2">${escapeHtml(r.Tanggapan_Sarpras || "-")}</td>
-          <td class="px-3 py-2 text-center"><button type="button" onclick="delGuruLap('ajuanSarpras','deleteAjuanSarpras','ID_Ajuan','${escapeHtml(r.ID_Ajuan)}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Hapus</button></td>
-        </tr>`).join("") || `<tr><td colspan="7" class="p-4 text-center text-slate-400">Belum ada ajuan sarpras.</td></tr>`;
+      const bkBody = document.getElementById("glTable-bk");
+      if (bkBody) {
+        bkBody.innerHTML = (state.penangananBk || []).map(r => `
+          <tr>
+            <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal_Mulai)}</td>
+            <td class="px-3 py-2 font-bold">${escapeHtml(r.Nama_Siswa)}</td>
+            <td class="px-3 py-2">${escapeHtml(r.Kelompok || "-")}</td>
+            <td class="px-3 py-2">${escapeHtml(r.Nama_Ortu || "-")}</td>
+            <td class="px-3 py-2">${escapeHtml(r.Deskripsi_Masalah)}</td>
+            <td class="px-3 py-2 text-center"><b>${escapeHtml(r.Status_Penanganan || "Laporan Masuk")}</b><br/>${escapeHtml(r.Persentase_Progress || 0)}%</td>
+            <td class="px-3 py-2 text-center"><button type="button" onclick="delGuruLap('penangananBk','deletePenangananBk','ID_BK','${escapeHtml(r.ID_BK)}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Hapus</button></td>
+          </tr>`).join("") || `<tr><td colspan="7" class="p-4 text-center text-slate-400">Belum ada laporan siswa BK.</td></tr>`;
+      }
     }
 
     async function delGuruLap(stateKey, action, idKey, idVal) {
-      if (!confirm("Hapus data ini?")) return;
+      if (!confirm("Hapus laporan ini?")) return;
       state[stateKey] = (state[stateKey] || []).filter(r => String(r[idKey]) !== String(idVal));
       renderGuruLaporanAll();
       await apiPost(action, { id: idVal });
     }
 
-    async function saveProgressMateriForm(e) {
+    async function saveLaporanAkademikGuruForm(e) {
       e.preventDefault();
       const { desa, kelompok } = getCurrentGuruWilayah();
       const rec = {
-        ID_Progress: "PRG-" + Date.now().toString().slice(-6),
-        Tanggal: document.getElementById("glProgTanggal").value,
+        ID_Laporan_Akademik: "LAK-" + Date.now().toString().slice(-6),
+        Tanggal: document.getElementById("glAkTanggal").value,
+        Periode_Bulan: document.getElementById("glAkBulan").value,
+        Tahun: Number(document.getElementById("glAkTahun").value) || CURRENT_YEAR,
         Desa: desa,
-        Kelompok: kelompok,
-        Jenjang_Kelas: document.getElementById("glProgJenjang").value,
-        Mata_Pelajaran: document.getElementById("glProgMapel").value,
-        Materi_Target: document.getElementById("glProgTarget").value.trim(),
-        Persentase_Progress: Number(document.getElementById("glProgPct").value) || 0,
-        Catatan: document.getElementById("glProgCatatan").value.trim(),
-        Nama_Guru: state.user ? state.user.nama : "Guru"
+        Kelompok: document.getElementById("glAkKelompok").value.trim() || kelompok,
+        Nama_Guru: state.user ? state.user.nama : "Guru",
+        Rekap_Kehadiran: document.getElementById("glAkRekapHadir").value.trim(),
+        Persentase_Kehadiran: Math.max(0, Math.min(100, Number(document.getElementById("glAkPctHadir").value) || 0)),
+        Persentase_Ketercapaian_Materi: Math.max(0, Math.min(100, Number(document.getElementById("glAkPctMateri").value) || 0)),
+        Materi_Sudah_Diajarkan: document.getElementById("glAkMateri").value.trim(),
+        Kendala_Dihadapi: document.getElementById("glAkKendala").value.trim(),
+        Usulan_Peningkatan_SDM: document.getElementById("glAkUsulan").value.trim(),
+        Tanggapan_Kurikulum: "",
+        Status_Laporan: "Terkirim"
       };
-      state.progressMateri.unshift(rec);
+      if (!Array.isArray(state.laporanAkademikGuru)) state.laporanAkademikGuru = [];
+      state.laporanAkademikGuru.unshift(rec);
       e.target.reset();
-      document.getElementById("glProgTanggal").valueAsDate = new Date();
+      initGuruLaporanDefaults();
       renderGuruLaporanAll();
-      showToast("Progress materi tersimpan!");
-      await apiPost("saveProgressMateri", { data: rec });
-    }
-
-    async function saveAdminBelajarForm(e) {
-      e.preventDefault();
-      const { desa, kelompok } = getCurrentGuruWilayah();
-      const rec = {
-        ID_Admin_Belajar: "ADM-" + Date.now().toString().slice(-6),
-        Tanggal: document.getElementById("glAdmTanggal").value,
-        Desa: desa,
-        Kelompok: kelompok,
-        Jenjang_Kelas: document.getElementById("glAdmJenjang").value,
-        Jenis_Dokumen: document.getElementById("glAdmJenis").value,
-        Judul_Dokumen: document.getElementById("glAdmJudul").value.trim(),
-        Link_Dokumen: document.getElementById("glAdmLink").value.trim(),
-        Status_Kelengkapan: document.getElementById("glAdmStatus").value,
-        Keterangan: document.getElementById("glAdmKet").value.trim(),
-        Nama_Guru: state.user ? state.user.nama : "Guru"
-      };
-      state.administrasiPembelajaran.unshift(rec);
-      e.target.reset();
-      document.getElementById("glAdmTanggal").valueAsDate = new Date();
-      renderGuruLaporanAll();
-      showToast("Administrasi pembelajaran tersimpan!");
-      await apiPost("saveAdministrasiPembelajaran", { data: rec });
-    }
-
-    async function saveKendalaForm(e) {
-      e.preventDefault();
-      const { desa, kelompok } = getCurrentGuruWilayah();
-      const rec = {
-        ID_Kendala: "KND-" + Date.now().toString().slice(-6),
-        Tanggal: document.getElementById("glKenTanggal").value,
-        Desa: desa,
-        Kelompok: kelompok,
-        Jenjang_Kelas: document.getElementById("glKenJenjang").value,
-        Kategori_Kendala: document.getElementById("glKenKategori").value,
-        Deskripsi_Kendala: document.getElementById("glKenDesk").value.trim(),
-        Status_Penanganan: "Baru",
-        Tanggapan_Tendik: "",
-        Nama_Guru: state.user ? state.user.nama : "Guru"
-      };
-      state.kendalaPembelajaran.unshift(rec);
-      e.target.reset();
-      document.getElementById("glKenTanggal").valueAsDate = new Date();
-      renderGuruLaporanAll();
-      showToast("Laporan kendala dikirim ke Tendik!");
-      await apiPost("saveKendalaPembelajaran", { data: rec });
+      showToast("Laporan akademik terkirim ke Role Akademik (Tab Kurikulum)!");
+      await apiPost("saveLaporanAkademikGuru", { data: rec });
     }
 
     async function saveAjuanSarprasForm(e) {
@@ -8503,7 +8230,7 @@
         ID_Ajuan: "AJS-" + Date.now().toString().slice(-6),
         Tanggal: document.getElementById("glAjTanggal").value,
         Desa: desa,
-        Kelompok: kelompok,
+        Kelompok: document.getElementById("glAjKelompok").value.trim() || kelompok,
         Barang: document.getElementById("glAjBarang").value.trim(),
         Jumlah: Number(document.getElementById("glAjJumlah").value) || 1,
         Estimasi_Harga: Number(document.getElementById("glAjHarga").value) || 0,
@@ -8515,10 +8242,42 @@
       };
       state.ajuanSarpras.unshift(rec);
       e.target.reset();
-      document.getElementById("glAjTanggal").valueAsDate = new Date();
+      initGuruLaporanDefaults();
       renderGuruLaporanAll();
-      showToast("Ajuan sarpras dikirim ke Bidang Sarpras!");
+      showToast("Ajuan sarpras terkirim ke Role Sarpras (Tab Sarpras)!");
       await apiPost("saveAjuanSarpras", { data: rec });
+    }
+
+    async function saveLaporanBkGuruForm(e) {
+      e.preventDefault();
+      const { desa, kelompok } = getCurrentGuruWilayah();
+      const pickId = document.getElementById("glBkSiswaPick").value;
+      const picked = pickId ? (state.siswa || []).find(s => String(s.ID_Siswa) === String(pickId)) : null;
+      const rec = {
+        ID_BK: "BK-" + Date.now().toString().slice(-6),
+        Tanggal_Mulai: document.getElementById("glBkTanggal").value,
+        ID_Siswa: picked ? picked.ID_Siswa : "",
+        Nama_Siswa: document.getElementById("glBkNama").value.trim(),
+        Desa: (picked && picked.Desa) || desa,
+        Kelompok: document.getElementById("glBkKelompok").value.trim() || kelompok,
+        Jenjang_Kelas: picked ? (picked.Jenjang_Kelas || "") : "",
+        Kategori_Masalah: document.getElementById("glBkKategori").value.trim() || "Laporan Kelompok",
+        Deskripsi_Masalah: document.getElementById("glBkMasalah").value.trim(),
+        Tindakan_Penanganan: "",
+        Persentase_Progress: 0,
+        Status_Penanganan: "Laporan Masuk",
+        Catatan_Progress: "",
+        Konselor: "",
+        Nama_Ortu: document.getElementById("glBkOrtu").value.trim(),
+        Sumber_Laporan: "Guru/Kelompok",
+        Nama_Guru_Pelapor: state.user ? state.user.nama : "Guru"
+      };
+      state.penangananBk.unshift(rec);
+      e.target.reset();
+      initGuruLaporanDefaults();
+      renderGuruLaporanAll();
+      showToast("Laporan siswa BK terkirim ke Role BK (Tab Laporan dari Kelompok)!");
+      await apiPost("savePenangananBk", { data: rec });
     }
 
     // ==================== 9H. 4 ROLE BIDANG BARU ====================
@@ -8541,7 +8300,7 @@
         ],
         BK: [
           ["bk-siswa", "🎓 1. Database Siswa"],
-          ["bk-khusus", "💬 2. Siswa Khusus BK"]
+          ["bk-khusus", "📥 2. Laporan dari Kelompok"]
         ]
       };
       const items = menus[role] || [];
@@ -8583,28 +8342,65 @@
 
       if (sub === "kurikulum") {
         box.innerHTML = buildProkerMiniCard("kurikulum") + `
-          <div class="glass-card rounded-2xl p-5">
-            <h2 class="text-base font-extrabold text-indigo-950 mb-3">📖 Monitoring Progress Materi &amp; Administrasi Pembelajaran</h2>
-            <div class="overflow-x-auto rounded-xl border border-indigo-200 mb-5">
-              <table class="w-full text-xs">
-                <thead class="bg-indigo-700 text-white">
-                  <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Desa/Kel</th><th class="px-3 py-2 text-left">Jenjang/Mapel</th><th class="px-3 py-2 text-left">Target</th><th class="px-3 py-2 text-center">%</th><th class="px-3 py-2 text-left">Guru</th></tr>
-                </thead>
-                <tbody class="divide-y divide-indigo-100 bg-white">
-                  ${(state.progressMateri || []).map(r => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td><td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td><td class="px-3 py-2">${escapeHtml(r.Jenjang_Kelas)} / ${escapeHtml(r.Mata_Pelajaran)}</td><td class="px-3 py-2">${escapeHtml(r.Materi_Target)}</td><td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Persentase_Progress)}%</td><td class="px-3 py-2">${escapeHtml(r.Nama_Guru)}</td></tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada laporan progress materi.</td></tr>`}
-                </tbody>
-              </table>
+          <div class="glass-card rounded-2xl p-5 space-y-5">
+            <div>
+              <h2 class="text-base font-extrabold text-indigo-950 mb-2">📘 Laporan Akademik dari Guru Pengajar (${(state.laporanAkademikGuru || []).length})</h2>
+              <div class="overflow-x-auto rounded-xl border border-indigo-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-indigo-800 text-white">
+                    <tr>
+                      <th class="px-3 py-2 text-left">Tgl / Periode</th>
+                      <th class="px-3 py-2 text-left">Wilayah / Guru</th>
+                      <th class="px-3 py-2 text-left">Rekap Kehadiran</th>
+                      <th class="px-3 py-2 text-center">% Materi</th>
+                      <th class="px-3 py-2 text-left">Materi Diajarkan</th>
+                      <th class="px-3 py-2 text-left">Kendala / Usulan SDM</th>
+                      <th class="px-3 py-2 text-left">Status &amp; Tanggapan</th>
+                      <th class="px-3 py-2 text-center">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-indigo-100 bg-white">
+                    ${(state.laporanAkademikGuru || []).map(r => `
+                      <tr>
+                        <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}<br/><span class="text-slate-500">${escapeHtml(r.Periode_Bulan)} ${escapeHtml(r.Tahun)}</span></td>
+                        <td class="px-3 py-2">${escapeHtml(r.Desa)} / <b>${escapeHtml(r.Kelompok)}</b><br/><span class="text-slate-500">${escapeHtml(r.Nama_Guru)}</span></td>
+                        <td class="px-3 py-2"><b>${escapeHtml(r.Persentase_Kehadiran)}%</b> — ${escapeHtml(r.Rekap_Kehadiran)}</td>
+                        <td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Persentase_Ketercapaian_Materi)}%</td>
+                        <td class="px-3 py-2">${escapeHtml(r.Materi_Sudah_Diajarkan)}</td>
+                        <td class="px-3 py-2"><b>Kendala:</b> ${escapeHtml(r.Kendala_Dihadapi || "-")}<br/><b>Usulan SDM:</b> ${escapeHtml(r.Usulan_Peningkatan_SDM || "-")}</td>
+                        <td class="px-3 py-2"><b>${escapeHtml(r.Status_Laporan || "Terkirim")}</b><br/>${escapeHtml(r.Tanggapan_Kurikulum || "-")}</td>
+                        <td class="px-3 py-2 text-center whitespace-nowrap">
+                          <button type="button" onclick="tanggapiLaporanAkademikGuru('${escapeHtml(r.ID_Laporan_Akademik)}')" class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold mr-1">Tanggapi</button>
+                          <button type="button" onclick="delBidang('laporanAkademikGuru','deleteLaporanAkademikGuru','ID_Laporan_Akademik','${escapeHtml(r.ID_Laporan_Akademik)}')" class="px-2 py-0.5 bg-rose-100 text-rose-700 rounded font-bold">Hapus</button>
+                        </td>
+                      </tr>`).join("") || `<tr><td colspan="8" class="p-4 text-center text-slate-400">Belum ada laporan akademik dari guru pengajar.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
             </div>
-            <h3 class="text-sm font-extrabold text-sky-900 mb-2">🗂️ Administrasi Pembelajaran Guru</h3>
-            <div class="overflow-x-auto rounded-xl border border-sky-200">
-              <table class="w-full text-xs">
-                <thead class="bg-sky-700 text-white">
-                  <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Desa/Kel</th><th class="px-3 py-2 text-left">Jenis / Judul</th><th class="px-3 py-2 text-center">Status</th><th class="px-3 py-2 text-center">Link</th></tr>
-                </thead>
-                <tbody class="divide-y divide-sky-100 bg-white">
-                  ${(state.administrasiPembelajaran || []).map(r => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td><td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td><td class="px-3 py-2"><b>${escapeHtml(r.Jenis_Dokumen)}</b>: ${escapeHtml(r.Judul_Dokumen)}</td><td class="px-3 py-2 text-center">${escapeHtml(r.Status_Kelengkapan)}</td><td class="px-3 py-2 text-center">${r.Link_Dokumen ? `<a href="${escapeHtml(r.Link_Dokumen)}" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Buka</a>` : "-"}</td></tr>`).join("") || `<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada dokumen administrasi.</td></tr>`}
-                </tbody>
-              </table>
+            <div>
+              <h3 class="text-sm font-extrabold text-indigo-950 mb-2">📖 Monitoring Progress Materi (Data Lama)</h3>
+              <div class="overflow-x-auto rounded-xl border border-indigo-200 mb-4">
+                <table class="w-full text-xs">
+                  <thead class="bg-indigo-700 text-white">
+                    <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Desa/Kel</th><th class="px-3 py-2 text-left">Jenjang/Mapel</th><th class="px-3 py-2 text-left">Target</th><th class="px-3 py-2 text-center">%</th><th class="px-3 py-2 text-left">Guru</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-indigo-100 bg-white">
+                    ${(state.progressMateri || []).map(r => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td><td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td><td class="px-3 py-2">${escapeHtml(r.Jenjang_Kelas)} / ${escapeHtml(r.Mata_Pelajaran)}</td><td class="px-3 py-2">${escapeHtml(r.Materi_Target)}</td><td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Persentase_Progress)}%</td><td class="px-3 py-2">${escapeHtml(r.Nama_Guru)}</td></tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada laporan progress materi.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+              <h3 class="text-sm font-extrabold text-sky-900 mb-2">🗂️ Administrasi Pembelajaran Guru (Data Lama)</h3>
+              <div class="overflow-x-auto rounded-xl border border-sky-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-sky-700 text-white">
+                    <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Desa/Kel</th><th class="px-3 py-2 text-left">Jenis / Judul</th><th class="px-3 py-2 text-center">Status</th><th class="px-3 py-2 text-center">Link</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-sky-100 bg-white">
+                    ${(state.administrasiPembelajaran || []).map(r => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td><td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td><td class="px-3 py-2"><b>${escapeHtml(r.Jenis_Dokumen)}</b>: ${escapeHtml(r.Judul_Dokumen)}</td><td class="px-3 py-2 text-center">${escapeHtml(r.Status_Kelengkapan)}</td><td class="px-3 py-2 text-center">${r.Link_Dokumen ? `<a href="${escapeHtml(r.Link_Dokumen)}" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Buka</a>` : "-"}</td></tr>`).join("") || `<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada dokumen administrasi.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>`;
       } else if (sub === "tendik") {
@@ -8746,14 +8542,14 @@
                 </tbody>
               </table>
             </div>
-            <h3 class="text-sm font-extrabold text-sky-900">📥 Laporan Ajuan Sarpras dari Guru</h3>
+            <h3 class="text-sm font-extrabold text-sky-900">📥 Laporan Ajuan Pengadaan Sarpras dari Kelompok / Guru</h3>
             <div class="overflow-x-auto rounded-xl border border-sky-200">
               <table class="w-full text-xs">
                 <thead class="bg-sky-700 text-white">
-                  <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Wilayah</th><th class="px-3 py-2 text-left">Barang</th><th class="px-3 py-2 text-center">Jml</th><th class="px-3 py-2 text-left">Status / Tanggapan</th><th class="px-3 py-2 text-center">Aksi</th></tr>
+                  <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Wilayah / Pelapor</th><th class="px-3 py-2 text-left">Barang</th><th class="px-3 py-2 text-center">Jml</th><th class="px-3 py-2 text-right">Estimasi Total</th><th class="px-3 py-2 text-center">Urgensi</th><th class="px-3 py-2 text-left">Status / Tanggapan</th><th class="px-3 py-2 text-center">Aksi</th></tr>
                 </thead>
                 <tbody class="divide-y divide-sky-100 bg-white">
-                  ${(state.ajuanSarpras || []).map(r => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td><td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td><td class="px-3 py-2 font-bold">${escapeHtml(r.Barang)}</td><td class="px-3 py-2 text-center">${escapeHtml(r.Jumlah)}</td><td class="px-3 py-2"><b>${escapeHtml(r.Status_Ajuan || "Menunggu")}</b> — ${escapeHtml(r.Tanggapan_Sarpras || "-")}</td><td class="px-3 py-2 text-center"><button type="button" onclick="tanggapiAjuanSarpras('${escapeHtml(r.ID_Ajuan)}')" class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">Proses</button></td></tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada ajuan dari guru.</td></tr>`}
+                  ${(state.ajuanSarpras || []).map(r => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td><td class="px-3 py-2">${escapeHtml(r.Desa)} / <b>${escapeHtml(r.Kelompok)}</b><br/><span class="text-slate-500">${escapeHtml(r.Nama_Guru || "-")}</span></td><td class="px-3 py-2 font-bold">${escapeHtml(r.Barang)}<br/><span class="font-normal text-slate-500">${escapeHtml(r.Keterangan || "-")}</span></td><td class="px-3 py-2 text-center">${escapeHtml(r.Jumlah)}</td><td class="px-3 py-2 text-right">${formatRupiah(Number(r.Jumlah || 0) * Number(r.Estimasi_Harga || 0))}</td><td class="px-3 py-2 text-center">${escapeHtml(r.Urgensi || "Sedang")}</td><td class="px-3 py-2"><b>${escapeHtml(r.Status_Ajuan || "Menunggu")}</b> — ${escapeHtml(r.Tanggapan_Sarpras || "-")}</td><td class="px-3 py-2 text-center whitespace-nowrap"><button type="button" onclick="tanggapiAjuanSarpras('${escapeHtml(r.ID_Ajuan)}')" class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold mr-1">Proses</button><button type="button" onclick="delBidang('ajuanSarpras','deleteAjuanSarpras','ID_Ajuan','${escapeHtml(r.ID_Ajuan)}')" class="px-2 py-0.5 bg-rose-100 text-rose-700 rounded font-bold">Hapus</button></td></tr>`).join("") || `<tr><td colspan="8" class="p-4 text-center text-slate-400">Belum ada ajuan pengadaan dari kelompok.</td></tr>`}
                 </tbody>
               </table>
             </div>
@@ -8860,26 +8656,53 @@
               </div>
             </div>`;
         } else {
+          const fromGroup = (state.penangananBk || []).filter(r =>
+            String(r.Sumber_Laporan || "").toLowerCase().includes("kelompok") || r.Nama_Guru_Pelapor
+          );
           const opts = (state.siswa || []).map(s => `<option value="${escapeHtml(s.ID_Siswa)}">${escapeHtml(s.Nama_Siswa)} (${escapeHtml(s.Jenjang_Kelas)})</option>`).join("");
-          box.innerHTML = `<div class="glass-card rounded-2xl p-5 space-y-4">
-            <h2 class="text-base font-extrabold text-purple-950">💬 Siswa Khusus BK &amp; Progress Penanganan</h2>
-            <form onsubmit="saveBkForm(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-purple-50/70 p-4 rounded-xl border border-purple-200">
-              <select id="bkSiswaId" required class="px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white sm:col-span-2">${opts || `<option value="">-- Belum ada data siswa --</option>`}</select>
-              <input type="text" id="bkKategori" required placeholder="Kategori Masalah" class="px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white" />
-              <input type="number" id="bkPct" min="0" max="100" value="0" placeholder="Progress %" class="px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white" />
-              <input type="text" id="bkDesk" required placeholder="Deskripsi masalah..." class="px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white sm:col-span-2" />
-              <input type="text" id="bkTindakan" placeholder="Tindakan penanganan..." class="px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white" />
-              <button type="submit" class="px-3 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold">Simpan Kasus BK</button>
-            </form>
-            <div class="overflow-x-auto rounded-xl border border-purple-200">
-              <table class="w-full text-xs">
-                <thead class="bg-purple-700 text-white">
-                  <tr><th class="px-3 py-2 text-left">Siswa</th><th class="px-3 py-2 text-left">Kategori / Masalah</th><th class="px-3 py-2 text-center">Progress</th><th class="px-3 py-2 text-center">Status</th><th class="px-3 py-2 text-center">Aksi</th></tr>
-                </thead>
-                <tbody class="divide-y divide-purple-100 bg-white">
-                  ${(state.penangananBk || []).map(r => `<tr><td class="px-3 py-2 font-bold">${escapeHtml(r.Nama_Siswa)}<br/><span class="font-normal text-slate-500">${escapeHtml(r.Desa)}/${escapeHtml(r.Kelompok)}</span></td><td class="px-3 py-2"><b>${escapeHtml(r.Kategori_Masalah)}</b>: ${escapeHtml(r.Deskripsi_Masalah)}</td><td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Persentase_Progress || 0)}%</td><td class="px-3 py-2 text-center">${escapeHtml(r.Status_Penanganan)}</td><td class="px-3 py-2 text-center whitespace-nowrap"><button type="button" onclick="updateProgressBk('${escapeHtml(r.ID_BK)}')" class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold mr-1">Update</button><button type="button" onclick="delBidang('penangananBk','deletePenangananBk','ID_BK','${escapeHtml(r.ID_BK)}')" class="px-2 py-0.5 bg-rose-100 text-rose-700 rounded font-bold">Hapus</button></td></tr>`).join("") || `<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada kasus BK.</td></tr>`}
-                </tbody>
-              </table>
+          box.innerHTML = `<div class="glass-card rounded-2xl p-5 space-y-5">
+            <div>
+              <h2 class="text-base font-extrabold text-purple-950 mb-2">📥 Laporan Penanganan Siswa dari Kelompok (${fromGroup.length})</h2>
+              <div class="overflow-x-auto rounded-xl border border-purple-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-purple-800 text-white">
+                    <tr>
+                      <th class="px-3 py-2 text-left">Tgl</th>
+                      <th class="px-3 py-2 text-left">Nama Siswa</th>
+                      <th class="px-3 py-2 text-left">Kelompok / Desa</th>
+                      <th class="px-3 py-2 text-left">Nama Orang Tua</th>
+                      <th class="px-3 py-2 text-left">Masalah</th>
+                      <th class="px-3 py-2 text-center">Progress</th>
+                      <th class="px-3 py-2 text-center">Status</th>
+                      <th class="px-3 py-2 text-center">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-purple-100 bg-white">
+                    ${fromGroup.map(r => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal_Mulai)}<br/><span class="text-slate-500">${escapeHtml(r.Nama_Guru_Pelapor || "-")}</span></td><td class="px-3 py-2 font-bold">${escapeHtml(r.Nama_Siswa)}</td><td class="px-3 py-2">${escapeHtml(r.Kelompok || "-")} / ${escapeHtml(r.Desa || "-")}</td><td class="px-3 py-2">${escapeHtml(r.Nama_Ortu || "-")}</td><td class="px-3 py-2">${escapeHtml(r.Deskripsi_Masalah)}</td><td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Persentase_Progress || 0)}%</td><td class="px-3 py-2 text-center">${escapeHtml(r.Status_Penanganan || "Laporan Masuk")}</td><td class="px-3 py-2 text-center whitespace-nowrap"><button type="button" onclick="updateProgressBk('${escapeHtml(r.ID_BK)}')" class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold mr-1">Update</button><button type="button" onclick="delBidang('penangananBk','deletePenangananBk','ID_BK','${escapeHtml(r.ID_BK)}')" class="px-2 py-0.5 bg-rose-100 text-rose-700 rounded font-bold">Hapus</button></td></tr>`).join("") || `<tr><td colspan="8" class="p-4 text-center text-slate-400">Belum ada laporan siswa dari kelompok.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <h3 class="text-sm font-extrabold text-purple-950">💬 Input Manual &amp; Semua Kasus Siswa Khusus BK</h3>
+              <form onsubmit="saveBkForm(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-purple-50/70 p-4 rounded-xl border border-purple-200">
+                <select id="bkSiswaId" required class="px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white sm:col-span-2">${opts || `<option value="">-- Belum ada data siswa --</option>`}</select>
+                <input type="text" id="bkKategori" required placeholder="Kategori Masalah" class="px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white" />
+                <input type="number" id="bkPct" min="0" max="100" value="0" placeholder="Progress %" class="px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white" />
+                <input type="text" id="bkDesk" required placeholder="Deskripsi masalah..." class="px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white sm:col-span-2" />
+                <input type="text" id="bkTindakan" placeholder="Tindakan penanganan..." class="px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white" />
+                <button type="submit" class="px-3 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold">Simpan Kasus BK</button>
+              </form>
+              <div class="overflow-x-auto rounded-xl border border-purple-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-purple-700 text-white">
+                    <tr><th class="px-3 py-2 text-left">Siswa</th><th class="px-3 py-2 text-left">Ortu</th><th class="px-3 py-2 text-left">Kategori / Masalah</th><th class="px-3 py-2 text-center">Progress</th><th class="px-3 py-2 text-center">Status</th><th class="px-3 py-2 text-center">Aksi</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-purple-100 bg-white">
+                    ${(state.penangananBk || []).map(r => `<tr><td class="px-3 py-2 font-bold">${escapeHtml(r.Nama_Siswa)}<br/><span class="font-normal text-slate-500">${escapeHtml(r.Desa)}/${escapeHtml(r.Kelompok)}</span></td><td class="px-3 py-2">${escapeHtml(r.Nama_Ortu || "-")}</td><td class="px-3 py-2"><b>${escapeHtml(r.Kategori_Masalah)}</b>: ${escapeHtml(r.Deskripsi_Masalah)}</td><td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Persentase_Progress || 0)}%</td><td class="px-3 py-2 text-center">${escapeHtml(r.Status_Penanganan)}</td><td class="px-3 py-2 text-center whitespace-nowrap"><button type="button" onclick="updateProgressBk('${escapeHtml(r.ID_BK)}')" class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold mr-1">Update</button><button type="button" onclick="delBidang('penangananBk','deletePenangananBk','ID_BK','${escapeHtml(r.ID_BK)}')" class="px-2 py-0.5 bg-rose-100 text-rose-700 rounded font-bold">Hapus</button></td></tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada kasus BK.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>`;
         }
@@ -8923,6 +8746,17 @@
       renderBidangWorkspace();
       showToast("Tanggapan kendala tersimpan!");
       await apiPost("saveKendalaPembelajaran", { data: r });
+    }
+    async function tanggapiLaporanAkademikGuru(id) {
+      const r = (state.laporanAkademikGuru || []).find(x => String(x.ID_Laporan_Akademik) === String(id));
+      if (!r) return;
+      const t = prompt("Masukkan tanggapan Kurikulum:", r.Tanggapan_Kurikulum || "Diterima");
+      if (t === null) return;
+      r.Tanggapan_Kurikulum = t.trim();
+      r.Status_Laporan = "Ditanggapi / Selesai";
+      renderBidangWorkspace();
+      showToast("Tanggapan laporan akademik tersimpan!");
+      await apiPost("saveLaporanAkademikGuru", { data: r });
     }
     async function saveSiswaTahfidzForm(e) {
       e.preventDefault();
@@ -9052,7 +8886,10 @@
         Persentase_Progress: pct,
         Status_Penanganan: pct >= 100 ? "Selesai" : "Dalam Penanganan",
         Catatan_Progress: "",
-        Konselor: state.user ? state.user.nama : "BK"
+        Konselor: state.user ? state.user.nama : "BK",
+        Nama_Ortu: s.Nama_Ortu || "",
+        Sumber_Laporan: "Input BK",
+        Nama_Guru_Pelapor: ""
       };
       state.penangananBk.unshift(rec);
       renderBidangWorkspace();
