@@ -2840,7 +2840,28 @@
       user: null,
       selectedYear: CURRENT_YEAR,
       gasUrl: localStorage.getItem("ppg_gas_url") || DEFAULT_GAS_URL,
-      accounts: JSON.parse(localStorage.getItem("ppg_accounts_prod") || "null") || DEFAULT_ACCOUNTS,
+      accounts: (() => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem("ppg_accounts_prod") || "null");
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed
+              .filter(a => a && typeof a === "object")
+              .map(a => ({
+                username: String(a.username || a.Username || "").trim().toLowerCase(),
+                password: String(a.password !== undefined ? a.password : (a.Password || "")).trim(),
+                role: String(a.role || a.Role || "").trim(),
+                nama: String(a.nama || a.Nama || "").trim(),
+                desa: String(a.desa || a.Desa || "").trim(),
+                kelompok: String(a.kelompok || a.Kelompok || "").trim(),
+                wilayahSource: String(a.wilayahSource || "")
+              }))
+              .filter(a => a.username && a.role);
+          }
+        } catch (err) {
+          localStorage.removeItem("ppg_accounts_prod");
+        }
+        return DEFAULT_ACCOUNTS.map(d => ({ ...d }));
+      })(),
       pengurus: [],
       pengajar: [],
       absensi: [],
@@ -2947,15 +2968,14 @@
         const kelompok = String(pg.Kelompok || "").trim();
         if (!uname || !nama) return;
 
-        const existing = state.accounts.find(a => String(a.username || "").trim().toLowerCase() === uname);
+        const existing = state.accounts.find(a => String((a && a.username) || "").trim().toLowerCase() === uname);
         if (existing) {
-          const lockFromAkun = existing.wilayahSource === "akun";
-          const nextDesa = lockFromAkun ? (existing.desa || "") : (existing.desa || desa);
-          const nextKelompok = lockFromAkun ? (existing.kelompok || "") : (existing.kelompok || kelompok);
-
+          const lockedByAkun = existing.wilayahSource === "akun";
+          const nextDesa = lockedByAkun ? (existing.desa || desa) : (desa || existing.desa || "");
+          const nextKelompok = lockedByAkun ? (existing.kelompok || kelompok) : (kelompok || existing.kelompok || "");
           if (
             existing.nama !== nama ||
-            existing.role !== "Guru" ||
+            String(existing.role || "").toLowerCase() !== "guru" ||
             (pass && existing.password !== pass) ||
             (existing.desa || "") !== nextDesa ||
             (existing.kelompok || "") !== nextKelompok
@@ -2975,7 +2995,7 @@
             nama: nama,
             desa: desa,
             kelompok: kelompok,
-            wilayahSource: "pengajar"
+            wilayahSource: ""
           });
           changed = true;
         }
@@ -2984,6 +3004,7 @@
         localStorage.setItem("ppg_accounts_prod", JSON.stringify(state.accounts));
       }
     }
+
     function isTendikUser() {
       if (!state.user) return false;
       const u = String(state.user.username || "").trim().toLowerCase();
@@ -3014,6 +3035,7 @@
           (nLogin && normalizeWilayahText(p.Nama_Pengajar) === nLogin)
       ) || null;
 
+      // Prioritas utama dari akun login (sheet Akun_Pengguna / Akun)
       let desa = String(state.user.desa || (linkedPengajar && linkedPengajar.Desa) || "").trim();
       let kelompok = String(state.user.kelompok || (linkedPengajar && linkedPengajar.Kelompok) || "").trim();
 
@@ -3099,10 +3121,8 @@
     function refreshGuruBannerAndWilayah() {
       if (!state.user || String(state.role || "").toLowerCase() !== "guru") return;
       const { desa, kelompok, linkedPengajar } = getCurrentGuruWilayah();
-      if (state.user.wilayahSource !== "akun") {
-        if (desa) state.user.desa = desa;
-        if (kelompok) state.user.kelompok = kelompok;
-      }
+      if (desa) state.user.desa = desa;
+      if (kelompok) state.user.kelompok = kelompok;
 
       const bannerEl = document.getElementById("bannerNamaGuru");
       if (bannerEl) {
@@ -3126,7 +3146,6 @@
       }
 
       applyGuruWilayahToJurnalForm();
-      applyGuruWilayahToSiswaModal();
     }
 
     function applyGuruWilayahToSiswaModal() {
@@ -3137,36 +3156,28 @@
 
       const isGuru = String(state.role || "").toLowerCase() === "guru";
       const { desa, kelompok } = getCurrentGuruWilayah();
-      const lockedClasses = ["bg-slate-100", "text-slate-600", "cursor-not-allowed", "pointer-events-none", "select-none"];
 
       if (isGuru) {
         desaInput.value = desa || "";
-        kelInput.value = kelompok || "";
+        desaInput.readOnly = true;
+        desaInput.classList.add("bg-slate-100", "text-slate-600", "cursor-not-allowed");
 
-        [desaInput, kelInput].forEach(el => {
-          el.readOnly = true;
-          el.tabIndex = -1;
-          el.setAttribute("aria-readonly", "true");
-          el.classList.add(...lockedClasses);
-        });
+        kelInput.value = kelompok || "";
+        kelInput.readOnly = true;
+        kelInput.classList.add("bg-slate-100", "text-slate-600", "cursor-not-allowed");
 
         if (hintEl) {
-          if (desa && kelompok) {
-            hintEl.className = "text-[11px] font-semibold text-teal-800 bg-teal-50 border border-teal-200 rounded-xl px-3 py-1.5";
-            hintEl.textContent = `🔒 Desa & Kelompok terkunci permanen sesuai akun pengajar (${desa} / ${kelompok}).`;
-          } else {
-            hintEl.className = "text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-1.5";
-            hintEl.textContent = "⚠️ Desa/Kelompok akun Anda belum diisi di sheet Akun. Hubungi Admin/Tendik sebelum menambah siswa.";
-          }
+          const wilayahParts = [desa, kelompok].filter(Boolean).join(" / ");
+          hintEl.textContent = wilayahParts
+            ? `🔒 Desa & Kelompok dikunci dari sheet Akun (${wilayahParts}).`
+            : "⚠️ Desa/Kelompok belum diisi pada sheet Akun. Hubungi Admin/Tendik.";
           hintEl.classList.remove("hidden");
         }
       } else {
-        [desaInput, kelInput].forEach(el => {
-          el.readOnly = false;
-          el.tabIndex = 0;
-          el.removeAttribute("aria-readonly");
-          el.classList.remove(...lockedClasses);
-        });
+        desaInput.readOnly = false;
+        desaInput.classList.remove("bg-slate-100", "text-slate-600", "cursor-not-allowed");
+        kelInput.readOnly = false;
+        kelInput.classList.remove("bg-slate-100", "text-slate-600", "cursor-not-allowed");
         if (hintEl) hintEl.classList.add("hidden");
       }
     }
@@ -3176,21 +3187,16 @@
       if (!kelInput) return;
       const isGuru = String(state.role || "").toLowerCase() === "guru";
       const { kelompok } = getCurrentGuruWilayah();
-      const lockedClasses = ["bg-slate-100", "text-slate-600", "cursor-not-allowed", "pointer-events-none", "select-none"];
-
       if (isGuru) {
         kelInput.value = kelompok || "";
         kelInput.readOnly = true;
-        kelInput.tabIndex = -1;
-        kelInput.setAttribute("aria-readonly", "true");
-        kelInput.classList.add(...lockedClasses);
+        kelInput.classList.add("bg-slate-100", "text-slate-600", "cursor-not-allowed");
       } else {
         kelInput.readOnly = false;
-        kelInput.tabIndex = 0;
-        kelInput.removeAttribute("aria-readonly");
-        kelInput.classList.remove(...lockedClasses);
+        kelInput.classList.remove("bg-slate-100", "text-slate-600", "cursor-not-allowed");
       }
     }
+
     function matchesJenjangFilter(itemJenjang, filterVal) {
       if (!filterVal || filterVal === "ALL") return true;
       if (filterVal === "CABERAWIT_ALL") {
@@ -3494,14 +3500,54 @@
       document.getElementById("roleSelectionBox").classList.remove("hidden");
     }
 
+    function normalizeRoleKeyFront(roleVal, usernameVal) {
+      const raw = String(roleVal || "").trim().toLowerCase().replace(/[\s&_-]+/g, "");
+      const u = String(usernameVal || "").trim().toLowerCase();
+      if (raw === "pengurus" && ROLE_MIGRATION_MAP[u]) {
+        return ROLE_MIGRATION_MAP[u].toLowerCase();
+      }
+      if (raw === "admin" || raw === "administrator" || raw === "pengurusharian") return "admin";
+      if (raw === "akademik" || raw === "bidangakademik" || raw === "pendidikan") return "akademik";
+      if (raw === "sarprasdana" || raw === "sarprasdandana" || raw === "sarpras" || raw === "dana" || raw === "penggalangandana") return "sarprasdana";
+      if (raw === "kmmkeputrian" || raw === "kmmdankeputrian" || raw === "kmm" || raw === "keputrian" || raw === "mudamudi") return "kmmkeputrian";
+      if (raw === "bk" || raw === "bimbingankonseling" || raw === "bkppg") return "bk";
+      if (raw === "guru" || raw === "gurupengajar" || raw === "pengajar" || raw === "tendikguru") return "guru";
+      return raw;
+    }
+
+    function getCanonicalRoleFront(roleVal, usernameVal) {
+      const key = normalizeRoleKeyFront(roleVal, usernameVal);
+      const map = {
+        admin: "Admin",
+        akademik: "Akademik",
+        sarprasdana: "SarprasDana",
+        kmmkeputrian: "KMMKeputrian",
+        bk: "BK",
+        guru: "Guru"
+      };
+      return map[key] || String(roleVal || "").trim();
+    }
+
     async function handleLogin(e) {
       e.preventDefault();
-      const username = document.getElementById("loginUser").value.trim().toLowerCase();
-      const password = document.getElementById("loginPass").value.trim();
+      const username = String(document.getElementById("loginUser").value || "").trim().toLowerCase();
+      const password = String(document.getElementById("loginPass").value || "").trim();
       const errBox = document.getElementById("loginError");
       const btn = document.getElementById("btnLoginSubmit");
 
       errBox.classList.add("hidden");
+
+      if (!state.role) {
+        errBox.textContent = "Silakan pilih kartu Role terlebih dahulu.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (!username || !password) {
+        errBox.textContent = "Username dan Password wajib diisi.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
       btn.disabled = true;
       btn.textContent = "Memverifikasi akun ke Spreadsheet...";
 
@@ -3511,15 +3557,27 @@
             method: "POST",
             body: JSON.stringify({ action: "login", role: state.role, username, password })
           });
-          const json = await res.json();
-          if (json.status === "success") {
+          const rawText = await res.text();
+          let json = null;
+          try {
+            json = JSON.parse(rawText);
+          } catch (parseErr) {
+            throw new Error("Respons server bukan JSON (cek URL/Deploy Web App Apps Script).");
+          }
+
+          if (json && json.status === "success" && json.user) {
+            const canonicalRole = getCanonicalRoleFront(json.user.role, json.user.username);
             const userWithSource = {
-              ...json.user,
+              username: String(json.user.username || username).trim(),
+              role: canonicalRole,
+              nama: String(json.user.nama || username).trim(),
               desa: String(json.user.desa || "").trim(),
               kelompok: String(json.user.kelompok || "").trim(),
               wilayahSource: "akun"
             };
-            const idx = state.accounts.findIndex(a => a.username.toLowerCase() === username);
+            const idx = state.accounts.findIndex(
+              a => String((a && a.username) || "").trim().toLowerCase() === username
+            );
             if (idx > -1) {
               state.accounts[idx].password = password;
               state.accounts[idx].nama = userWithSource.nama;
@@ -3529,7 +3587,7 @@
               state.accounts[idx].wilayahSource = "akun";
             } else {
               state.accounts.push({
-                username,
+                username: userWithSource.username.toLowerCase(),
                 password,
                 role: userWithSource.role,
                 nama: userWithSource.nama,
@@ -3543,37 +3601,41 @@
             btn.textContent = "Masuk ke Sistem Terpadu PPG";
             enterApp(userWithSource);
             return;
-          }
           } else {
-            errBox.textContent = json.message || "Username atau Password tidak sesuai.";
+            errBox.textContent = (json && json.message) || "Username atau Password tidak sesuai.";
             errBox.classList.remove("hidden");
             btn.disabled = false;
             btn.textContent = "Masuk ke Sistem Terpadu PPG";
             return;
           }
         } catch (err) {
-          console.warn("Server offline, menggunakan verifikasi cache lokal.");
+          console.warn("Gagal login ke server, mencoba verifikasi cache lokal:", err);
         }
       }
 
-      const foundLocal = state.accounts.find(
-        acc =>
-          acc.role.toLowerCase() === state.role.toLowerCase() &&
-          acc.username.toLowerCase() === username &&
-          acc.password === password
-      );
+      const targetRoleKey = normalizeRoleKeyFront(state.role, username);
+      const foundLocal = (state.accounts || []).find(acc => {
+        if (!acc) return false;
+        const aUser = String(acc.username || "").trim().toLowerCase();
+        const aPass = String(acc.password !== undefined ? acc.password : "").trim();
+        const aRoleKey = normalizeRoleKeyFront(acc.role, aUser);
+        return aRoleKey === targetRoleKey && aUser === username && aPass === password;
+      });
 
       btn.disabled = false;
       btn.textContent = "Masuk ke Sistem Terpadu PPG";
 
       if (!foundLocal) {
         const roleLabel = state.role === "Guru" ? "Guru Pengajar" : state.role;
-        errBox.textContent = `Username atau Password salah untuk Role ${roleLabel}!`;
+        errBox.textContent = `Username atau Password salah untuk Role ${roleLabel}! (Pastikan URL Web App sudah di-deploy sebagai versi terbaru.)`;
         errBox.classList.remove("hidden");
         return;
       }
 
-      enterApp(foundLocal);
+      enterApp({
+        ...foundLocal,
+        role: getCanonicalRoleFront(foundLocal.role, foundLocal.username)
+      });
     }
 
     async function enterApp(user) {
@@ -3810,7 +3872,9 @@
         }
       }
 
-      const accIdx = state.accounts.findIndex(a => a.username.toLowerCase() === state.user.username.toLowerCase());
+      const accIdx = state.accounts.findIndex(
+        a => String((a && a.username) || "").trim().toLowerCase() === String((state.user && state.user.username) || "").trim().toLowerCase()
+      );
       if (accIdx > -1) {
         if (!state.gasUrl && state.accounts[accIdx].password !== oldPassword) {
           errBox.textContent = "Password lama tidak sesuai.";
@@ -3869,6 +3933,9 @@
       if (state.user && state.role) {
         urlObj.searchParams.set("role", state.role);
         urlObj.searchParams.set("username", state.user.username || "");
+        const { desa, kelompok } = getCurrentGuruWilayah();
+        if (desa) urlObj.searchParams.set("desa", desa);
+        if (kelompok) urlObj.searchParams.set("kelompok", kelompok);
       }
       return urlObj.toString();
     }
@@ -3909,18 +3976,17 @@
           state.penangananBk = Array.isArray(data.penangananBk) ? data.penangananBk : [];
 
           if (data.guruWilayah && state.user && String(state.role || "").toLowerCase() === "guru") {
-            state.user.desa = String(data.guruWilayah.desa || "").trim();
-            state.user.kelompok = String(data.guruWilayah.kelompok || "").trim();
+            const gDesa = String(data.guruWilayah.desa || "").trim();
+            const gKel = String(data.guruWilayah.kelompok || "").trim();
+            if (gDesa) state.user.desa = gDesa;
+            if (gKel) state.user.kelompok = gKel;
             state.user.wilayahSource = "akun";
-            if (data.guruWilayah.namaPengajar && !state.user.nama) {
-              state.user.nama = String(data.guruWilayah.namaPengajar).trim();
-            }
             const accIdx = state.accounts.findIndex(
-              a => String(a.username || "").trim().toLowerCase() === String(state.user.username || "").trim().toLowerCase()
+              a => String((a && a.username) || "").trim().toLowerCase() === String(state.user.username || "").trim().toLowerCase()
             );
             if (accIdx > -1) {
-              state.accounts[accIdx].desa = state.user.desa;
-              state.accounts[accIdx].kelompok = state.user.kelompok;
+              if (gDesa) state.accounts[accIdx].desa = gDesa;
+              if (gKel) state.accounts[accIdx].kelompok = gKel;
               state.accounts[accIdx].wilayahSource = "akun";
               localStorage.setItem("ppg_accounts_prod", JSON.stringify(state.accounts));
             }
@@ -3944,6 +4010,7 @@
       }
       renderAll();
     }
+
     async function apiPost(action, payloadObj) {
       saveToLocalCache();
       if (!state.gasUrl) return { status: "local" };
@@ -4396,7 +4463,8 @@
       }
 
       const conflictNonGuru = state.accounts.find(
-        a => a.username.toLowerCase() === usernameAkun && a.role.toLowerCase() !== "guru"
+        a => String((a && a.username) || "").trim().toLowerCase() === usernameAkun &&
+             String((a && a.role) || "").trim().toLowerCase() !== "guru"
       );
       if (conflictNonGuru) {
         showToast(`Username '${usernameAkun}' sudah digunakan akun ${conflictNonGuru.role}. Pilih username lain.`, true);
@@ -4437,7 +4505,8 @@
 
       if (oldUsername && oldUsername !== usernameAkun) {
         state.accounts = state.accounts.filter(
-          a => !(a.username.toLowerCase() === oldUsername && a.role.toLowerCase() === "guru")
+          a => !(String((a && a.username) || "").trim().toLowerCase() === oldUsername &&
+                 String((a && a.role) || "").trim().toLowerCase() === "guru")
         );
       }
       syncPengajarToLocalAccounts();
@@ -4458,7 +4527,8 @@
       if (target && target.Username_Akun) {
         const uDel = String(target.Username_Akun).trim().toLowerCase();
         state.accounts = state.accounts.filter(
-          a => !(a.username.toLowerCase() === uDel && a.role.toLowerCase() === "guru")
+          a => !(String((a && a.username) || "").trim().toLowerCase() === uDel &&
+                 String((a && a.role) || "").trim().toLowerCase() === "guru")
         );
         localStorage.setItem("ppg_accounts_prod", JSON.stringify(state.accounts));
       }
@@ -7644,21 +7714,15 @@
     async function saveJurnalForm(e) {
       e.preventDefault();
       const id = document.getElementById("editJurnalId").value || "JRN-" + Date.now().toString().slice(-6);
-      const isGuru = String(state.role || "").toLowerCase() === "guru";
       const { kelompok: guruKelompok } = getCurrentGuruWilayah();
       const kelompokInputVal = document.getElementById("jurnalKelompok").value.trim();
-
-      if (isGuru && !guruKelompok) {
-        showToast("Kelompok akun pengajar belum diisi pada sheet Akun. Hubungi Admin/Tendik terlebih dahulu.", true);
-        return;
-      }
 
       const record = {
         ID_Jurnal: id,
         Tanggal: document.getElementById("jurnalTanggal").value,
         Waktu_Belajar: document.getElementById("jurnalWaktu").value.trim(),
         Jenjang_Kelas: document.getElementById("jurnalJenjang").value,
-        Kelompok: isGuru ? guruKelompok : kelompokInputVal,
+        Kelompok: (String(state.role || "").toLowerCase() === "guru" && guruKelompok) ? guruKelompok : kelompokInputVal,
         Mata_Pelajaran: document.getElementById("jurnalMapel").value,
         Materi_Pokok: document.getElementById("jurnalMateri").value.trim(),
         Metode_Kegiatan: document.getElementById("jurnalMetode").value.trim(),
@@ -7671,23 +7735,16 @@
       btn.disabled = true;
       btn.textContent = "Menyimpan Jurnal...";
 
-      const prevJurnal = state.jurnal.slice();
       const idx = (state.jurnal || []).findIndex(j => String(j.ID_Jurnal) === String(id));
       if (idx > -1) state.jurnal[idx] = record;
       else state.jurnal.unshift(record);
 
-      const res = await apiPost("saveJurnal", { data: record });
-      btn.disabled = false;
-      btn.textContent = "💾 Simpan Jurnal Pembelajaran";
-
-      if (res && res.status === "error") {
-        state.jurnal = prevJurnal;
-        renderJurnalList();
-        return;
-      }
-
       resetJurnalForm();
       renderJurnalList();
+      await apiPost("saveJurnal", { data: record });
+
+      btn.disabled = false;
+      btn.textContent = "💾 Simpan Jurnal Pembelajaran";
       showToast("Jurnal pembelajaran berhasil disimpan ke Spreadsheet!");
     }
 
@@ -8096,7 +8153,6 @@
 
     function openSiswaModal(id = null) {
       const isEdit = Boolean(id);
-      const isGuru = String(state.role || "").toLowerCase() === "guru";
       document.getElementById("modalSiswaTitle").textContent = isEdit ? "✏️ Edit Data Siswa" : "🎓 Tambah Siswa Baru";
       document.getElementById("editSiswaId").value = id || "";
       const { desa: guruDesa, kelompok: guruKelompok } = getCurrentGuruWilayah();
@@ -8108,8 +8164,8 @@
           document.getElementById("inputSiswaNama").value = item.Nama_Siswa || "";
           document.getElementById("inputSiswaJK").value = item.Jenis_Kelamin || "Laki-laki";
           document.getElementById("inputSiswaJenjang").value = item.Jenjang_Kelas || JENJANG_OPTIONS[0];
-          document.getElementById("inputSiswaDesa").value = isGuru ? (guruDesa || "") : (item.Desa || "");
-          document.getElementById("inputSiswaKelompok").value = isGuru ? (guruKelompok || "") : (item.Kelompok || "");
+          document.getElementById("inputSiswaDesa").value = (String(state.role || "").toLowerCase() === "guru" && guruDesa) ? guruDesa : (item.Desa || guruDesa || "");
+          document.getElementById("inputSiswaKelompok").value = (String(state.role || "").toLowerCase() === "guru" && guruKelompok) ? guruKelompok : (item.Kelompok || guruKelompok || "");
           document.getElementById("inputSiswaOrtu").value = item.Nama_Ortu || "";
           document.getElementById("inputSiswaHp").value = item.No_HP || "";
           document.getElementById("inputSiswaStatus").value = item.Status || "Aktif";
@@ -8122,8 +8178,8 @@
         document.getElementById("inputSiswaNama").value = "";
         document.getElementById("inputSiswaJK").value = "Laki-laki";
         document.getElementById("inputSiswaJenjang").value = JENJANG_OPTIONS[0];
-        document.getElementById("inputSiswaDesa").value = isGuru ? (guruDesa || "") : "";
-        document.getElementById("inputSiswaKelompok").value = isGuru ? (guruKelompok || "") : "";
+        document.getElementById("inputSiswaDesa").value = guruDesa || "";
+        document.getElementById("inputSiswaKelompok").value = guruKelompok || "";
         document.getElementById("inputSiswaOrtu").value = "";
         document.getElementById("inputSiswaHp").value = "";
         document.getElementById("inputSiswaStatus").value = "Aktif";
@@ -8142,17 +8198,8 @@
       const nisVal = document.getElementById("inputSiswaNis").value.trim() || `PPG-${Date.now().toString().slice(-4)}`;
       const isGuru = String(state.role || "").toLowerCase() === "guru";
       const { desa: guruDesa, kelompok: guruKelompok } = getCurrentGuruWilayah();
-      let desaVal = document.getElementById("inputSiswaDesa").value.trim();
-      let kelompokVal = document.getElementById("inputSiswaKelompok").value.trim();
-
-      if (isGuru) {
-        if (!guruDesa || !guruKelompok) {
-          showToast("Desa & Kelompok akun pengajar belum diisi pada sheet Akun. Hubungi Admin/Tendik terlebih dahulu.", true);
-          return;
-        }
-        desaVal = guruDesa;
-        kelompokVal = guruKelompok;
-      }
+      const inputDesa = document.getElementById("inputSiswaDesa").value.trim();
+      const inputKelompok = document.getElementById("inputSiswaKelompok").value.trim();
 
       const record = {
         ID_Siswa: id,
@@ -8160,8 +8207,8 @@
         Nama_Siswa: document.getElementById("inputSiswaNama").value.trim(),
         Jenis_Kelamin: document.getElementById("inputSiswaJK").value,
         Jenjang_Kelas: document.getElementById("inputSiswaJenjang").value,
-        Desa: desaVal,
-        Kelompok: kelompokVal,
+        Desa: (isGuru && guruDesa) ? guruDesa : inputDesa,
+        Kelompok: (isGuru && guruKelompok) ? guruKelompok : inputKelompok,
         Nama_Ortu: document.getElementById("inputSiswaOrtu").value.trim(),
         No_HP: document.getElementById("inputSiswaHp").value.trim(),
         Status: document.getElementById("inputSiswaStatus").value,
@@ -8173,24 +8220,18 @@
         })()
       };
 
-      const prevSiswa = state.siswa.slice();
       const idx = (state.siswa || []).findIndex(s => String(s.ID_Siswa) === String(id));
       if (idx > -1) state.siswa[idx] = record;
       else state.siswa.push(record);
-
-      const res = await apiPost("saveSiswa", { data: record });
-      if (res && res.status === "error") {
-        state.siswa = prevSiswa;
-        renderDatabaseSiswa();
-        return;
-      }
 
       closeModal("modalSiswa");
       renderDatabaseSiswa();
       renderAbsensiSiswaInput();
       renderNilaiBatchInput();
       showToast("Data siswa disimpan & tersinkron ke Absensi serta Input Nilai!");
+      await apiPost("saveSiswa", { data: record });
     }
+
     async function deleteSiswa(id) {
       if (!confirm("Hapus data siswa ini dari Database Siswa?")) return;
       state.siswa = (state.siswa || []).filter(s => String(s.ID_Siswa) !== String(id));
