@@ -93,63 +93,72 @@
         <p class="text-sky-800/80 text-sm md:text-base mt-1 font-medium">Aplikasi Absensi, Notulensi Musyawarah, Program Kerja, Keuangan, Pembelajaran &amp; Rekapan</p>
       </div>
 
-      <!-- Step A: Pilihan 3 Role (Admin, Pengurus, Guru Pengajar) -->
-      <div id="roleSelectionBox" class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+      <!-- Step A: Pilihan 6 Role (Admin, Akademik, Sarpras & Dana, KMM & Keputrian, BK, Guru Pengajar) -->
+      <div id="roleSelectionBox" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-6xl mx-auto">
         <!-- Role 1: Admin -->
-        <button type="button" onclick="selectRole('Admin')" class="glass-card group rounded-3xl p-7 text-center transition-all duration-300 hover:-translate-y-1.5 hover:border-sky-500 hover:shadow-xl cursor-pointer flex flex-col justify-between">
+        <button type="button" onclick="selectRole('Admin')" class="glass-card group rounded-3xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-sky-500 hover:shadow-xl cursor-pointer flex flex-col justify-between">
           <div>
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-blue-800 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-              <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-              </svg>
-            </div>
-            <h2 class="text-lg font-bold text-slate-900 mt-4">Role Admin</h2>
-            <p class="text-[11px] font-bold text-sky-700 uppercase tracking-wider mt-1">Pengurus Harian</p>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Ketua, Wakil Ketua, Sekretaris &amp; Bendahara — Kelola Data, Rekapan Pengajar, Siswa, Persentase Kehadiran &amp; Cetak PDF</p>
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-blue-800 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform text-2xl">🛡️</div>
+            <h2 class="text-base font-bold text-slate-900 mt-3">Role Admin</h2>
+            <p class="text-[11px] font-bold text-sky-700 uppercase tracking-wider mt-0.5">Pengurus Harian</p>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Ketua, Wakil, Sekretaris &amp; Bendahara — Kelola Data, Rekapan, Keuangan &amp; Monitoring Bidang</p>
           </div>
-          <div class="mt-5">
-            <span class="inline-flex items-center justify-center w-full gap-1.5 px-4 py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold group-hover:bg-blue-800 transition-colors">
-              Masuk sebagai Admin &rarr;
-            </span>
-          </div>
+          <span class="mt-4 inline-flex items-center justify-center w-full px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold group-hover:bg-blue-800 transition-colors">Masuk sebagai Admin &rarr;</span>
         </button>
 
-        <!-- Role 2: Pengurus -->
-        <button type="button" onclick="selectRole('Pengurus')" class="glass-card group rounded-3xl p-7 text-center transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan-500 hover:shadow-xl cursor-pointer flex flex-col justify-between">
+        <!-- Role 2: Akademik -->
+        <button type="button" onclick="selectRole('Akademik')" class="glass-card group rounded-3xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500 hover:shadow-xl cursor-pointer flex flex-col justify-between">
           <div>
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-700 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-              <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
-              </svg>
-            </div>
-            <h2 class="text-lg font-bold text-slate-900 mt-4">Role Pengurus</h2>
-            <p class="text-[11px] font-bold text-cyan-700 uppercase tracking-wider mt-1">Pengurus Bidang-Bidang</p>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">10 Bidang PPG — Monitoring Persentase Kehadiran, Hasil Musyawarah, Proker, Keuangan &amp; Data Pengajar (Tendik)</p>
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-700 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform text-2xl">📚</div>
+            <h2 class="text-base font-bold text-slate-900 mt-3">Role Akademik</h2>
+            <p class="text-[11px] font-bold text-indigo-700 uppercase tracking-wider mt-0.5">5 Bidang Pendidikan</p>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Kurikulum, Tendik, Tahfidzul Qur'an, Kemandirian, Olah Raga &amp; Seni</p>
           </div>
-          <div class="mt-5">
-            <span class="inline-flex items-center justify-center w-full gap-1.5 px-4 py-2.5 rounded-xl bg-cyan-600 text-white text-xs font-bold group-hover:bg-sky-700 transition-colors">
-              Masuk sebagai Pengurus &rarr;
-            </span>
-          </div>
+          <span class="mt-4 inline-flex items-center justify-center w-full px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold group-hover:bg-indigo-800 transition-colors">Masuk sebagai Akademik &rarr;</span>
         </button>
 
-        <!-- Role 3: Guru Pengajar -->
-        <button type="button" onclick="selectRole('Guru')" class="glass-card group rounded-3xl p-7 text-center transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-500 hover:shadow-xl cursor-pointer flex flex-col justify-between">
+        <!-- Role 3: Sarpras & Penggalangan Dana -->
+        <button type="button" onclick="selectRole('SarprasDana')" class="glass-card group rounded-3xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-amber-500 hover:shadow-xl cursor-pointer flex flex-col justify-between">
           <div>
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-              <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
-              </svg>
-            </div>
-            <h2 class="text-lg font-bold text-slate-900 mt-4">Role Guru Pengajar</h2>
-            <p class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider mt-1">Tenaga Pendidik &amp; Mubaligh</p>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Absensi Siswa, Jurnal Pembelajaran, Input Nilai, Database Siswa &amp; Proker Bulan Berjalan</p>
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform text-2xl">🏗️</div>
+            <h2 class="text-base font-bold text-slate-900 mt-3">Sarpras &amp; Dana</h2>
+            <p class="text-[11px] font-bold text-amber-700 uppercase tracking-wider mt-0.5">Sarana &amp; Penggalangan Dana</p>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">CRUD Kebutuhan Sarpras, Realisasi, Ajuan Guru &amp; Monitoring Keuangan Admin</p>
           </div>
-          <div class="mt-5">
-            <span class="inline-flex items-center justify-center w-full gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold group-hover:bg-teal-700 transition-colors">
-              Masuk sebagai Guru Pengajar &rarr;
-            </span>
+          <span class="mt-4 inline-flex items-center justify-center w-full px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold group-hover:bg-orange-700 transition-colors">Masuk Sarpras &amp; Dana &rarr;</span>
+        </button>
+
+        <!-- Role 4: KMM & Keputrian -->
+        <button type="button" onclick="selectRole('KMMKeputrian')" class="glass-card group rounded-3xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-pink-500 hover:shadow-xl cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform text-2xl">🤝</div>
+            <h2 class="text-base font-bold text-slate-900 mt-3">KMM &amp; Keputrian</h2>
+            <p class="text-[11px] font-bold text-pink-700 uppercase tracking-wider mt-0.5">Muda-mudi &amp; Keputrian</p>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Data Remaja/Pra-Nikah, Status Kerja, Supervisi Kelompok &amp; Data Keputrian</p>
           </div>
+          <span class="mt-4 inline-flex items-center justify-center w-full px-3 py-2 rounded-xl bg-pink-600 text-white text-xs font-bold group-hover:bg-rose-700 transition-colors">Masuk KMM &amp; Keputrian &rarr;</span>
+        </button>
+
+        <!-- Role 5: BK -->
+        <button type="button" onclick="selectRole('BK')" class="glass-card group rounded-3xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-purple-500 hover:shadow-xl cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-purple-600 to-violet-800 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform text-2xl">💬</div>
+            <h2 class="text-base font-bold text-slate-900 mt-3">Role BK</h2>
+            <p class="text-[11px] font-bold text-purple-700 uppercase tracking-wider mt-0.5">Bimbingan Konseling</p>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Database Seluruh Siswa, Siswa Khusus BK &amp; Tracking Progress Penanganan</p>
+          </div>
+          <span class="mt-4 inline-flex items-center justify-center w-full px-3 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold group-hover:bg-violet-800 transition-colors">Masuk sebagai BK &rarr;</span>
+        </button>
+
+        <!-- Role 6: Guru Pengajar -->
+        <button type="button" onclick="selectRole('Guru')" class="glass-card group rounded-3xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500 hover:shadow-xl cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform text-2xl">🎓</div>
+            <h2 class="text-base font-bold text-slate-900 mt-3">Guru Pengajar</h2>
+            <p class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider mt-0.5">Tenaga Pendidik &amp; Mubaligh</p>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Absensi, Jurnal, Nilai, Database Siswa, Proker &amp; Laporan/Ajuan Guru</p>
+          </div>
+          <span class="mt-4 inline-flex items-center justify-center w-full px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold group-hover:bg-teal-700 transition-colors">Masuk Guru Pengajar &rarr;</span>
         </button>
       </div>
 
@@ -292,6 +301,10 @@
           <button type="button" onclick="switchTab('rekapan')" id="tabBtn-rekapan" class="hidden tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-sky-100 hover:bg-white/10 whitespace-nowrap">
             📊 6. Rekapan Data &amp; Kehadiran
           </button>
+          <!-- TAB 7 KHUSUS ADMIN: MONITORING BIDANG & SUPERVISI KMM -->
+          <button type="button" onclick="switchTab('monitoring')" id="tabBtn-monitoring" class="hidden tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-sky-100 hover:bg-white/10 whitespace-nowrap">
+            🛰️ 7. Monitoring Bidang
+          </button>
         </div>
       </div>
 
@@ -313,7 +326,15 @@
           <button type="button" onclick="switchGuruTab('guru-proker')" id="guruTabBtn-guru-proker" class="guru-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10 whitespace-nowrap">
             🎯 5. Proker Bulan Berjalan
           </button>
+          <button type="button" onclick="switchGuruTab('guru-laporan')" id="guruTabBtn-guru-laporan" class="guru-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10 whitespace-nowrap">
+            📤 6. Laporan &amp; Ajuan
+          </button>
         </div>
+      </div>
+
+      <!-- Navigasi Dinamis Khusus 4 Role Bidang Baru (Akademik, SarprasDana, KMMKeputrian, BK) -->
+      <div id="navTabsBidang" class="hidden bg-slate-950/30 border-t border-white/10">
+        <div id="navTabsBidangInner" class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-2 overflow-x-auto py-2"></div>
       </div>
     </header>
 
@@ -1390,10 +1411,70 @@
 
         </div>
 
+        <!-- ==================== TAB 7 (ADMIN): MONITORING BIDANG & SUPERVISI ==================== -->
+        <div id="tabContent-monitoring" class="hidden space-y-6">
+          <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-blue-700">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-sky-100">
+              <div>
+                <h2 class="text-lg font-extrabold text-blue-950">🛰️ Monitoring Laporan 4 Bidang &amp; Supervisi KMM</h2>
+                <p class="text-xs text-slate-600">Rekap real-time dari Role Akademik, Sarpras &amp; Dana, KMM &amp; Keputrian, serta BK.</p>
+              </div>
+              <button type="button" onclick="refreshFromServer()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">🔄 Sinkronisasi Data</button>
+            </div>
+            <div id="adminMonitoringStats" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"></div>
+            <div class="space-y-6">
+              <div>
+                <h3 class="text-sm font-extrabold text-pink-900 mb-2">🤝 Laporan Supervisi Kelompok (KMM)</h3>
+                <div class="overflow-x-auto rounded-xl border border-pink-200">
+                  <table class="w-full text-xs text-left">
+                    <thead class="bg-pink-700 text-white">
+                      <tr><th class="px-3 py-2">Tanggal</th><th class="px-3 py-2">Desa / Kelompok</th><th class="px-3 py-2">Pengurus Sesuai</th><th class="px-3 py-2">Musyawarah</th><th class="px-3 py-2">Catatan</th><th class="px-3 py-2">Pelapor</th></tr>
+                    </thead>
+                    <tbody id="adminMonTableKmm" class="divide-y divide-pink-100 bg-white"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-amber-900 mb-2">🏗️ Progress Kebutuhan &amp; Ajuan Sarpras</h3>
+                <div class="overflow-x-auto rounded-xl border border-amber-200">
+                  <table class="w-full text-xs text-left">
+                    <thead class="bg-amber-600 text-white">
+                      <tr><th class="px-3 py-2">Sumber</th><th class="px-3 py-2">Desa / Kelompok</th><th class="px-3 py-2">Barang</th><th class="px-3 py-2 text-center">Jml</th><th class="px-3 py-2 text-right">Estimasi</th><th class="px-3 py-2">Status</th></tr>
+                    </thead>
+                    <tbody id="adminMonTableSarpras" class="divide-y divide-amber-100 bg-white"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-indigo-900 mb-2">📚 Laporan Pembelajaran &amp; Kendala Guru (Akademik)</h3>
+                <div class="overflow-x-auto rounded-xl border border-indigo-200">
+                  <table class="w-full text-xs text-left">
+                    <thead class="bg-indigo-700 text-white">
+                      <tr><th class="px-3 py-2">Tanggal</th><th class="px-3 py-2">Jenis</th><th class="px-3 py-2">Desa / Kelompok</th><th class="px-3 py-2">Detail / Kendala</th><th class="px-3 py-2">Status / Nilai</th><th class="px-3 py-2">Guru / Supervisor</th></tr>
+                    </thead>
+                    <tbody id="adminMonTableAkademik" class="divide-y divide-indigo-100 bg-white"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-purple-900 mb-2">💬 Ringkasan Penanganan Khusus BK</h3>
+                <div class="overflow-x-auto rounded-xl border border-purple-200">
+                  <table class="w-full text-xs text-left">
+                    <thead class="bg-purple-700 text-white">
+                      <tr><th class="px-3 py-2">Tanggal</th><th class="px-3 py-2">Siswa</th><th class="px-3 py-2">Wilayah</th><th class="px-3 py-2">Kategori</th><th class="px-3 py-2">Progress</th><th class="px-3 py-2">Status</th></tr>
+                    </thead>
+                    <tbody id="adminMonTableBk" class="divide-y divide-purple-100 bg-white"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- ========================================================================= -->
-      <!-- BAGIAN KHUSUS ROLE GURU PENGAJAR (5 TAB PEMBELAJARAN & PROKER)            -->
+      <!-- BAGIAN KHUSUS ROLE GURU PENGAJAR (6 TAB PEMBELAJARAN, PROKER & LAPORAN)   -->
       <!-- ========================================================================= -->
       <div id="guruTabsWrapper" class="hidden space-y-6">
 
@@ -1863,6 +1944,134 @@
           </div>
         </div>
 
+        <!-- ==================== GURU TAB 6: LAPORAN & AJUAN GURU ==================== -->
+        <div id="guruTabContent-guru-laporan" class="hidden space-y-6">
+          <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-teal-600">
+            <h2 class="text-lg font-extrabold text-teal-950 mb-1">📤 Laporan Pembelajaran &amp; Ajuan Sarpras</h2>
+            <p class="text-xs text-slate-600 mb-4">Terkirim otomatis ke Role Akademik (Kurikulum/Tendik), Role Sarpras, dan Admin.</p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <button type="button" onclick="switchGuruLaporanSub('progress')" id="glSubBtn-progress" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 text-white transition">1. Progress Materi</button>
+              <button type="button" onclick="switchGuruLaporanSub('admin')" id="glSubBtn-admin" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. Administrasi Belajar</button>
+              <button type="button" onclick="switchGuruLaporanSub('kendala')" id="glSubBtn-kendala" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. Kendala (ke Tendik)</button>
+              <button type="button" onclick="switchGuruLaporanSub('sarpras')" id="glSubBtn-sarpras" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">4. Ajuan Sarpras</button>
+            </div>
+
+            <!-- Sub 1: Progress Materi -->
+            <div id="glPanel-progress" class="space-y-4">
+              <form onsubmit="saveProgressMateriForm(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-teal-50/60 p-4 rounded-xl border border-teal-200">
+                <input type="hidden" id="glProgId" />
+                <input type="date" id="glProgTanggal" required class="px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
+                <select id="glProgJenjang" class="px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white"></select>
+                <select id="glProgMapel" class="px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white"></select>
+                <input type="text" id="glProgTarget" required placeholder="Materi target..." class="px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white sm:col-span-2" />
+                <input type="number" id="glProgPct" min="0" max="100" required placeholder="Progress (%)" class="px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
+                <input type="text" id="glProgCatatan" placeholder="Catatan..." class="px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white sm:col-span-2" />
+                <button type="submit" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">Simpan Progress</button>
+              </form>
+              <div class="overflow-x-auto rounded-xl border border-teal-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-teal-700 text-white">
+                    <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Jenjang / Mapel</th><th class="px-3 py-2 text-left">Target</th><th class="px-3 py-2 text-center">%</th><th class="px-3 py-2 text-left">Catatan</th><th class="px-3 py-2 text-center">Aksi</th></tr>
+                  </thead>
+                  <tbody id="glTable-progress" class="divide-y divide-teal-100 bg-white"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Sub 2: Administrasi Pembelajaran -->
+            <div id="glPanel-admin" class="hidden space-y-4">
+              <form onsubmit="saveAdminBelajarForm(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-sky-50/60 p-4 rounded-xl border border-sky-200">
+                <input type="hidden" id="glAdmId" />
+                <input type="date" id="glAdmTanggal" required class="px-3 py-2 rounded-lg border border-sky-200 text-xs bg-white" />
+                <select id="glAdmJenjang" class="px-3 py-2 rounded-lg border border-sky-200 text-xs bg-white"></select>
+                <select id="glAdmJenis" class="px-3 py-2 rounded-lg border border-sky-200 text-xs bg-white">
+                  <option>RPP / Silabus</option>
+                  <option>Program Semester</option>
+                  <option>Jadwal Mengajar</option>
+                  <option>Bahan Ajar</option>
+                  <option>Lainnya</option>
+                </select>
+                <input type="text" id="glAdmJudul" required placeholder="Judul dokumen..." class="px-3 py-2 rounded-lg border border-sky-200 text-xs bg-white sm:col-span-2" />
+                <select id="glAdmStatus" class="px-3 py-2 rounded-lg border border-sky-200 text-xs bg-white">
+                  <option>Lengkap</option>
+                  <option>Proses</option>
+                  <option>Belum Ada</option>
+                </select>
+                <input type="url" id="glAdmLink" placeholder="Link Drive (opsional)..." class="px-3 py-2 rounded-lg border border-sky-200 text-xs bg-white" />
+                <input type="text" id="glAdmKet" placeholder="Keterangan..." class="px-3 py-2 rounded-lg border border-sky-200 text-xs bg-white" />
+                <button type="submit" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">Simpan Administrasi</button>
+              </form>
+              <div class="overflow-x-auto rounded-xl border border-sky-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-sky-700 text-white">
+                    <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Jenis / Judul</th><th class="px-3 py-2 text-left">Jenjang</th><th class="px-3 py-2 text-center">Status</th><th class="px-3 py-2 text-center">Link</th><th class="px-3 py-2 text-center">Aksi</th></tr>
+                  </thead>
+                  <tbody id="glTable-admin" class="divide-y divide-sky-100 bg-white"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Sub 3: Kendala Pembelajaran -->
+            <div id="glPanel-kendala" class="hidden space-y-4">
+              <form onsubmit="saveKendalaForm(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-rose-50/60 p-4 rounded-xl border border-rose-200">
+                <input type="hidden" id="glKenId" />
+                <input type="date" id="glKenTanggal" required class="px-3 py-2 rounded-lg border border-rose-200 text-xs bg-white" />
+                <select id="glKenJenjang" class="px-3 py-2 rounded-lg border border-rose-200 text-xs bg-white"></select>
+                <select id="glKenKategori" class="px-3 py-2 rounded-lg border border-rose-200 text-xs bg-white">
+                  <option>Kehadiran Siswa</option>
+                  <option>Kurikulum / Materi</option>
+                  <option>Tenaga Pengajar</option>
+                  <option>Sarana Belajar</option>
+                  <option>Lainnya</option>
+                </select>
+                <input type="text" id="glKenDesk" required placeholder="Jelaskan kendala pembelajaran..." class="px-3 py-2 rounded-lg border border-rose-200 text-xs bg-white sm:col-span-2" />
+                <button type="submit" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">Kirim ke Tendik</button>
+              </form>
+              <div class="overflow-x-auto rounded-xl border border-rose-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-rose-700 text-white">
+                    <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Kategori / Jenjang</th><th class="px-3 py-2 text-left">Deskripsi Kendala</th><th class="px-3 py-2 text-center">Status</th><th class="px-3 py-2 text-left">Tanggapan Tendik</th><th class="px-3 py-2 text-center">Aksi</th></tr>
+                  </thead>
+                  <tbody id="glTable-kendala" class="divide-y divide-rose-100 bg-white"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Sub 4: Ajuan Sarpras -->
+            <div id="glPanel-sarpras" class="hidden space-y-4">
+              <form onsubmit="saveAjuanSarprasForm(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-amber-50/60 p-4 rounded-xl border border-amber-200">
+                <input type="hidden" id="glAjId" />
+                <input type="date" id="glAjTanggal" required class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
+                <input type="text" id="glAjBarang" required placeholder="Nama barang / sarana..." class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white sm:col-span-2" />
+                <input type="number" id="glAjJumlah" min="1" required placeholder="Jumlah" class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
+                <input type="number" id="glAjHarga" min="0" placeholder="Estimasi Harga (Rp)" class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
+                <select id="glAjUrgensi" class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white">
+                  <option>Normal</option>
+                  <option>Mendesak</option>
+                  <option>Sangat Mendesak</option>
+                </select>
+                <input type="text" id="glAjKet" placeholder="Keterangan kebutuhan..." class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
+                <button type="submit" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">Kirim Ajuan</button>
+              </form>
+              <div class="overflow-x-auto rounded-xl border border-amber-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-amber-600 text-white">
+                    <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Barang</th><th class="px-3 py-2 text-center">Jml</th><th class="px-3 py-2 text-right">Estimasi</th><th class="px-3 py-2 text-center">Status</th><th class="px-3 py-2 text-left">Tanggapan Sarpras</th><th class="px-3 py-2 text-center">Aksi</th></tr>
+                  </thead>
+                  <tbody id="glTable-sarpras" class="divide-y divide-amber-100 bg-white"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ========================================================================= -->
+      <!-- BAGIAN KHUSUS 4 ROLE BIDANG BARU                                          -->
+      <!-- ========================================================================= -->
+      <div id="bidangTabsWrapper" class="hidden space-y-6">
+        <div id="bidangDynamicContent" class="space-y-6"></div>
       </div>
 
     </main>
@@ -2164,8 +2373,16 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Jenjang / Kelas *</label>
-            <select id="inputSiswaJenjang" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm bg-white"></select>
+            <select id="inputSiswaJenjang" onchange="toggleSiswaStatusKerja()" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm bg-white"></select>
           </div>
+        </div>
+
+        <div id="wrapSiswaStatusKerja" class="hidden">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Status Pekerjaan (Khusus Pra-Nikah / Muda-mudi)</label>
+          <select id="inputSiswaStatusKerja" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 text-sm bg-pink-50/40">
+            <option value="Belum Bekerja">Belum Bekerja</option>
+            <option value="Sudah Bekerja">Sudah Bekerja</option>
+          </select>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2539,21 +2756,30 @@
 
     const CURRENT_YEAR = new Date().getFullYear();
 
+    const ROLE_MIGRATION_MAP = {
+      kurikulum: "Akademik", tendik: "Akademik", tahfidz: "Akademik", kemandirian: "Akademik", olahraga: "Akademik",
+      sarpras: "SarprasDana", danappg: "SarprasDana",
+      mudamudi: "KMMKeputrian", keputrian: "KMMKeputrian",
+      bkppg: "BK"
+    };
+
+    const BIDANG_ROLES = ["Akademik", "SarprasDana", "KMMKeputrian", "BK"];
+
     const DEFAULT_ACCOUNTS = [
       { username: "ketua", password: "ketua2026", role: "Admin", nama: "Ketua PPG" },
       { username: "wakil", password: "wakil2026", role: "Admin", nama: "Wakil Ketua PPG" },
       { username: "sekretaris", password: "sekre2026", role: "Admin", nama: "Sekretaris PPG" },
       { username: "bendahara", password: "benda2026", role: "Admin", nama: "Bendahara PPG" },
-      { username: "kurikulum", password: "ppg2026", role: "Pengurus", nama: "Bidang Kurikulum" },
-      { username: "tendik", password: "ppg2026", role: "Pengurus", nama: "Bidang Tendik" },
-      { username: "tahfidz", password: "ppg2026", role: "Pengurus", nama: "Bidang Tahfidzul Quran" },
-      { username: "kemandirian", password: "ppg2026", role: "Pengurus", nama: "Bidang Kemandirian" },
-      { username: "olahraga", password: "ppg2026", role: "Pengurus", nama: "Bidang Olah Raga dan Seni" },
-      { username: "keputrian", password: "ppg2026", role: "Pengurus", nama: "Bidang Keputrian" },
-      { username: "mudamudi", password: "ppg2026", role: "Pengurus", nama: "Bidang Kegiatan Muda-mudi" },
-      { username: "sarpras", password: "ppg2026", role: "Pengurus", nama: "Bidang Sarana dan Prasarana" },
-      { username: "danappg", password: "ppg2026", role: "Pengurus", nama: "Bidang Penggalangan Dana" },
-      { username: "bkppg", password: "ppg2026", role: "Pengurus", nama: "Bidang BK (Bimbingan Konseling)" },
+      { username: "kurikulum", password: "ppg2026", role: "Akademik", nama: "Bidang Kurikulum" },
+      { username: "tendik", password: "ppg2026", role: "Akademik", nama: "Bidang Tendik" },
+      { username: "tahfidz", password: "ppg2026", role: "Akademik", nama: "Bidang Tahfidzul Quran" },
+      { username: "kemandirian", password: "ppg2026", role: "Akademik", nama: "Bidang Kemandirian" },
+      { username: "olahraga", password: "ppg2026", role: "Akademik", nama: "Bidang Olah Raga dan Seni" },
+      { username: "sarpras", password: "ppg2026", role: "SarprasDana", nama: "Bidang Sarana dan Prasarana" },
+      { username: "danappg", password: "ppg2026", role: "SarprasDana", nama: "Bidang Penggalangan Dana" },
+      { username: "mudamudi", password: "ppg2026", role: "KMMKeputrian", nama: "Bidang Kegiatan Muda-mudi" },
+      { username: "keputrian", password: "ppg2026", role: "KMMKeputrian", nama: "Bidang Keputrian" },
+      { username: "bkppg", password: "ppg2026", role: "BK", nama: "Bidang BK (Bimbingan Konseling)" },
       { username: "guru", password: "guru2026", role: "Guru", nama: "Guru Pengajar PPG" },
       { username: "pengajar", password: "guru2026", role: "Guru", nama: "Tim Pengajar Generus" }
     ];
@@ -2626,7 +2852,18 @@
       siswa: [],
       absensiSiswa: [],
       jurnal: [],
-      nilaiSiswa: []
+      nilaiSiswa: [],
+      progressMateri: [],
+      administrasiPembelajaran: [],
+      supervisiPembelajaran: [],
+      kendalaPembelajaran: [],
+      siswaTahfidz: [],
+      nilaiTahfidz: [],
+      kebutuhanSarpras: [],
+      ajuanSarpras: [],
+      supervisiKmm: [],
+      penangananBk: [],
+      activeBidangSub: ""
     };
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -2651,6 +2888,38 @@
           _pengajarUsernameManuallyEdited = true;
         });
       }
+
+      // Migrasi otomatis cache akun lokal Role Pengurus lama ke 4 Role Bidang baru
+      let accMigrated = false;
+      state.accounts.forEach(a => {
+        const u = String(a.username || "").toLowerCase();
+        if (ROLE_MIGRATION_MAP[u] && String(a.role || "").toLowerCase() === "pengurus") {
+          a.role = ROLE_MIGRATION_MAP[u];
+          accMigrated = true;
+        }
+      });
+      if (accMigrated) localStorage.setItem("ppg_accounts_prod", JSON.stringify(state.accounts));
+
+      // Pastikan semua akun default tersedia di local cache
+      let accAdded = false;
+      DEFAULT_ACCOUNTS.forEach(def => {
+        if (!state.accounts.some(a => String(a.username || "").toLowerCase() === def.username.toLowerCase())) {
+          state.accounts.push({ ...def });
+          accAdded = true;
+        }
+      });
+      if (accAdded) localStorage.setItem("ppg_accounts_prod", JSON.stringify(state.accounts));
+
+      ["glProgTanggal", "glAdmTanggal", "glKenTanggal", "glAjTanggal"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.valueAsDate = today;
+      });
+      ["glProgJenjang", "glAdmJenjang", "glKenJenjang"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = JENJANG_OPTIONS.map(j => `<option value="${j}">${j}</option>`).join("");
+      });
+      const pmEl = document.getElementById("glProgMapel");
+      if (pmEl) pmEl.innerHTML = MAPEL_OPTIONS.map(m => `<option value="${m}">${m}</option>`).join("");
 
       loadInitialData();
     });
@@ -2719,7 +2988,7 @@
     }
 
     function canManageDataPengajar() {
-      return state.role === "Admin" || (state.role === "Pengurus" && isTendikUser());
+      return state.role === "Admin" || ((state.role === "Akademik" || state.role === "Pengurus") && isTendikUser());
     }
 
     // ==================== HELPER WILAYAH AKUN PENGAJAR (DESA & KELOMPOK) ====================
@@ -3187,20 +3456,18 @@
 
       const badgeEl = document.getElementById("selectedRoleBadge");
       const subEl = document.getElementById("selectedRoleSub");
-
-      if (role === "Admin") {
-        badgeEl.textContent = "Role: Admin";
-        badgeEl.className = "px-3 py-1 rounded-lg bg-sky-100 text-sky-800 font-bold text-sm border border-sky-300";
-        subEl.textContent = "Pengurus Harian (Ketua, Wakil, Sekretaris, Bendahara)";
-      } else if (role === "Pengurus") {
-        badgeEl.textContent = "Role: Pengurus";
-        badgeEl.className = "px-3 py-1 rounded-lg bg-cyan-100 text-cyan-800 font-bold text-sm border border-cyan-300";
-        subEl.textContent = "Pengurus Bidang-Bidang PPG";
-      } else {
-        badgeEl.textContent = "Role: Guru Pengajar";
-        badgeEl.className = "px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-sm border border-emerald-300";
-        subEl.textContent = "Tenaga Pendidik & Mubaligh Generus";
-      }
+      const roleMap = {
+        Admin: ["Role: Admin", "bg-sky-100 text-sky-800 border-sky-300", "Pengurus Harian (Ketua, Wakil, Sekretaris, Bendahara)"],
+        Akademik: ["Role: Akademik", "bg-indigo-100 text-indigo-800 border-indigo-300", "Kurikulum, Tendik, Tahfidz, Kemandirian, Olahraga & Seni"],
+        SarprasDana: ["Role: Sarpras & Dana", "bg-amber-100 text-amber-800 border-amber-300", "Sarana Prasarana & Penggalangan Dana"],
+        KMMKeputrian: ["Role: KMM & Keputrian", "bg-pink-100 text-pink-800 border-pink-300", "Kegiatan Muda-mudi & Keputrian"],
+        BK: ["Role: BK", "bg-purple-100 text-purple-800 border-purple-300", "Bimbingan Konseling"],
+        Guru: ["Role: Guru Pengajar", "bg-emerald-100 text-emerald-800 border-emerald-300", "Tenaga Pendidik & Mubaligh Generus"]
+      };
+      const cfg = roleMap[role] || roleMap.Admin;
+      badgeEl.textContent = cfg[0];
+      badgeEl.className = `px-3 py-1 rounded-lg font-bold text-sm border ${cfg[1]}`;
+      subEl.textContent = cfg[2];
 
       document.getElementById("loginError").classList.add("hidden");
       document.getElementById("loginUser").value = "";
@@ -3302,6 +3569,10 @@
       const guruWrapper = document.getElementById("guruTabsWrapper");
       const readOnlyBanner = document.getElementById("readOnlyBanner");
       const guruBanner = document.getElementById("guruRoleBanner");
+      const navBidang = document.getElementById("navTabsBidang");
+      const bidangWrapper = document.getElementById("bidangTabsWrapper");
+      if (navBidang) navBidang.classList.add("hidden");
+      if (bidangWrapper) bidangWrapper.classList.add("hidden");
 
       if (user.role === "Guru") {
         // Konfigurasi UI khusus Role Guru Pengajar
@@ -3323,6 +3594,29 @@
         document.getElementById("jurnalGuruNama").value = user.nama;
 
         switchGuruTab("guru-absensi");
+        await refreshFromServer(true);
+      } else if (BIDANG_ROLES.includes(user.role)) {
+        document.getElementById("navUserRole").textContent = `Role: ${user.role}`;
+        const themeMap = {
+          Akademik: "from-indigo-900 via-blue-800 to-sky-700",
+          SarprasDana: "from-amber-800 via-orange-700 to-amber-600",
+          KMMKeputrian: "from-pink-900 via-rose-700 to-pink-600",
+          BK: "from-purple-900 via-violet-800 to-purple-700"
+        };
+        headerBar.className = `bg-gradient-to-r ${themeMap[user.role] || "from-blue-900 to-sky-700"} text-white shadow-lg sticky top-0 z-30`;
+        subtitleEl.textContent = `Dashboard Khusus ${user.nama} (${user.role})`;
+
+        navOrg.classList.add("hidden");
+        orgWrapper.classList.add("hidden");
+        navGuru.classList.add("hidden");
+        guruWrapper.classList.add("hidden");
+        guruBanner.classList.add("hidden");
+        readOnlyBanner.classList.add("hidden");
+
+        if (navBidang) navBidang.classList.remove("hidden");
+        if (bidangWrapper) bidangWrapper.classList.remove("hidden");
+
+        setupBidangNav(user.role);
         await refreshFromServer(true);
       } else {
         // Konfigurasi UI Role Admin & Role Pengurus
@@ -3354,6 +3648,12 @@
         const tabBtnRekapan = document.getElementById("tabBtn-rekapan");
         if (tabBtnRekapan) {
           tabBtnRekapan.classList.toggle("hidden", !isAdmin);
+        }
+
+        // Tampilkan Tab 7 (Monitoring Bidang & Supervisi KMM) khusus Role Admin
+        const tabBtnMonitoring = document.getElementById("tabBtn-monitoring");
+        if (tabBtnMonitoring) {
+          tabBtnMonitoring.classList.toggle("hidden", !isAdmin);
         }
 
         // Pisahkan tampilan Tab 1 Musyawarah antara Role Pengurus vs Role Admin
@@ -3390,7 +3690,7 @@
     }
 
     function switchTab(tabName) {
-      ["musyawarah", "proker", "keuangan", "pengurus", "pengajar", "rekapan"].forEach(t => {
+      ["musyawarah", "proker", "keuangan", "pengurus", "pengajar", "rekapan", "monitoring"].forEach(t => {
         const contentEl = document.getElementById(`tabContent-${t}`);
         const btn = document.getElementById(`tabBtn-${t}`);
         if (!contentEl || !btn) return;
@@ -3411,10 +3711,13 @@
       if (tabName === "rekapan") {
         renderAdminRekapanAll();
       }
+      if (tabName === "monitoring") {
+        renderAdminMonitoringAll();
+      }
     }
 
     function switchGuruTab(tabName) {
-      ["guru-absensi", "guru-jurnal", "guru-nilai", "guru-siswa", "guru-proker"].forEach(t => {
+      ["guru-absensi", "guru-jurnal", "guru-nilai", "guru-siswa", "guru-proker", "guru-laporan"].forEach(t => {
         document.getElementById(`guruTabContent-${t}`).classList.toggle("hidden", t !== tabName);
         const btn = document.getElementById(`guruTabBtn-${t}`);
         if (t === tabName) {
@@ -3429,6 +3732,7 @@
       if (tabName === "guru-nilai") { renderNilaiBatchInput(); renderRekapNilaiTable(); }
       if (tabName === "guru-siswa") renderDatabaseSiswa();
       if (tabName === "guru-proker") renderGuruProkerBulanBerjalan();
+      if (tabName === "guru-laporan") renderGuruLaporanAll();
     }
 
     // ==================== GANTI PASSWORD ====================
@@ -3574,6 +3878,16 @@
           state.absensiSiswa = Array.isArray(data.absensiSiswa) ? data.absensiSiswa : [];
           state.jurnal = Array.isArray(data.jurnal) ? data.jurnal : [];
           state.nilaiSiswa = Array.isArray(data.nilaiSiswa) ? data.nilaiSiswa : [];
+          state.progressMateri = Array.isArray(data.progressMateri) ? data.progressMateri : [];
+          state.administrasiPembelajaran = Array.isArray(data.administrasiPembelajaran) ? data.administrasiPembelajaran : [];
+          state.supervisiPembelajaran = Array.isArray(data.supervisiPembelajaran) ? data.supervisiPembelajaran : [];
+          state.kendalaPembelajaran = Array.isArray(data.kendalaPembelajaran) ? data.kendalaPembelajaran : [];
+          state.siswaTahfidz = Array.isArray(data.siswaTahfidz) ? data.siswaTahfidz : [];
+          state.nilaiTahfidz = Array.isArray(data.nilaiTahfidz) ? data.nilaiTahfidz : [];
+          state.kebutuhanSarpras = Array.isArray(data.kebutuhanSarpras) ? data.kebutuhanSarpras : [];
+          state.ajuanSarpras = Array.isArray(data.ajuanSarpras) ? data.ajuanSarpras : [];
+          state.supervisiKmm = Array.isArray(data.supervisiKmm) ? data.supervisiKmm : [];
+          state.penangananBk = Array.isArray(data.penangananBk) ? data.penangananBk : [];
 
           syncPengajarToLocalAccounts();
           refreshGuruBannerAndWilayah();
@@ -3630,7 +3944,17 @@
           siswa: state.siswa,
           absensiSiswa: state.absensiSiswa,
           jurnal: state.jurnal,
-          nilaiSiswa: state.nilaiSiswa
+          nilaiSiswa: state.nilaiSiswa,
+          progressMateri: state.progressMateri,
+          administrasiPembelajaran: state.administrasiPembelajaran,
+          supervisiPembelajaran: state.supervisiPembelajaran,
+          kendalaPembelajaran: state.kendalaPembelajaran,
+          siswaTahfidz: state.siswaTahfidz,
+          nilaiTahfidz: state.nilaiTahfidz,
+          kebutuhanSarpras: state.kebutuhanSarpras,
+          ajuanSarpras: state.ajuanSarpras,
+          supervisiKmm: state.supervisiKmm,
+          penangananBk: state.penangananBk
         })
       );
     }
@@ -3652,6 +3976,16 @@
         state.absensiSiswa = c.absensiSiswa || [];
         state.jurnal = c.jurnal || [];
         state.nilaiSiswa = c.nilaiSiswa || [];
+        state.progressMateri = c.progressMateri || [];
+        state.administrasiPembelajaran = c.administrasiPembelajaran || [];
+        state.supervisiPembelajaran = c.supervisiPembelajaran || [];
+        state.kendalaPembelajaran = c.kendalaPembelajaran || [];
+        state.siswaTahfidz = c.siswaTahfidz || [];
+        state.nilaiTahfidz = c.nilaiTahfidz || [];
+        state.kebutuhanSarpras = c.kebutuhanSarpras || [];
+        state.ajuanSarpras = c.ajuanSarpras || [];
+        state.supervisiKmm = c.supervisiKmm || [];
+        state.penangananBk = c.penangananBk || [];
         syncPengajarToLocalAccounts();
         refreshGuruBannerAndWilayah();
         populateYearDropdowns();
@@ -3668,6 +4002,9 @@
         renderRekapNilaiTable();
         renderDatabaseSiswa();
         renderGuruProkerBulanBerjalan();
+        renderGuruLaporanAll();
+      } else if (BIDANG_ROLES.includes(state.role)) {
+        renderBidangWorkspace();
       } else {
         renderPengurus();
         renderDataPengajar();
@@ -3679,6 +4016,7 @@
           renderPengurusMusyawarahView();
         } else {
           renderAdminRekapanAll();
+          renderAdminMonitoringAll();
         }
       }
     }
@@ -4072,6 +4410,7 @@
       closeModal("modalDataPengajar");
       renderDataPengajar();
       if (state.role === "Admin") renderAdminRekapanAll();
+      if (BIDANG_ROLES.includes(state.role)) renderBidangWorkspace();
       showToast(`Data pengajar "${nama}" tersimpan & terkoneksi ke akun Guru Pengajar (${usernameAkun})!`);
     }
 
@@ -4090,6 +4429,7 @@
 
       renderDataPengajar();
       if (state.role === "Admin") renderAdminRekapanAll();
+      if (BIDANG_ROLES.includes(state.role)) renderBidangWorkspace();
       showToast("Data pengajar & akun login terkait dihapus.");
       await apiPost("deletePengajar", { id });
     }
@@ -7672,6 +8012,7 @@
               </td>
               <td class="px-4 py-3">
                 <span class="px-2.5 py-0.5 rounded-lg bg-teal-50 border border-teal-200 text-teal-900 text-xs font-bold">${escapeHtml(s.Jenjang_Kelas)}</span>
+                ${s.Status_Kerja ? `<div class="mt-1"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${s.Status_Kerja === 'Sudah Bekerja' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${escapeHtml(s.Status_Kerja)}</span></div>` : ""}
               </td>
               <td class="px-4 py-3 text-xs text-slate-700">${escapeHtml(s.Desa || "-")} / ${escapeHtml(s.Kelompok || "-")}</td>
               <td class="px-4 py-3 text-xs text-slate-600">
@@ -7695,6 +8036,15 @@
         .join("");
     }
 
+    function toggleSiswaStatusKerja() {
+      const jenjang = String(document.getElementById("inputSiswaJenjang").value || "").toLowerCase();
+      const wrap = document.getElementById("wrapSiswaStatusKerja");
+      if (wrap) {
+        const show = jenjang.includes("pra-nikah") || jenjang.includes("muda-mudi");
+        wrap.classList.toggle("hidden", !show);
+      }
+    }
+
     function openSiswaModal(id = null) {
       const isEdit = Boolean(id);
       document.getElementById("modalSiswaTitle").textContent = isEdit ? "✏️ Edit Data Siswa" : "🎓 Tambah Siswa Baru";
@@ -7713,6 +8063,8 @@
           document.getElementById("inputSiswaOrtu").value = item.Nama_Ortu || "";
           document.getElementById("inputSiswaHp").value = item.No_HP || "";
           document.getElementById("inputSiswaStatus").value = item.Status || "Aktif";
+          const skEl = document.getElementById("inputSiswaStatusKerja");
+          if (skEl) skEl.value = item.Status_Kerja || "Belum Bekerja";
         }
       } else {
         const nextNum = String((state.siswa || []).length + 1).padStart(3, "0");
@@ -7725,8 +8077,11 @@
         document.getElementById("inputSiswaOrtu").value = "";
         document.getElementById("inputSiswaHp").value = "";
         document.getElementById("inputSiswaStatus").value = "Aktif";
+        const skEl = document.getElementById("inputSiswaStatusKerja");
+        if (skEl) skEl.value = "Belum Bekerja";
       }
 
+      toggleSiswaStatusKerja();
       applyGuruWilayahToSiswaModal();
       document.getElementById("modalSiswa").classList.remove("hidden");
     }
@@ -7750,7 +8105,13 @@
         Kelompok: (isGuru && guruKelompok) ? guruKelompok : inputKelompok,
         Nama_Ortu: document.getElementById("inputSiswaOrtu").value.trim(),
         No_HP: document.getElementById("inputSiswaHp").value.trim(),
-        Status: document.getElementById("inputSiswaStatus").value
+        Status: document.getElementById("inputSiswaStatus").value,
+        Status_Kerja: (() => {
+          const j = String(document.getElementById("inputSiswaJenjang").value || "").toLowerCase();
+          return (j.includes("pra-nikah") || j.includes("muda-mudi"))
+            ? (document.getElementById("inputSiswaStatusKerja") ? document.getElementById("inputSiswaStatusKerja").value : "")
+            : "";
+        })()
       };
 
       const idx = (state.siswa || []).findIndex(s => String(s.ID_Siswa) === String(id));
@@ -7885,6 +8246,829 @@
           })
           .join("");
       }
+    }
+
+    // ==================== 9F. ADMIN TAB 7: MONITORING BIDANG ====================
+    function renderAdminMonitoringAll() {
+      const statsEl = document.getElementById("adminMonitoringStats");
+      if (!statsEl) return;
+      const doneSarpras = (state.kebutuhanSarpras || []).filter(x => String(x.Realisasi).toUpperCase() === "TRUE" || x.Realisasi === true).length;
+      const openKendala = (state.kendalaPembelajaran || []).filter(x => x.Status_Penanganan !== "Selesai").length;
+      const bkAktif = (state.penangananBk || []).filter(x => x.Status_Penanganan !== "Selesai").length;
+
+      statsEl.innerHTML = `
+        <div class="rounded-xl bg-pink-50 border border-pink-200 p-3">
+          <div class="text-[11px] font-bold text-pink-700">Supervisi KMM</div>
+          <div class="text-2xl font-extrabold text-pink-950">${(state.supervisiKmm || []).length}</div>
+        </div>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3">
+          <div class="text-[11px] font-bold text-amber-700">Sarpras Terealisasi</div>
+          <div class="text-2xl font-extrabold text-amber-950">${doneSarpras} / ${(state.kebutuhanSarpras || []).length}</div>
+        </div>
+        <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3">
+          <div class="text-[11px] font-bold text-indigo-700">Kendala Belum Selesai</div>
+          <div class="text-2xl font-extrabold text-indigo-950">${openKendala}</div>
+        </div>
+        <div class="rounded-xl bg-purple-50 border border-purple-200 p-3">
+          <div class="text-[11px] font-bold text-purple-700">Kasus BK Aktif</div>
+          <div class="text-2xl font-extrabold text-purple-950">${bkAktif}</div>
+        </div>
+      `;
+
+      document.getElementById("adminMonTableKmm").innerHTML = (state.supervisiKmm || []).length
+        ? state.supervisiKmm.map(r => `
+            <tr>
+              <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td>
+              <td class="px-3 py-2 font-bold">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td>
+              <td class="px-3 py-2">${escapeHtml(r.Kesesuaian_Pengurus)}</td>
+              <td class="px-3 py-2">${escapeHtml(r.Musyawarah_Terlaksana)} (${escapeHtml(r.Tanggal_Musyawarah || "-")})</td>
+              <td class="px-3 py-2">${escapeHtml(r.Catatan || "-")}</td>
+              <td class="px-3 py-2">${escapeHtml(r.Pelapor || "-")}</td>
+            </tr>`).join("")
+        : `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada laporan supervisi KMM.</td></tr>`;
+
+      const sarRows = [
+        ...(state.kebutuhanSarpras || []).map(r => {
+          const ok = String(r.Realisasi).toUpperCase() === "TRUE" || r.Realisasi === true;
+          return `
+            <tr>
+              <td class="px-3 py-2 font-bold text-amber-800">Kebutuhan</td>
+              <td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td>
+              <td class="px-3 py-2">${escapeHtml(r.Barang)}</td>
+              <td class="px-3 py-2 text-center">${escapeHtml(r.Jumlah)}</td>
+              <td class="px-3 py-2 text-right">${formatRupiah(Number(r.Jumlah || 0) * Number(r.Harga_Satuan || 0))}</td>
+              <td class="px-3 py-2">${ok ? "✅ Terealisasi" : "⏳ Belum"}</td>
+            </tr>`;
+        }),
+        ...(state.ajuanSarpras || []).map(r => `
+          <tr>
+            <td class="px-3 py-2 font-bold text-sky-800">Ajuan Guru</td>
+            <td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td>
+            <td class="px-3 py-2">${escapeHtml(r.Barang)}</td>
+            <td class="px-3 py-2 text-center">${escapeHtml(r.Jumlah)}</td>
+            <td class="px-3 py-2 text-right">${formatRupiah(r.Estimasi_Harga || 0)}</td>
+            <td class="px-3 py-2">${escapeHtml(r.Status_Ajuan || "Menunggu")}</td>
+          </tr>`)
+      ];
+      document.getElementById("adminMonTableSarpras").innerHTML = sarRows.length
+        ? sarRows.join("")
+        : `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada data sarpras.</td></tr>`;
+
+      const akRows = [
+        ...(state.progressMateri || []).map(r => `
+          <tr>
+            <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td>
+            <td class="px-3 py-2 font-bold text-teal-800">Progress</td>
+            <td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td>
+            <td class="px-3 py-2">${escapeHtml(r.Mata_Pelajaran)}: ${escapeHtml(r.Materi_Target)}</td>
+            <td class="px-3 py-2 font-bold">${escapeHtml(r.Persentase_Progress)}%</td>
+            <td class="px-3 py-2">${escapeHtml(r.Nama_Guru)}</td>
+          </tr>`),
+        ...(state.kendalaPembelajaran || []).map(r => `
+          <tr>
+            <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td>
+            <td class="px-3 py-2 font-bold text-rose-700">Kendala</td>
+            <td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td>
+            <td class="px-3 py-2">${escapeHtml(r.Deskripsi_Kendala)}</td>
+            <td class="px-3 py-2">${escapeHtml(r.Status_Penanganan || "Baru")}</td>
+            <td class="px-3 py-2">${escapeHtml(r.Nama_Guru)}</td>
+          </tr>`),
+        ...(state.supervisiPembelajaran || []).map(r => `
+          <tr>
+            <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td>
+            <td class="px-3 py-2 font-bold text-indigo-800">Supervisi</td>
+            <td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td>
+            <td class="px-3 py-2">${escapeHtml(r.Aspek_Penilaian)}</td>
+            <td class="px-3 py-2 font-bold">Skor ${escapeHtml(r.Skor)}</td>
+            <td class="px-3 py-2">${escapeHtml(r.Supervisor)}</td>
+          </tr>`)
+      ];
+      document.getElementById("adminMonTableAkademik").innerHTML = akRows.length
+        ? akRows.join("")
+        : `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada laporan akademik.</td></tr>`;
+
+      document.getElementById("adminMonTableBk").innerHTML = (state.penangananBk || []).length
+        ? state.penangananBk.map(r => `
+            <tr>
+              <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal_Mulai)}</td>
+              <td class="px-3 py-2 font-bold">${escapeHtml(r.Nama_Siswa)}</td>
+              <td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td>
+              <td class="px-3 py-2">${escapeHtml(r.Kategori_Masalah)}</td>
+              <td class="px-3 py-2 font-bold">${escapeHtml(r.Persentase_Progress || 0)}%</td>
+              <td class="px-3 py-2">${escapeHtml(r.Status_Penanganan)}</td>
+            </tr>`).join("")
+        : `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada data penanganan BK.</td></tr>`;
+    }
+
+    // ==================== 9G. GURU TAB 6: LAPORAN & AJUAN ====================
+    function switchGuruLaporanSub(sub) {
+      ["progress", "admin", "kendala", "sarpras"].forEach(k => {
+        const panel = document.getElementById(`glPanel-${k}`);
+        const btn = document.getElementById(`glSubBtn-${k}`);
+        if (panel) panel.classList.toggle("hidden", k !== sub);
+        if (btn) {
+          btn.className = k === sub
+            ? "px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 text-white transition"
+            : "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        }
+      });
+    }
+
+    function renderGuruLaporanAll() {
+      const pBody = document.getElementById("glTable-progress");
+      if (!pBody) return;
+      pBody.innerHTML = (state.progressMateri || []).map(r => `
+        <tr>
+          <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td>
+          <td class="px-3 py-2">${escapeHtml(r.Jenjang_Kelas)} / ${escapeHtml(r.Mata_Pelajaran)}</td>
+          <td class="px-3 py-2">${escapeHtml(r.Materi_Target)}</td>
+          <td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Persentase_Progress)}%</td>
+          <td class="px-3 py-2">${escapeHtml(r.Catatan || "-")}</td>
+          <td class="px-3 py-2 text-center"><button type="button" onclick="delGuruLap('progressMateri','deleteProgressMateri','ID_Progress','${escapeHtml(r.ID_Progress)}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Hapus</button></td>
+        </tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada data progress materi.</td></tr>`;
+
+      document.getElementById("glTable-admin").innerHTML = (state.administrasiPembelajaran || []).map(r => `
+        <tr>
+          <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td>
+          <td class="px-3 py-2"><b>${escapeHtml(r.Jenis_Dokumen)}</b><br/>${escapeHtml(r.Judul_Dokumen)}</td>
+          <td class="px-3 py-2">${escapeHtml(r.Jenjang_Kelas)}</td>
+          <td class="px-3 py-2 text-center">${escapeHtml(r.Status_Kelengkapan)}</td>
+          <td class="px-3 py-2 text-center">${r.Link_Dokumen ? `<a href="${escapeHtml(r.Link_Dokumen)}" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Buka</a>` : "-"}</td>
+          <td class="px-3 py-2 text-center"><button type="button" onclick="delGuruLap('administrasiPembelajaran','deleteAdministrasiPembelajaran','ID_Admin_Belajar','${escapeHtml(r.ID_Admin_Belajar)}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Hapus</button></td>
+        </tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada data administrasi.</td></tr>`;
+
+      document.getElementById("glTable-kendala").innerHTML = (state.kendalaPembelajaran || []).map(r => `
+        <tr>
+          <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td>
+          <td class="px-3 py-2">${escapeHtml(r.Kategori_Kendala)} (${escapeHtml(r.Jenjang_Kelas)})</td>
+          <td class="px-3 py-2">${escapeHtml(r.Deskripsi_Kendala)}</td>
+          <td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Status_Penanganan || "Baru")}</td>
+          <td class="px-3 py-2">${escapeHtml(r.Tanggapan_Tendik || "-")}</td>
+          <td class="px-3 py-2 text-center"><button type="button" onclick="delGuruLap('kendalaPembelajaran','deleteKendalaPembelajaran','ID_Kendala','${escapeHtml(r.ID_Kendala)}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Hapus</button></td>
+        </tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada laporan kendala.</td></tr>`;
+
+      document.getElementById("glTable-sarpras").innerHTML = (state.ajuanSarpras || []).map(r => `
+        <tr>
+          <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td>
+          <td class="px-3 py-2 font-bold">${escapeHtml(r.Barang)}</td>
+          <td class="px-3 py-2 text-center">${escapeHtml(r.Jumlah)}</td>
+          <td class="px-3 py-2 text-right">${formatRupiah(r.Estimasi_Harga || 0)}</td>
+          <td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Status_Ajuan || "Menunggu")}</td>
+          <td class="px-3 py-2">${escapeHtml(r.Tanggapan_Sarpras || "-")}</td>
+          <td class="px-3 py-2 text-center"><button type="button" onclick="delGuruLap('ajuanSarpras','deleteAjuanSarpras','ID_Ajuan','${escapeHtml(r.ID_Ajuan)}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Hapus</button></td>
+        </tr>`).join("") || `<tr><td colspan="7" class="p-4 text-center text-slate-400">Belum ada ajuan sarpras.</td></tr>`;
+    }
+
+    async function delGuruLap(stateKey, action, idKey, idVal) {
+      if (!confirm("Hapus data ini?")) return;
+      state[stateKey] = (state[stateKey] || []).filter(r => String(r[idKey]) !== String(idVal));
+      renderGuruLaporanAll();
+      await apiPost(action, { id: idVal });
+    }
+
+    async function saveProgressMateriForm(e) {
+      e.preventDefault();
+      const { desa, kelompok } = getCurrentGuruWilayah();
+      const rec = {
+        ID_Progress: "PRG-" + Date.now().toString().slice(-6),
+        Tanggal: document.getElementById("glProgTanggal").value,
+        Desa: desa,
+        Kelompok: kelompok,
+        Jenjang_Kelas: document.getElementById("glProgJenjang").value,
+        Mata_Pelajaran: document.getElementById("glProgMapel").value,
+        Materi_Target: document.getElementById("glProgTarget").value.trim(),
+        Persentase_Progress: Number(document.getElementById("glProgPct").value) || 0,
+        Catatan: document.getElementById("glProgCatatan").value.trim(),
+        Nama_Guru: state.user ? state.user.nama : "Guru"
+      };
+      state.progressMateri.unshift(rec);
+      e.target.reset();
+      document.getElementById("glProgTanggal").valueAsDate = new Date();
+      renderGuruLaporanAll();
+      showToast("Progress materi tersimpan!");
+      await apiPost("saveProgressMateri", { data: rec });
+    }
+
+    async function saveAdminBelajarForm(e) {
+      e.preventDefault();
+      const { desa, kelompok } = getCurrentGuruWilayah();
+      const rec = {
+        ID_Admin_Belajar: "ADM-" + Date.now().toString().slice(-6),
+        Tanggal: document.getElementById("glAdmTanggal").value,
+        Desa: desa,
+        Kelompok: kelompok,
+        Jenjang_Kelas: document.getElementById("glAdmJenjang").value,
+        Jenis_Dokumen: document.getElementById("glAdmJenis").value,
+        Judul_Dokumen: document.getElementById("glAdmJudul").value.trim(),
+        Link_Dokumen: document.getElementById("glAdmLink").value.trim(),
+        Status_Kelengkapan: document.getElementById("glAdmStatus").value,
+        Keterangan: document.getElementById("glAdmKet").value.trim(),
+        Nama_Guru: state.user ? state.user.nama : "Guru"
+      };
+      state.administrasiPembelajaran.unshift(rec);
+      e.target.reset();
+      document.getElementById("glAdmTanggal").valueAsDate = new Date();
+      renderGuruLaporanAll();
+      showToast("Administrasi pembelajaran tersimpan!");
+      await apiPost("saveAdministrasiPembelajaran", { data: rec });
+    }
+
+    async function saveKendalaForm(e) {
+      e.preventDefault();
+      const { desa, kelompok } = getCurrentGuruWilayah();
+      const rec = {
+        ID_Kendala: "KND-" + Date.now().toString().slice(-6),
+        Tanggal: document.getElementById("glKenTanggal").value,
+        Desa: desa,
+        Kelompok: kelompok,
+        Jenjang_Kelas: document.getElementById("glKenJenjang").value,
+        Kategori_Kendala: document.getElementById("glKenKategori").value,
+        Deskripsi_Kendala: document.getElementById("glKenDesk").value.trim(),
+        Status_Penanganan: "Baru",
+        Tanggapan_Tendik: "",
+        Nama_Guru: state.user ? state.user.nama : "Guru"
+      };
+      state.kendalaPembelajaran.unshift(rec);
+      e.target.reset();
+      document.getElementById("glKenTanggal").valueAsDate = new Date();
+      renderGuruLaporanAll();
+      showToast("Laporan kendala dikirim ke Tendik!");
+      await apiPost("saveKendalaPembelajaran", { data: rec });
+    }
+
+    async function saveAjuanSarprasForm(e) {
+      e.preventDefault();
+      const { desa, kelompok } = getCurrentGuruWilayah();
+      const rec = {
+        ID_Ajuan: "AJS-" + Date.now().toString().slice(-6),
+        Tanggal: document.getElementById("glAjTanggal").value,
+        Desa: desa,
+        Kelompok: kelompok,
+        Barang: document.getElementById("glAjBarang").value.trim(),
+        Jumlah: Number(document.getElementById("glAjJumlah").value) || 1,
+        Estimasi_Harga: Number(document.getElementById("glAjHarga").value) || 0,
+        Urgensi: document.getElementById("glAjUrgensi").value,
+        Keterangan: document.getElementById("glAjKet").value.trim(),
+        Status_Ajuan: "Menunggu",
+        Tanggapan_Sarpras: "",
+        Nama_Guru: state.user ? state.user.nama : "Guru"
+      };
+      state.ajuanSarpras.unshift(rec);
+      e.target.reset();
+      document.getElementById("glAjTanggal").valueAsDate = new Date();
+      renderGuruLaporanAll();
+      showToast("Ajuan sarpras dikirim ke Bidang Sarpras!");
+      await apiPost("saveAjuanSarpras", { data: rec });
+    }
+
+    // ==================== 9H. 4 ROLE BIDANG BARU ====================
+    function setupBidangNav(role) {
+      const menus = {
+        Akademik: [
+          ["kurikulum", "📖 1. Kurikulum"],
+          ["tendik", "👨‍🏫 2. Tendik"],
+          ["tahfidz", "🕌 3. Tahfidzul Qur'an"],
+          ["kemandirian", "🛠️ 4. Kemandirian"],
+          ["olahraga", "⚽ 5. Olahraga & Seni"]
+        ],
+        SarprasDana: [
+          ["sarpras", "🏗️ 1. Sarpras & Ajuan"],
+          ["danappg", "💰 2. Penggalangan Dana"]
+        ],
+        KMMKeputrian: [
+          ["kmm", "🤝 1. KMM & Supervisi"],
+          ["keputrian", "🌸 2. Keputrian"]
+        ],
+        BK: [
+          ["bk-siswa", "🎓 1. Database Siswa"],
+          ["bk-khusus", "💬 2. Siswa Khusus BK"]
+        ]
+      };
+      const items = menus[role] || [];
+      state.activeBidangSub = items[0] ? items[0][0] : "";
+      document.getElementById("navTabsBidangInner").innerHTML = items.map(([k, lbl]) =>
+        `<button type="button" onclick="switchBidangSub('${k}')" id="bidangTabBtn-${k}" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${k === state.activeBidangSub ? "bg-white text-slate-900 shadow" : "text-white/85 hover:bg-white/15"}">${lbl}</button>`
+      ).join("");
+      renderBidangWorkspace();
+    }
+
+    function switchBidangSub(key) {
+      state.activeBidangSub = key;
+      document.querySelectorAll("[id^='bidangTabBtn-']").forEach(b => {
+        const active = b.id === `bidangTabBtn-${key}`;
+        b.className = `px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${active ? "bg-white text-slate-900 shadow" : "text-white/85 hover:bg-white/15"}`;
+      });
+      renderBidangWorkspace();
+    }
+
+    function buildProkerMiniCard(keyword) {
+      const curMonth = BULAN_OPTIONS[new Date().getMonth()];
+      const list = (state.proker || []).filter(p =>
+        getProkerYear(p) === CURRENT_YEAR &&
+        String(p.Waktu_Bulan || "").toLowerCase() === curMonth.toLowerCase() &&
+        String(p.Penanggungjawab || "").toLowerCase().includes(keyword.toLowerCase())
+      );
+      return `<div class="glass-card rounded-2xl p-4 border-l-4 border-l-sky-500">
+        <div class="text-xs font-extrabold text-sky-900 mb-2">🎯 Proker Bulan ${curMonth} ${CURRENT_YEAR} (${escapeHtml(keyword)})</div>
+        ${list.length
+          ? list.map(p => `<div class="text-xs py-1.5 flex justify-between gap-3 border-b border-slate-100 last:border-0"><span><b>${escapeHtml(p.Nama_Kegiatan)}</b> — ${escapeHtml(p.Tempat)}</span><span class="shrink-0 font-bold">${(String(p.Terlaksana).toUpperCase() === "TRUE" || p.Terlaksana === true) ? "✅ Terlaksana" : "⏳ Belum"}</span></div>`).join("")
+          : `<div class="text-xs text-slate-400">Tidak ada agenda proker bulan ini.</div>`}
+      </div>`;
+    }
+
+    function renderBidangWorkspace() {
+      const box = document.getElementById("bidangDynamicContent");
+      if (!box) return;
+      const sub = state.activeBidangSub;
+
+      if (sub === "kurikulum") {
+        box.innerHTML = buildProkerMiniCard("kurikulum") + `
+          <div class="glass-card rounded-2xl p-5">
+            <h2 class="text-base font-extrabold text-indigo-950 mb-3">📖 Monitoring Progress Materi &amp; Administrasi Pembelajaran</h2>
+            <div class="overflow-x-auto rounded-xl border border-indigo-200 mb-5">
+              <table class="w-full text-xs">
+                <thead class="bg-indigo-700 text-white">
+                  <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Desa/Kel</th><th class="px-3 py-2 text-left">Jenjang/Mapel</th><th class="px-3 py-2 text-left">Target</th><th class="px-3 py-2 text-center">%</th><th class="px-3 py-2 text-left">Guru</th></tr>
+                </thead>
+                <tbody class="divide-y divide-indigo-100 bg-white">
+                  ${(state.progressMateri || []).map(r => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td><td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td><td class="px-3 py-2">${escapeHtml(r.Jenjang_Kelas)} / ${escapeHtml(r.Mata_Pelajaran)}</td><td class="px-3 py-2">${escapeHtml(r.Materi_Target)}</td><td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Persentase_Progress)}%</td><td class="px-3 py-2">${escapeHtml(r.Nama_Guru)}</td></tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada laporan progress materi.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+            <h3 class="text-sm font-extrabold text-sky-900 mb-2">🗂️ Administrasi Pembelajaran Guru</h3>
+            <div class="overflow-x-auto rounded-xl border border-sky-200">
+              <table class="w-full text-xs">
+                <thead class="bg-sky-700 text-white">
+                  <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Desa/Kel</th><th class="px-3 py-2 text-left">Jenis / Judul</th><th class="px-3 py-2 text-center">Status</th><th class="px-3 py-2 text-center">Link</th></tr>
+                </thead>
+                <tbody class="divide-y divide-sky-100 bg-white">
+                  ${(state.administrasiPembelajaran || []).map(r => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td><td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td><td class="px-3 py-2"><b>${escapeHtml(r.Jenis_Dokumen)}</b>: ${escapeHtml(r.Judul_Dokumen)}</td><td class="px-3 py-2 text-center">${escapeHtml(r.Status_Kelengkapan)}</td><td class="px-3 py-2 text-center">${r.Link_Dokumen ? `<a href="${escapeHtml(r.Link_Dokumen)}" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Buka</a>` : "-"}</td></tr>`).join("") || `<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada dokumen administrasi.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      } else if (sub === "tendik") {
+        const canEditPgj = canManageDataPengajar();
+        box.innerHTML = buildProkerMiniCard("tendik") + `
+          <div class="glass-card rounded-2xl p-5 space-y-5">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h2 class="text-base font-extrabold text-indigo-950">👨‍🏫 Daftar Tenaga Pendidik (${(state.pengajar || []).length})</h2>
+                ${canEditPgj ? `<button type="button" onclick="openDataPengajarModal()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ Tambah Pengajar</button>` : ""}
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-indigo-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-indigo-700 text-white">
+                    <tr><th class="px-3 py-2 text-left">Nama</th><th class="px-3 py-2 text-left">Desa / Kelompok</th><th class="px-3 py-2 text-center">Status</th><th class="px-3 py-2 text-left">Username</th>${canEditPgj ? `<th class="px-3 py-2 text-center">Aksi</th>` : ""}</tr>
+                  </thead>
+                  <tbody class="divide-y divide-indigo-100 bg-white">
+                    ${(state.pengajar || []).map(p => `<tr><td class="px-3 py-2 font-bold">${escapeHtml(p.Nama_Pengajar)}</td><td class="px-3 py-2">${escapeHtml(p.Desa)} / ${escapeHtml(p.Kelompok)}</td><td class="px-3 py-2 text-center">${escapeHtml(p.Status)}</td><td class="px-3 py-2 font-mono">${escapeHtml(p.Username_Akun)}</td>${canEditPgj ? `<td class="px-3 py-2 text-center whitespace-nowrap"><button type="button" onclick="openDataPengajarModal('${escapeHtml(p.ID_Pengajar)}')" class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold mr-1">Edit</button><button type="button" onclick="deleteDataPengajar('${escapeHtml(p.ID_Pengajar)}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Hapus</button></td>` : ""}</tr>`).join("") || `<tr><td colspan="${canEditPgj ? 5 : 4}" class="p-4 text-center text-slate-400">Belum ada data pengajar.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-indigo-950 mb-2">📝 Input Supervisi Pembelajaran</h3>
+              <form onsubmit="saveSupervisiForm(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-indigo-50/70 p-4 rounded-xl border border-indigo-200 mb-3">
+                <input type="date" id="supTgl" required value="${new Date().toISOString().slice(0,10)}" class="px-3 py-2 rounded-lg border border-indigo-200 text-xs bg-white" />
+                <input type="text" id="supDesa" required placeholder="Desa" class="px-3 py-2 rounded-lg border border-indigo-200 text-xs bg-white" />
+                <input type="text" id="supKel" required placeholder="Kelompok" class="px-3 py-2 rounded-lg border border-indigo-200 text-xs bg-white" />
+                <input type="text" id="supGuru" required placeholder="Nama Guru" class="px-3 py-2 rounded-lg border border-indigo-200 text-xs bg-white" />
+                <input type="text" id="supAspek" required placeholder="Aspek Penilaian" class="px-3 py-2 rounded-lg border border-indigo-200 text-xs bg-white sm:col-span-2" />
+                <input type="number" id="supSkor" min="0" max="100" required placeholder="Skor (0-100)" class="px-3 py-2 rounded-lg border border-indigo-200 text-xs bg-white" />
+                <button type="submit" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Simpan Supervisi</button>
+              </form>
+              <div class="overflow-x-auto rounded-xl border border-indigo-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-slate-800 text-white">
+                    <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Wilayah</th><th class="px-3 py-2 text-left">Guru</th><th class="px-3 py-2 text-left">Aspek</th><th class="px-3 py-2 text-center">Skor</th><th class="px-3 py-2 text-center">Aksi</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 bg-white">
+                    ${(state.supervisiPembelajaran || []).map(r => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td><td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td><td class="px-3 py-2">${escapeHtml(r.Nama_Guru)}</td><td class="px-3 py-2">${escapeHtml(r.Aspek_Penilaian)}</td><td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Skor)}</td><td class="px-3 py-2 text-center"><button type="button" onclick="delBidang('supervisiPembelajaran','deleteSupervisiPembelajaran','ID_Supervisi','${escapeHtml(r.ID_Supervisi)}')" class="px-2 py-0.5 bg-rose-100 text-rose-700 rounded font-bold">Hapus</button></td></tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada supervisi.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-rose-900 mb-2">⚠️ Laporan Kendala dari Guru</h3>
+              <div class="overflow-x-auto rounded-xl border border-rose-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-rose-700 text-white">
+                    <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Wilayah / Guru</th><th class="px-3 py-2 text-left">Kendala</th><th class="px-3 py-2 text-left">Status &amp; Tanggapan</th><th class="px-3 py-2 text-center">Aksi</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-rose-100 bg-white">
+                    ${(state.kendalaPembelajaran || []).map(r => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td><td class="px-3 py-2">${escapeHtml(r.Desa)}/${escapeHtml(r.Kelompok)} (${escapeHtml(r.Nama_Guru)})</td><td class="px-3 py-2">${escapeHtml(r.Deskripsi_Kendala)}</td><td class="px-3 py-2"><b>${escapeHtml(r.Status_Penanganan || "Baru")}</b> — ${escapeHtml(r.Tanggapan_Tendik || "-")}</td><td class="px-3 py-2 text-center"><button type="button" onclick="tanggapiKendala('${escapeHtml(r.ID_Kendala)}')" class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">Tanggapi</button></td></tr>`).join("") || `<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada kendala masuk.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>`;
+      } else if (sub === "tahfidz") {
+        const siswaOpts = (state.siswa || []).map(s => `<option value="${escapeHtml(s.ID_Siswa)}">${escapeHtml(s.Nama_Siswa)} (${escapeHtml(s.Desa)}/${escapeHtml(s.Kelompok)})</option>`).join("");
+        const thfOpts = (state.siswaTahfidz || []).map(t => `<option value="${escapeHtml(t.ID_Tahfidz)}">${escapeHtml(t.Nama_Siswa)} — ${escapeHtml(t.Target_Juz)}</option>`).join("");
+        box.innerHTML = buildProkerMiniCard("tahfidz") + `
+          <div class="glass-card rounded-2xl p-5 space-y-5">
+            <h2 class="text-base font-extrabold text-emerald-950">🕌 Database &amp; Penilaian Tahfidzul Qur'an</h2>
+            <form onsubmit="saveSiswaTahfidzForm(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200">
+              <select id="thfSiswaId" required class="px-3 py-2 rounded-lg border border-emerald-200 text-xs bg-white sm:col-span-2">${siswaOpts || `<option value="">-- Belum ada data siswa --</option>`}</select>
+              <input type="text" id="thfTarget" required placeholder="Target (mis. Juz 30)" class="px-3 py-2 rounded-lg border border-emerald-200 text-xs bg-white" />
+              <button type="submit" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ Tambah Siswa Tahfidz</button>
+            </form>
+            <div class="overflow-x-auto rounded-xl border border-emerald-200">
+              <table class="w-full text-xs">
+                <thead class="bg-emerald-700 text-white">
+                  <tr><th class="px-3 py-2 text-left">Nama</th><th class="px-3 py-2 text-left">Jenjang / Wilayah</th><th class="px-3 py-2 text-left">Target Juz</th><th class="px-3 py-2 text-center">Aksi</th></tr>
+                </thead>
+                <tbody class="divide-y divide-emerald-100 bg-white">
+                  ${(state.siswaTahfidz || []).map(t => `<tr><td class="px-3 py-2 font-bold">${escapeHtml(t.Nama_Siswa)}</td><td class="px-3 py-2">${escapeHtml(t.Jenjang_Kelas)} — ${escapeHtml(t.Desa)}/${escapeHtml(t.Kelompok)}</td><td class="px-3 py-2">${escapeHtml(t.Target_Juz)}</td><td class="px-3 py-2 text-center"><button type="button" onclick="delBidang('siswaTahfidz','deleteSiswaTahfidz','ID_Tahfidz','${escapeHtml(t.ID_Tahfidz)}')" class="px-2 py-0.5 bg-rose-100 text-rose-700 rounded font-bold">Hapus</button></td></tr>`).join("") || `<tr><td colspan="4" class="p-4 text-center text-slate-400">Belum ada siswa tahfidz.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+            <form onsubmit="saveNilaiTahfidzForm(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 bg-teal-50/60 p-4 rounded-xl border border-teal-200">
+              <select id="ntIdTahfidz" required class="px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white sm:col-span-2">${thfOpts || `<option value="">-- Tambah siswa tahfidz dulu --</option>`}</select>
+              <input type="text" id="ntJuzSurat" required placeholder="Juz / Surat" class="px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
+              <input type="number" id="ntPct" min="0" max="100" required placeholder="Progress %" class="px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
+              <button type="submit" class="px-3 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Simpan Setoran</button>
+            </form>
+            <div class="overflow-x-auto rounded-xl border border-teal-200">
+              <table class="w-full text-xs">
+                <thead class="bg-teal-700 text-white">
+                  <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Siswa</th><th class="px-3 py-2 text-left">Juz / Surat</th><th class="px-3 py-2 text-center">Progress</th><th class="px-3 py-2 text-center">Predikat</th><th class="px-3 py-2 text-center">Aksi</th></tr>
+                </thead>
+                <tbody class="divide-y divide-teal-100 bg-white">
+                  ${(state.nilaiTahfidz || []).map(n => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(n.Tanggal)}</td><td class="px-3 py-2 font-bold">${escapeHtml(n.Nama_Siswa)}</td><td class="px-3 py-2">${escapeHtml(n.Juz_Surat)}</td><td class="px-3 py-2 text-center font-bold">${escapeHtml(n.Persentase_Progress)}%</td><td class="px-3 py-2 text-center">${escapeHtml(n.Predikat || "-")}</td><td class="px-3 py-2 text-center"><button type="button" onclick="delBidang('nilaiTahfidz','deleteNilaiTahfidz','ID_Nilai_Tahfidz','${escapeHtml(n.ID_Nilai_Tahfidz)}')" class="px-2 py-0.5 bg-rose-100 text-rose-700 rounded font-bold">Hapus</button></td></tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada penilaian tahfidz.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      } else if (sub === "kemandirian" || sub === "olahraga") {
+        const kw = sub === "kemandirian" ? "kemandirian" : "olah raga";
+        const allList = (state.proker || []).filter(p =>
+          getProkerYear(p) === CURRENT_YEAR &&
+          String(p.Penanggungjawab || "").toLowerCase().includes(kw)
+        );
+        box.innerHTML = buildProkerMiniCard(kw) + `
+          <div class="glass-card rounded-2xl p-5">
+            <h2 class="text-base font-extrabold text-indigo-950 mb-3">${sub === "kemandirian" ? "🛠️ Daftar Proker Bidang Kemandirian" : "⚽ Daftar Proker Olah Raga & Seni"} (${CURRENT_YEAR})</h2>
+            <div class="overflow-x-auto rounded-xl border border-indigo-200">
+              <table class="w-full text-xs">
+                <thead class="bg-indigo-700 text-white">
+                  <tr><th class="px-3 py-2 text-left">Nama Kegiatan</th><th class="px-3 py-2 text-left">Tempat</th><th class="px-3 py-2 text-center">Bulan</th><th class="px-3 py-2 text-center">Status</th></tr>
+                </thead>
+                <tbody class="divide-y divide-indigo-100 bg-white">
+                  ${allList.map(p => `<tr><td class="px-3 py-2 font-bold">${escapeHtml(p.Nama_Kegiatan)}</td><td class="px-3 py-2">${escapeHtml(p.Tempat)}</td><td class="px-3 py-2 text-center">${escapeHtml(p.Waktu_Bulan)}</td><td class="px-3 py-2 text-center">${(String(p.Terlaksana).toUpperCase() === "TRUE" || p.Terlaksana === true) ? "✅ Terlaksana" : "⏳ Belum"}</td></tr>`).join("") || `<tr><td colspan="4" class="p-4 text-center text-slate-400">Belum ada program kerja untuk bidang ini pada tahun ${CURRENT_YEAR}.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      } else if (sub === "sarpras") {
+        box.innerHTML = buildProkerMiniCard("sarana") + `
+          <div class="glass-card rounded-2xl p-5 space-y-5">
+            <h2 class="text-base font-extrabold text-amber-950">🏗️ Kelola Kebutuhan Sarpras &amp; Ceklis Realisasi</h2>
+            <form onsubmit="saveSarprasForm(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-2.5 bg-amber-50/70 p-4 rounded-xl border border-amber-200">
+              <input type="text" id="srDesa" required placeholder="Desa" class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
+              <input type="text" id="srKel" required placeholder="Kelompok" class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
+              <input type="text" id="srBarang" required placeholder="Nama Barang" class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
+              <input type="number" id="srJml" min="1" required placeholder="Jml" class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
+              <input type="number" id="srHarga" min="0" required placeholder="Harga Satuan" class="px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" />
+              <button type="submit" class="px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">+ Tambah</button>
+            </form>
+            <div class="overflow-x-auto rounded-xl border border-amber-200">
+              <table class="w-full text-xs">
+                <thead class="bg-amber-600 text-white">
+                  <tr><th class="px-3 py-2 text-center">Realisasi</th><th class="px-3 py-2 text-left">Desa / Kelompok</th><th class="px-3 py-2 text-left">Barang</th><th class="px-3 py-2 text-center">Jml</th><th class="px-3 py-2 text-right">Total</th><th class="px-3 py-2 text-center">Aksi</th></tr>
+                </thead>
+                <tbody class="divide-y divide-amber-100 bg-white">
+                  ${(state.kebutuhanSarpras || []).map(r => {
+                    const ok = String(r.Realisasi).toUpperCase() === "TRUE" || r.Realisasi === true;
+                    return `<tr><td class="px-3 py-2 text-center"><input type="checkbox" ${ok ? "checked" : ""} onchange="toggleSarprasRealisasi('${escapeHtml(r.ID_Sarpras)}', this.checked)" class="w-4 h-4 accent-emerald-600 cursor-pointer" /></td><td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td><td class="px-3 py-2 font-bold">${escapeHtml(r.Barang)}</td><td class="px-3 py-2 text-center">${escapeHtml(r.Jumlah)}</td><td class="px-3 py-2 text-right font-bold">${formatRupiah(Number(r.Jumlah || 0) * Number(r.Harga_Satuan || 0))}</td><td class="px-3 py-2 text-center"><button type="button" onclick="delBidang('kebutuhanSarpras','deleteKebutuhanSarpras','ID_Sarpras','${escapeHtml(r.ID_Sarpras)}')" class="px-2 py-0.5 bg-rose-100 text-rose-700 rounded font-bold">Hapus</button></td></tr>`;
+                  }).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada kebutuhan sarpras.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+            <h3 class="text-sm font-extrabold text-sky-900">📥 Laporan Ajuan Sarpras dari Guru</h3>
+            <div class="overflow-x-auto rounded-xl border border-sky-200">
+              <table class="w-full text-xs">
+                <thead class="bg-sky-700 text-white">
+                  <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Wilayah</th><th class="px-3 py-2 text-left">Barang</th><th class="px-3 py-2 text-center">Jml</th><th class="px-3 py-2 text-left">Status / Tanggapan</th><th class="px-3 py-2 text-center">Aksi</th></tr>
+                </thead>
+                <tbody class="divide-y divide-sky-100 bg-white">
+                  ${(state.ajuanSarpras || []).map(r => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td><td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td><td class="px-3 py-2 font-bold">${escapeHtml(r.Barang)}</td><td class="px-3 py-2 text-center">${escapeHtml(r.Jumlah)}</td><td class="px-3 py-2"><b>${escapeHtml(r.Status_Ajuan || "Menunggu")}</b> — ${escapeHtml(r.Tanggapan_Sarpras || "-")}</td><td class="px-3 py-2 text-center"><button type="button" onclick="tanggapiAjuanSarpras('${escapeHtml(r.ID_Ajuan)}')" class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">Proses</button></td></tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada ajuan dari guru.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      } else if (sub === "danappg") {
+        const totMasuk = (state.pemasukan || []).reduce((a, b) => a + toSafeNumber(b.Nominal), 0);
+        const totKeluarUmum = (state.pengeluaran || []).reduce((a, b) => a + toSafeNumber(b.Total_Anggaran), 0);
+        const totKeluarProker = (state.proker || []).reduce((a, b) => a + toSafeNumber(b.Anggaran_Terpakai), 0);
+        const totKeluar = totKeluarUmum + totKeluarProker;
+        box.innerHTML = buildProkerMiniCard("penggalangan dana") + `
+          <div class="glass-card rounded-2xl p-5 space-y-5">
+            <h2 class="text-base font-extrabold text-amber-950">💰 Laporan Keuangan PPG (Read-Only dari Admin)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-xs font-bold text-emerald-700">Total Pemasukan</div><div class="text-xl font-extrabold text-emerald-900">${formatRupiah(totMasuk)}</div></div>
+              <div class="rounded-xl bg-rose-50 border border-rose-200 p-4"><div class="text-xs font-bold text-rose-700">Total Pengeluaran (Umum + Proker)</div><div class="text-xl font-extrabold text-rose-900">${formatRupiah(totKeluar)}</div></div>
+              <div class="rounded-xl bg-sky-50 border border-sky-200 p-4"><div class="text-xs font-bold text-sky-700">Saldo Kas Keseluruhan</div><div class="text-xl font-extrabold text-sky-900">${formatRupiah(totMasuk - totKeluar)}</div></div>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-emerald-900 mb-2">Rincian Pemasukan</h3>
+              <div class="overflow-x-auto rounded-xl border border-emerald-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-emerald-700 text-white">
+                    <tr><th class="px-3 py-2 text-left">Tanggal</th><th class="px-3 py-2 text-left">Sumber Pemasukan</th><th class="px-3 py-2 text-left">Keterangan</th><th class="px-3 py-2 text-right">Nominal</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-emerald-100 bg-white">
+                    ${(state.pemasukan || []).map(m => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(m.Tanggal)}</td><td class="px-3 py-2 font-bold">${escapeHtml(m.Sumber_Pemasukan)}</td><td class="px-3 py-2">${escapeHtml(m.Keterangan || "-")}</td><td class="px-3 py-2 text-right font-bold">${formatRupiah(m.Nominal)}</td></tr>`).join("") || `<tr><td colspan="4" class="p-4 text-center text-slate-400">Belum ada pemasukan.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-rose-900 mb-2">Rincian Pengeluaran Umum</h3>
+              <div class="overflow-x-auto rounded-xl border border-rose-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-rose-700 text-white">
+                    <tr><th class="px-3 py-2 text-left">Tanggal</th><th class="px-3 py-2 text-left">Keterangan Pengeluaran</th><th class="px-3 py-2 text-left">Penerima</th><th class="px-3 py-2 text-right">Total</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-rose-100 bg-white">
+                    ${(state.pengeluaran || []).map(k => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(k.Tanggal)}</td><td class="px-3 py-2 font-bold">${escapeHtml(k.Keterangan_Pengeluaran)}</td><td class="px-3 py-2">${escapeHtml(k.Penerima_Anggaran || "-")}</td><td class="px-3 py-2 text-right font-bold">${formatRupiah(k.Total_Anggaran)}</td></tr>`).join("") || `<tr><td colspan="4" class="p-4 text-center text-slate-400">Belum ada pengeluaran umum.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>`;
+      } else if (sub === "kmm" || sub === "keputrian") {
+        const isKeputrian = sub === "keputrian";
+        const remajaList = (state.siswa || []).filter(s => {
+          const j = String(s.Jenjang_Kelas || "").toLowerCase();
+          const okJenjang = j.includes("pra-remaja") || j.includes("remaja") || j.includes("pra-nikah") || j.includes("muda-mudi");
+          return isKeputrian ? (okJenjang && s.Jenis_Kelamin === "Perempuan") : okJenjang;
+        });
+        box.innerHTML = buildProkerMiniCard(isKeputrian ? "keputrian" : "muda-mudi") + `
+          <div class="glass-card rounded-2xl p-5 space-y-5">
+            <h2 class="text-base font-extrabold text-pink-950">${isKeputrian ? "🌸 Database Siswi Keputrian (Pra-Remaja, Remaja & Pra-Nikah)" : "🤝 Database KMM (Pra-Remaja, Remaja & Pra-Nikah)"} — ${remajaList.length} Siswa</h2>
+            <div class="overflow-x-auto rounded-xl border border-pink-200">
+              <table class="w-full text-xs">
+                <thead class="bg-pink-700 text-white">
+                  <tr><th class="px-3 py-2 text-left">Nama</th><th class="px-3 py-2 text-center">L/P</th><th class="px-3 py-2 text-left">Jenjang</th><th class="px-3 py-2 text-left">Status Kerja</th><th class="px-3 py-2 text-left">Desa / Kelompok</th></tr>
+                </thead>
+                <tbody class="divide-y divide-pink-100 bg-white">
+                  ${remajaList.map(s => `<tr><td class="px-3 py-2 font-bold">${escapeHtml(s.Nama_Siswa)}</td><td class="px-3 py-2 text-center">${s.Jenis_Kelamin === "Perempuan" ? "P" : "L"}</td><td class="px-3 py-2">${escapeHtml(s.Jenjang_Kelas)}</td><td class="px-3 py-2">${escapeHtml(s.Status_Kerja || "-")}</td><td class="px-3 py-2">${escapeHtml(s.Desa)} / ${escapeHtml(s.Kelompok)}</td></tr>`).join("") || `<tr><td colspan="5" class="p-4 text-center text-slate-400">Tidak ada data siswa.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+            ${!isKeputrian ? `
+              <div>
+                <h3 class="text-sm font-extrabold text-pink-900 mb-2">📝 Input Laporan Supervisi Kelompok (Terkirim ke Admin)</h3>
+                <form onsubmit="saveSupervisiKmmForm(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-pink-50/70 p-4 rounded-xl border border-pink-200 mb-3">
+                  <input type="date" id="skmTgl" required value="${new Date().toISOString().slice(0,10)}" class="px-3 py-2 rounded-lg border border-pink-200 text-xs bg-white" />
+                  <input type="text" id="skmDesa" required placeholder="Desa" class="px-3 py-2 rounded-lg border border-pink-200 text-xs bg-white" />
+                  <input type="text" id="skmKel" required placeholder="Kelompok" class="px-3 py-2 rounded-lg border border-pink-200 text-xs bg-white" />
+                  <select id="skmSesuai" class="px-3 py-2 rounded-lg border border-pink-200 text-xs bg-white"><option value="Sesuai">Pengurus Sesuai</option><option value="Belum Sesuai">Belum Sesuai</option></select>
+                  <select id="skmMusy" class="px-3 py-2 rounded-lg border border-pink-200 text-xs bg-white"><option value="Terlaksana">Musyawarah Terlaksana</option><option value="Belum Terlaksana">Belum Terlaksana</option></select>
+                  <input type="date" id="skmTglMusy" class="px-3 py-2 rounded-lg border border-pink-200 text-xs bg-white" />
+                  <input type="text" id="skmCatatan" placeholder="Catatan supervisi..." class="px-3 py-2 rounded-lg border border-pink-200 text-xs bg-white sm:col-span-2" />
+                  <button type="submit" class="px-3 py-2 rounded-lg bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold">Kirim ke Admin</button>
+                </form>
+                <div class="overflow-x-auto rounded-xl border border-pink-200">
+                  <table class="w-full text-xs">
+                    <thead class="bg-slate-800 text-white">
+                      <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Wilayah</th><th class="px-3 py-2">Pengurus</th><th class="px-3 py-2">Musyawarah</th><th class="px-3 py-2 text-left">Catatan</th><th class="px-3 py-2 text-center">Aksi</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 bg-white">
+                      ${(state.supervisiKmm || []).map(r => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td><td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td><td class="px-3 py-2 text-center">${escapeHtml(r.Kesesuaian_Pengurus)}</td><td class="px-3 py-2 text-center">${escapeHtml(r.Musyawarah_Terlaksana)}</td><td class="px-3 py-2">${escapeHtml(r.Catatan || "-")}</td><td class="px-3 py-2 text-center"><button type="button" onclick="delBidang('supervisiKmm','deleteSupervisiKmm','ID_Supervisi_KMM','${escapeHtml(r.ID_Supervisi_KMM)}')" class="px-2 py-0.5 bg-rose-100 text-rose-700 rounded font-bold">Hapus</button></td></tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada supervisi KMM.</td></tr>`}
+                    </tbody>
+                  </table>
+                </div>
+              </div>` : ""}
+          </div>`;
+      } else if (sub === "bk-siswa" || sub === "bk-khusus") {
+        if (sub === "bk-siswa") {
+          box.innerHTML = buildProkerMiniCard("bk") + `
+            <div class="glass-card rounded-2xl p-5">
+              <h2 class="text-base font-extrabold text-purple-950 mb-3">🎓 Database Seluruh Siswa (${(state.siswa || []).length})</h2>
+              <div class="overflow-x-auto rounded-xl border border-purple-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-purple-700 text-white">
+                    <tr><th class="px-3 py-2 text-left">Nama</th><th class="px-3 py-2 text-left">Jenjang</th><th class="px-3 py-2 text-left">Desa / Kelompok</th><th class="px-3 py-2 text-center">L/P</th><th class="px-3 py-2 text-center">Tandai BK</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-purple-100 bg-white">
+                    ${(state.siswa || []).map(s => `<tr><td class="px-3 py-2 font-bold">${escapeHtml(s.Nama_Siswa)}</td><td class="px-3 py-2">${escapeHtml(s.Jenjang_Kelas)}</td><td class="px-3 py-2">${escapeHtml(s.Desa)} / ${escapeHtml(s.Kelompok)}</td><td class="px-3 py-2 text-center">${s.Jenis_Kelamin === "Perempuan" ? "P" : "L"}</td><td class="px-3 py-2 text-center"><button type="button" onclick="tambahKeBk('${escapeHtml(s.ID_Siswa)}')" class="px-2.5 py-1 bg-purple-100 text-purple-800 rounded font-bold">+ Khusus BK</button></td></tr>`).join("") || `<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada siswa.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>`;
+        } else {
+          const opts = (state.siswa || []).map(s => `<option value="${escapeHtml(s.ID_Siswa)}">${escapeHtml(s.Nama_Siswa)} (${escapeHtml(s.Jenjang_Kelas)})</option>`).join("");
+          box.innerHTML = `<div class="glass-card rounded-2xl p-5 space-y-4">
+            <h2 class="text-base font-extrabold text-purple-950">💬 Siswa Khusus BK &amp; Progress Penanganan</h2>
+            <form onsubmit="saveBkForm(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-purple-50/70 p-4 rounded-xl border border-purple-200">
+              <select id="bkSiswaId" required class="px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white sm:col-span-2">${opts || `<option value="">-- Belum ada data siswa --</option>`}</select>
+              <input type="text" id="bkKategori" required placeholder="Kategori Masalah" class="px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white" />
+              <input type="number" id="bkPct" min="0" max="100" value="0" placeholder="Progress %" class="px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white" />
+              <input type="text" id="bkDesk" required placeholder="Deskripsi masalah..." class="px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white sm:col-span-2" />
+              <input type="text" id="bkTindakan" placeholder="Tindakan penanganan..." class="px-3 py-2 rounded-lg border border-purple-200 text-xs bg-white" />
+              <button type="submit" class="px-3 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold">Simpan Kasus BK</button>
+            </form>
+            <div class="overflow-x-auto rounded-xl border border-purple-200">
+              <table class="w-full text-xs">
+                <thead class="bg-purple-700 text-white">
+                  <tr><th class="px-3 py-2 text-left">Siswa</th><th class="px-3 py-2 text-left">Kategori / Masalah</th><th class="px-3 py-2 text-center">Progress</th><th class="px-3 py-2 text-center">Status</th><th class="px-3 py-2 text-center">Aksi</th></tr>
+                </thead>
+                <tbody class="divide-y divide-purple-100 bg-white">
+                  ${(state.penangananBk || []).map(r => `<tr><td class="px-3 py-2 font-bold">${escapeHtml(r.Nama_Siswa)}<br/><span class="font-normal text-slate-500">${escapeHtml(r.Desa)}/${escapeHtml(r.Kelompok)}</span></td><td class="px-3 py-2"><b>${escapeHtml(r.Kategori_Masalah)}</b>: ${escapeHtml(r.Deskripsi_Masalah)}</td><td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Persentase_Progress || 0)}%</td><td class="px-3 py-2 text-center">${escapeHtml(r.Status_Penanganan)}</td><td class="px-3 py-2 text-center whitespace-nowrap"><button type="button" onclick="updateProgressBk('${escapeHtml(r.ID_BK)}')" class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold mr-1">Update</button><button type="button" onclick="delBidang('penangananBk','deletePenangananBk','ID_BK','${escapeHtml(r.ID_BK)}')" class="px-2 py-0.5 bg-rose-100 text-rose-700 rounded font-bold">Hapus</button></td></tr>`).join("") || `<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada kasus BK.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+        }
+      }
+    }
+
+    async function delBidang(stateKey, action, idKey, idVal) {
+      if (!confirm("Hapus data ini?")) return;
+      state[stateKey] = (state[stateKey] || []).filter(r => String(r[idKey]) !== String(idVal));
+      renderBidangWorkspace();
+      await apiPost(action, { id: idVal });
+    }
+    async function saveSupervisiForm(e) {
+      e.preventDefault();
+      const rec = {
+        ID_Supervisi: "SUP-" + Date.now().toString().slice(-6),
+        Tanggal: document.getElementById("supTgl").value,
+        Desa: document.getElementById("supDesa").value.trim(),
+        Kelompok: document.getElementById("supKel").value.trim(),
+        Jenjang_Kelas: "-",
+        Nama_Guru: document.getElementById("supGuru").value.trim(),
+        Supervisor: state.user ? state.user.nama : "Tendik",
+        Aspek_Penilaian: document.getElementById("supAspek").value.trim(),
+        Skor: Number(document.getElementById("supSkor").value) || 0,
+        Catatan_Supervisi: "",
+        Tindak_Lanjut: "",
+        Status: "Selesai"
+      };
+      state.supervisiPembelajaran.unshift(rec);
+      renderBidangWorkspace();
+      showToast("Supervisi tersimpan!");
+      await apiPost("saveSupervisiPembelajaran", { data: rec });
+    }
+    async function tanggapiKendala(id) {
+      const r = (state.kendalaPembelajaran || []).find(x => String(x.ID_Kendala) === String(id));
+      if (!r) return;
+      const t = prompt("Masukkan tanggapan Tendik:", r.Tanggapan_Tendik || "");
+      if (t === null) return;
+      r.Tanggapan_Tendik = t.trim();
+      r.Status_Penanganan = "Selesai";
+      renderBidangWorkspace();
+      showToast("Tanggapan kendala tersimpan!");
+      await apiPost("saveKendalaPembelajaran", { data: r });
+    }
+    async function saveSiswaTahfidzForm(e) {
+      e.preventDefault();
+      const s = (state.siswa || []).find(x => String(x.ID_Siswa) === String(document.getElementById("thfSiswaId").value));
+      if (!s) return showToast("Pilih siswa terlebih dahulu.", true);
+      const rec = {
+        ID_Tahfidz: "THF-" + Date.now().toString().slice(-6),
+        ID_Siswa: s.ID_Siswa,
+        Nama_Siswa: s.Nama_Siswa,
+        Jenis_Kelamin: s.Jenis_Kelamin,
+        Jenjang_Kelas: s.Jenjang_Kelas,
+        Desa: s.Desa,
+        Kelompok: s.Kelompok,
+        Target_Juz: document.getElementById("thfTarget").value.trim(),
+        Pembimbing: state.user ? state.user.nama : "Tahfidz",
+        Status: "Aktif"
+      };
+      state.siswaTahfidz.unshift(rec);
+      renderBidangWorkspace();
+      showToast("Siswa tahfidz ditambahkan!");
+      await apiPost("saveSiswaTahfidz", { data: rec });
+    }
+    async function saveNilaiTahfidzForm(e) {
+      e.preventDefault();
+      const t = (state.siswaTahfidz || []).find(x => String(x.ID_Tahfidz) === String(document.getElementById("ntIdTahfidz").value));
+      if (!t) return showToast("Tambahkan siswa tahfidz terlebih dahulu.", true);
+      const pct = Math.max(0, Math.min(100, Number(document.getElementById("ntPct").value) || 0));
+      const rec = {
+        ID_Nilai_Tahfidz: "NTF-" + Date.now().toString().slice(-6),
+        Tanggal: new Date().toISOString().slice(0,10),
+        ID_Tahfidz: t.ID_Tahfidz,
+        Nama_Siswa: t.Nama_Siswa,
+        Desa: t.Desa,
+        Kelompok: t.Kelompok,
+        Juz_Surat: document.getElementById("ntJuzSurat").value.trim(),
+        Ayat_Halaman: "-",
+        Kelancaran: pct,
+        Tajwid: pct,
+        Persentase_Progress: pct,
+        Predikat: pct >= 85 ? "Mumtaz" : pct >= 70 ? "Jayyid" : "Perlu Bimbingan",
+        Catatan: "",
+        Penilai: state.user ? state.user.nama : "Tahfidz"
+      };
+      state.nilaiTahfidz.unshift(rec);
+      renderBidangWorkspace();
+      showToast("Nilai tahfidz tersimpan!");
+      await apiPost("saveNilaiTahfidz", { data: rec });
+    }
+    async function saveSarprasForm(e) {
+      e.preventDefault();
+      const rec = {
+        ID_Sarpras: "SRP-" + Date.now().toString().slice(-6),
+        Desa: document.getElementById("srDesa").value.trim(),
+        Kelompok: document.getElementById("srKel").value.trim(),
+        Barang: document.getElementById("srBarang").value.trim(),
+        Jumlah: Number(document.getElementById("srJml").value) || 1,
+        Harga_Satuan: Number(document.getElementById("srHarga").value) || 0,
+        Realisasi: "FALSE",
+        Tanggal_Realisasi: "",
+        Keterangan: ""
+      };
+      state.kebutuhanSarpras.unshift(rec);
+      renderBidangWorkspace();
+      showToast("Kebutuhan sarpras ditambahkan!");
+      await apiPost("saveKebutuhanSarpras", { data: rec });
+    }
+    async function toggleSarprasRealisasi(id, checked) {
+      const r = (state.kebutuhanSarpras || []).find(x => String(x.ID_Sarpras) === String(id));
+      if (!r) return;
+      r.Realisasi = checked ? "TRUE" : "FALSE";
+      r.Tanggal_Realisasi = checked ? new Date().toISOString().slice(0,10) : "";
+      renderBidangWorkspace();
+      await apiPost("saveKebutuhanSarpras", { data: r });
+    }
+    async function tanggapiAjuanSarpras(id) {
+      const r = (state.ajuanSarpras || []).find(x => String(x.ID_Ajuan) === String(id));
+      if (!r) return;
+      const t = prompt("Tanggapan Bidang Sarpras:", r.Tanggapan_Sarpras || "Disetujui");
+      if (t === null) return;
+      r.Tanggapan_Sarpras = t.trim();
+      r.Status_Ajuan = "Diproses / Disetujui";
+      renderBidangWorkspace();
+      showToast("Status ajuan sarpras diperbarui!");
+      await apiPost("saveAjuanSarpras", { data: r });
+    }
+    async function saveSupervisiKmmForm(e) {
+      e.preventDefault();
+      const rec = {
+        ID_Supervisi_KMM: "SKM-" + Date.now().toString().slice(-6),
+        Tanggal: document.getElementById("skmTgl").value,
+        Desa: document.getElementById("skmDesa").value.trim(),
+        Kelompok: document.getElementById("skmKel").value.trim(),
+        Kesesuaian_Pengurus: document.getElementById("skmSesuai").value,
+        Musyawarah_Terlaksana: document.getElementById("skmMusy").value,
+        Tanggal_Musyawarah: document.getElementById("skmTglMusy").value,
+        Catatan: document.getElementById("skmCatatan").value.trim(),
+        Pelapor: state.user ? state.user.nama : "KMM"
+      };
+      state.supervisiKmm.unshift(rec);
+      renderBidangWorkspace();
+      showToast("Laporan supervisi KMM terkirim ke Admin!");
+      await apiPost("saveSupervisiKmm", { data: rec });
+    }
+    function tambahKeBk(siswaId) {
+      switchBidangSub("bk-khusus");
+      setTimeout(() => {
+        const sel = document.getElementById("bkSiswaId");
+        if (sel) sel.value = siswaId;
+      }, 50);
+    }
+    async function saveBkForm(e) {
+      e.preventDefault();
+      const s = (state.siswa || []).find(x => String(x.ID_Siswa) === String(document.getElementById("bkSiswaId").value));
+      if (!s) return showToast("Pilih siswa terlebih dahulu.", true);
+      const pct = Math.max(0, Math.min(100, Number(document.getElementById("bkPct").value) || 0));
+      const rec = {
+        ID_BK: "BK-" + Date.now().toString().slice(-6),
+        Tanggal_Mulai: new Date().toISOString().slice(0,10),
+        ID_Siswa: s.ID_Siswa,
+        Nama_Siswa: s.Nama_Siswa,
+        Desa: s.Desa,
+        Kelompok: s.Kelompok,
+        Jenjang_Kelas: s.Jenjang_Kelas,
+        Kategori_Masalah: document.getElementById("bkKategori").value.trim(),
+        Deskripsi_Masalah: document.getElementById("bkDesk").value.trim(),
+        Tindakan_Penanganan: document.getElementById("bkTindakan").value.trim(),
+        Persentase_Progress: pct,
+        Status_Penanganan: pct >= 100 ? "Selesai" : "Dalam Penanganan",
+        Catatan_Progress: "",
+        Konselor: state.user ? state.user.nama : "BK"
+      };
+      state.penangananBk.unshift(rec);
+      renderBidangWorkspace();
+      showToast("Kasus BK tersimpan!");
+      await apiPost("savePenangananBk", { data: rec });
+    }
+    async function updateProgressBk(id) {
+      const r = (state.penangananBk || []).find(x => String(x.ID_BK) === String(id));
+      if (!r) return;
+      const p = prompt("Progress penanganan (% 0-100):", r.Persentase_Progress || 0);
+      if (p === null) return;
+      r.Persentase_Progress = Math.max(0, Math.min(100, Number(p) || 0));
+      r.Status_Penanganan = r.Persentase_Progress >= 100 ? "Selesai" : "Dalam Penanganan";
+      renderBidangWorkspace();
+      showToast("Progress kasus BK diperbarui!");
+      await apiPost("savePenangananBk", { data: r });
     }
 
     // ==================== 10. HELPER UMUM ====================
