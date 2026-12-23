@@ -648,8 +648,8 @@
           <!-- BAR FILTER TAHUN ANGGARAN & CETAK PDF LAPORAN KAS -->
           <div class="glass-card rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-blue-800">
             <div>
-              <h2 class="text-base font-extrabold text-blue-950">📅 Periode Laporan Keuangan &amp; Cetak PDF Arsip</h2>
-              <p class="text-xs text-slate-600">Pilih bulan &amp; tahun, lalu tekan tombol cetak untuk langsung menyimpan PDF ke folder <strong>Arsip Keuangan</strong> di Google Drive</p>
+              <h2 class="text-base font-extrabold text-blue-950">📅 Periode Laporan Keuangan &amp; Cetak PDF / GDoc</h2>
+              <p class="text-xs text-slate-600">Pilih bulan &amp; tahun untuk sinkronisasi otomatis ke template Google Docs <strong>LAPORAN KAS</strong> lalu simpan PDF &amp; salinan editable ke folder <strong>Arsip Keuangan</strong></p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div class="flex flex-wrap items-center gap-2 bg-sky-50 border border-sky-200 px-3 py-2 rounded-xl">
@@ -670,12 +670,12 @@
                   onclick="cetakLaporanKeuanganPdf()"
                   class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-800 to-sky-600 hover:from-blue-900 hover:to-sky-700 text-white text-xs font-extrabold shadow-md transition flex items-center gap-1.5 whitespace-nowrap"
                 >
-                  🖨️ Cetak PDF ke Arsip Keuangan
+                  🖨️ Cetak PDF &amp; GDoc (Arsip Keuangan)
                 </button>
                 <button
                   type="button"
                   onclick="openPejabatKeuanganModal()"
-                  title="Atur Nama Ketua, Bendahara & Opsi Proker untuk Cetak PDF"
+                  title="Atur Nama Ketua, Bendahara, Template Google Docs & Opsi Cetak Laporan Kas"
                   class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-bold transition"
                 >
                   ⚙️ TTD
@@ -906,7 +906,7 @@
                 <h2 class="text-lg font-extrabold text-blue-950">
                   4. Arsip PDF Laporan Kas — Tahun <span id="labelTahunArsipKeuangan" class="text-blue-800"></span>
                 </h2>
-                <p class="text-xs text-slate-600 mt-0.5">Daftar file PDF Laporan Kas yang telah dicetak ke folder Google Drive <strong>Arsip Keuangan</strong></p>
+                <p class="text-xs text-slate-600 mt-0.5">Daftar file PDF &amp; salinan Google Docs (Editable) Laporan Kas di folder Google Drive <strong>Arsip Keuangan</strong></p>
               </div>
               <span id="badgeCountArsipKeuangan" class="px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-extrabold">0 file PDF</span>
             </div>
@@ -921,7 +921,7 @@
                     <th class="px-4 py-3 text-right">Pengeluaran</th>
                     <th class="px-4 py-3 text-right">Saldo Akhir</th>
                     <th class="px-4 py-3">Waktu Cetak</th>
-                    <th class="px-4 py-3 text-center">Dokumen PDF</th>
+                    <th class="px-4 py-3 text-center">Dokumen PDF / GDoc</th>
                     <th class="px-4 py-3 admin-only text-center">Aksi</th>
                   </tr>
                 </thead>
@@ -2448,24 +2448,66 @@
     </div>
   </div>
 
-  <!-- Modal Pengaturan Pejabat TTD & Opsi Cetak PDF Laporan Kas -->
+  <!-- Modal Pengaturan Pejabat TTD, Template GDoc & Opsi Cetak Laporan Kas -->
   <div id="modalPejabatKeuangan" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-sky-200 shadow-2xl">
-      <h3 class="text-lg font-extrabold text-blue-950 mb-1">⚙️ Pengaturan Cetak Laporan Kas</h3>
-      <p class="text-xs text-slate-500 mb-4">Nama pejabat otomatis diambil dari Tab 4 (Data Pengurus) jika dibiarkan kosong.</p>
-      <form onsubmit="savePejabatKeuangan(event)" class="space-y-3">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-sky-200 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2 mb-1">
+        <h3 class="text-lg font-extrabold text-blue-950">⚙️ Pengaturan Cetak Laporan Kas</h3>
+        <button type="button" onclick="closeModal('modalPejabatKeuangan')" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-4">Terhubung langsung ke template Google Docs <strong>LAPORAN KAS</strong>. Nama pejabat otomatis diambil dari Tab 4 (Data Pengurus) bila dikosongkan.</p>
+      <form onsubmit="savePejabatKeuangan(event)" class="space-y-3.5">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nama Ketua PPG Gorontalo</label>
           <input type="text" id="inputPdfNamaKetua" placeholder="Otomatis dari Data Pengurus (Ketua)" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nama Bendahara 1 PPG Gorontalo</label>
-          <input type="text" id="inputPdfNamaBendahara" placeholder="Otomatis dari Data Pengurus (Bendahara)" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
+          <input type="text" id="inputPdfNamaBendahara" placeholder="Otomatis dari Data Pengurus (Bendahara 1 / Bendahara)" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
         </div>
-        <label class="flex items-center gap-2 pt-1 cursor-pointer">
+
+        <div class="rounded-2xl bg-sky-50/70 border border-sky-200 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="inputPdfTemplateGdoc" class="block text-xs font-extrabold text-blue-950">URL / ID Template Google Docs</label>
+            <button type="button" onclick="resetTemplateKeuanganUrl()" class="text-[11px] font-bold text-sky-700 hover:text-sky-950 underline">Reset Default</button>
+          </div>
+          <input
+            type="text"
+            id="inputPdfTemplateGdoc"
+            placeholder="https://docs.google.com/document/d/.../edit"
+            class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-white text-xs font-mono focus:ring-2 focus:ring-sky-500 outline-none"
+          />
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="btnTestTemplateGdoc"
+              onclick="testTemplateKeuanganGdoc()"
+              class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition"
+            >
+              🔍 Cek Sinkron Template
+            </button>
+            <a
+              id="linkOpenTemplateGdoc"
+              href="https://docs.google.com/document/d/1csceunoRtiQgGctIbaID415ATL3Ssl16_Qv7wVXmJUk/edit?tab=t.0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 border border-sky-300 text-sky-800 text-[11px] font-bold transition"
+            >
+              ↗️ Buka Template GDoc
+            </a>
+          </div>
+          <div id="templateGdocTestResult" class="hidden text-[11px] p-2.5 rounded-xl border leading-relaxed"></div>
+        </div>
+
+        <label class="flex items-center gap-2 pt-0.5 cursor-pointer">
           <input type="checkbox" id="inputPdfSertakanProker" checked class="w-4 h-4 accent-blue-700 rounded" />
-          <span class="text-xs font-bold text-slate-700">Sertakan Realisasi Anggaran Proker dalam pengeluaran PDF</span>
+          <span class="text-xs font-bold text-slate-700">Sertakan Realisasi Proker Non-Sarpras dalam pengeluaran laporan</span>
         </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" id="inputPdfSimpanGdoc" checked class="w-4 h-4 accent-sky-600 rounded" />
+          <span class="text-xs font-bold text-slate-700">Simpan juga salinan Google Docs (Editable) di subfolder <em>Editable GDoc</em></span>
+        </label>
+
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
           <button type="button" onclick="closeModal('modalPejabatKeuangan')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
           <button type="submit" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold">Simpan Pengaturan</button>
@@ -2474,12 +2516,12 @@
     </div>
   </div>
 
-  <!-- Modal Hasil Cetak PDF Laporan Kas Berhasil -->
+  <!-- Modal Hasil Cetak PDF & Google Docs Laporan Kas Berhasil -->
   <div id="modalKeuanganPdfReady" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-sky-200 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 class="text-lg font-extrabold text-blue-950">✅ PDF Laporan Kas Tersimpan</h3>
+          <h3 class="text-lg font-extrabold text-blue-950">✅ Laporan Kas Sinkron &amp; Tersimpan</h3>
           <p id="keuPdfModalSub" class="text-xs text-slate-600 mt-1"></p>
         </div>
         <button type="button" onclick="closeModal('modalKeuanganPdfReady')" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">&times;</button>
@@ -2491,8 +2533,11 @@
         <a id="btnOpenKeuPdfDrive" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-sm font-bold flex items-center justify-center gap-2 shadow transition">
           📄 Buka File PDF (Folder Arsip Keuangan)
         </a>
+        <a id="btnOpenKeuGdocDrive" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold items-center justify-center gap-2 transition">
+          📝 Buka Salinan Google Docs (Editable)
+        </a>
         <a id="btnShareKeuWa" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
-          💬 Bagikan Ringkasan &amp; Link PDF ke WhatsApp
+          💬 Bagikan Ringkasan &amp; Link ke WhatsApp
         </a>
         <button type="button" onclick="closeModal('modalKeuanganPdfReady')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
           Tutup
@@ -5650,110 +5695,290 @@
       renderArsipKeuanganTable(activeYear);
     }
 
-    // ==================== CETAK PDF LAPORAN KAS KE FOLDER ARSIP KEUANGAN ====================
-    function openPejabatKeuanganModal() {
-      const ketuaDefault = (state.pengurus || []).find(p => String(p.Dapukan || "").toLowerCase() === "ketua");
-      const bendaharaDefault = (state.pengurus || []).find(p => String(p.Dapukan || "").toLowerCase() === "bendahara");
+    // ==================== CETAK PDF & GDOC LAPORAN KAS (SINKRON TEMPLATE GOOGLE DOCS v5.2) ====================
+    const DEFAULT_TEMPLATE_GDOC_KEUANGAN_URL =
+      "https://docs.google.com/document/d/1csceunoRtiQgGctIbaID415ATL3Ssl16_Qv7wVXmJUk/edit?tab=t.0";
 
-      const savedKetua = localStorage.getItem("ppg_pdf_nama_ketua") || "";
-      const savedBendahara = localStorage.getItem("ppg_pdf_nama_bendahara") || "";
-      const savedSertakanProker = localStorage.getItem("ppg_pdf_sertakan_proker");
+    function getKeuanganPdfSettings() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("ppg_keu_pdf_settings") || "null");
+        if (saved && typeof saved === "object") {
+          return {
+            namaKetua: String(saved.namaKetua ?? localStorage.getItem("ppg_pdf_nama_ketua") ?? "").trim(),
+            namaBendahara: String(saved.namaBendahara ?? localStorage.getItem("ppg_pdf_nama_bendahara") ?? "").trim(),
+            sertakanProker:
+              saved.sertakanProker !== undefined
+                ? saved.sertakanProker !== false
+                : localStorage.getItem("ppg_pdf_sertakan_proker") !== "false",
+            simpanGdoc: saved.simpanGdoc !== false,
+            templateUrl: String(saved.templateUrl || DEFAULT_TEMPLATE_GDOC_KEUANGAN_URL).trim()
+          };
+        }
+      } catch (e) {}
+      return {
+        namaKetua: (localStorage.getItem("ppg_pdf_nama_ketua") || "").trim(),
+        namaBendahara: (localStorage.getItem("ppg_pdf_nama_bendahara") || "").trim(),
+        sertakanProker: localStorage.getItem("ppg_pdf_sertakan_proker") !== "false",
+        simpanGdoc: true,
+        templateUrl: DEFAULT_TEMPLATE_GDOC_KEUANGAN_URL
+      };
+    }
+
+    function saveKeuanganPdfSettingsLocal(settings) {
+      localStorage.setItem("ppg_keu_pdf_settings", JSON.stringify(settings));
+      localStorage.setItem("ppg_pdf_nama_ketua", settings.namaKetua || "");
+      localStorage.setItem("ppg_pdf_nama_bendahara", settings.namaBendahara || "");
+      localStorage.setItem("ppg_pdf_sertakan_proker", String(settings.sertakanProker !== false));
+    }
+
+    function findDefaultPejabatKeuangan(roleType) {
+      const list = state.pengurus || [];
+      if (roleType === "ketua") {
+        const exact = list.find(p => String(p.Dapukan || "").trim().toLowerCase() === "ketua");
+        if (exact) return exact;
+        return list.find(p => {
+          const d = String(p.Dapukan || "").trim().toLowerCase();
+          return d.includes("ketua") && !d.includes("wakil");
+        }) || null;
+      }
+      if (roleType === "bendahara") {
+        const exact1 = list.find(p => String(p.Dapukan || "").trim().toLowerCase() === "bendahara 1");
+        if (exact1) return exact1;
+        const exact = list.find(p => String(p.Dapukan || "").trim().toLowerCase() === "bendahara");
+        if (exact) return exact;
+        return list.find(p => String(p.Dapukan || "").trim().toLowerCase().includes("bendahara")) || null;
+      }
+      return null;
+    }
+
+    function openPejabatKeuanganModal() {
+      const cfg = getKeuanganPdfSettings();
+      const ketuaDefault = findDefaultPejabatKeuangan("ketua");
+      const bendaharaDefault = findDefaultPejabatKeuangan("bendahara");
 
       const inputKetua = document.getElementById("inputPdfNamaKetua");
       const inputBendahara = document.getElementById("inputPdfNamaBendahara");
-      inputKetua.value = savedKetua;
-      inputBendahara.value = savedBendahara;
-      if (ketuaDefault) inputKetua.placeholder = `Default: ${ketuaDefault.Nama_Pengurus}`;
-      if (bendaharaDefault) inputBendahara.placeholder = `Default: ${bendaharaDefault.Nama_Pengurus}`;
+      const inputTemplate = document.getElementById("inputPdfTemplateGdoc");
+      const chkProker = document.getElementById("inputPdfSertakanProker");
+      const chkGdoc = document.getElementById("inputPdfSimpanGdoc");
+      const linkTemplate = document.getElementById("linkOpenTemplateGdoc");
+      const testBox = document.getElementById("templateGdocTestResult");
 
-      document.getElementById("inputPdfSertakanProker").checked = savedSertakanProker !== "false";
+      if (inputKetua) {
+        inputKetua.value = cfg.namaKetua;
+        inputKetua.placeholder = ketuaDefault
+          ? `Default: ${ketuaDefault.Nama_Pengurus}`
+          : "Otomatis dari Data Pengurus (Ketua)";
+      }
+      if (inputBendahara) {
+        inputBendahara.value = cfg.namaBendahara;
+        inputBendahara.placeholder = bendaharaDefault
+          ? `Default: ${bendaharaDefault.Nama_Pengurus}`
+          : "Otomatis dari Data Pengurus (Bendahara 1 / Bendahara)";
+      }
+      if (inputTemplate) inputTemplate.value = cfg.templateUrl || DEFAULT_TEMPLATE_GDOC_KEUANGAN_URL;
+      if (chkProker) chkProker.checked = cfg.sertakanProker !== false;
+      if (chkGdoc) chkGdoc.checked = cfg.simpanGdoc !== false;
+      if (linkTemplate) linkTemplate.href = cfg.templateUrl || DEFAULT_TEMPLATE_GDOC_KEUANGAN_URL;
+      if (testBox) {
+        testBox.classList.add("hidden");
+        testBox.textContent = "";
+      }
+
       document.getElementById("modalPejabatKeuangan").classList.remove("hidden");
+    }
+
+    function resetTemplateKeuanganUrl() {
+      const inputTemplate = document.getElementById("inputPdfTemplateGdoc");
+      const linkTemplate = document.getElementById("linkOpenTemplateGdoc");
+      if (inputTemplate) inputTemplate.value = DEFAULT_TEMPLATE_GDOC_KEUANGAN_URL;
+      if (linkTemplate) linkTemplate.href = DEFAULT_TEMPLATE_GDOC_KEUANGAN_URL;
+      showToast("URL Template dikembalikan ke template LAPORAN KAS bawaan.");
     }
 
     function savePejabatKeuangan(e) {
       e.preventDefault();
-      const namaKetua = document.getElementById("inputPdfNamaKetua").value.trim();
-      const namaBendahara = document.getElementById("inputPdfNamaBendahara").value.trim();
-      const sertakanProker = document.getElementById("inputPdfSertakanProker").checked;
+      const templateUrl =
+        (document.getElementById("inputPdfTemplateGdoc")?.value || "").trim() ||
+        DEFAULT_TEMPLATE_GDOC_KEUANGAN_URL;
 
-      localStorage.setItem("ppg_pdf_nama_ketua", namaKetua);
-      localStorage.setItem("ppg_pdf_nama_bendahara", namaBendahara);
-      localStorage.setItem("ppg_pdf_sertakan_proker", String(sertakanProker));
+      const settings = {
+        namaKetua: (document.getElementById("inputPdfNamaKetua")?.value || "").trim(),
+        namaBendahara: (document.getElementById("inputPdfNamaBendahara")?.value || "").trim(),
+        sertakanProker: Boolean(document.getElementById("inputPdfSertakanProker")?.checked),
+        simpanGdoc: Boolean(document.getElementById("inputPdfSimpanGdoc")?.checked),
+        templateUrl
+      };
+
+      saveKeuanganPdfSettingsLocal(settings);
+      const linkTemplate = document.getElementById("linkOpenTemplateGdoc");
+      if (linkTemplate) linkTemplate.href = templateUrl;
 
       closeModal("modalPejabatKeuangan");
-      showToast("Pengaturan pejabat & format cetak PDF Laporan Kas disimpan!");
+      showToast("Pengaturan TTD & Template Google Docs Laporan Kas disimpan!");
+    }
+
+    async function testTemplateKeuanganGdoc() {
+      if (!state.gasUrl) {
+        showToast("URL Google Apps Script belum terhubung.", true);
+        return;
+      }
+      const btn = document.getElementById("btnTestTemplateGdoc");
+      const testBox = document.getElementById("templateGdocTestResult");
+      const templateUrl =
+        (document.getElementById("inputPdfTemplateGdoc")?.value || "").trim() ||
+        DEFAULT_TEMPLATE_GDOC_KEUANGAN_URL;
+
+      if (!btn || !testBox) return;
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Memeriksa...";
+      testBox.classList.add("hidden");
+
+      try {
+        const res = await apiPost("testTemplateKeuangan", {
+          data: { templateUrl }
+        });
+
+        testBox.classList.remove("hidden");
+        if (res && res.status === "success" && res.template) {
+          const tpl = res.template;
+          const allOk = !tpl.missing || tpl.missing.length === 0;
+          testBox.className = `text-[11px] p-2.5 rounded-xl border leading-relaxed ${
+            allOk
+              ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+              : "bg-amber-50 border-amber-200 text-amber-900"
+          }`;
+          testBox.innerHTML =
+            `<strong>${allOk ? "✅ Sinkron!" : "⚠️ Sebagian placeholder kurang"}</strong> — ` +
+            `Dokumen: <em>${escapeHtml(tpl.title || "-")}</em> (${tpl.foundCount}/${tpl.expectedCount} tag cocok).` +
+            (!allOk
+              ? `<br/>Belum ada: <span class="font-mono">${escapeHtml(tpl.missing.join(", "))}</span>`
+              : "");
+        } else {
+          testBox.className = "text-[11px] p-2.5 rounded-xl border leading-relaxed bg-rose-50 border-rose-200 text-rose-800";
+          testBox.textContent =
+            (res && res.message) ||
+            (res && res.status === "offline"
+              ? "Tidak dapat menjangkau server Apps Script (mode offline)."
+              : "Gagal terhubung ke Template Google Docs.");
+        }
+      } catch (err) {
+        testBox.classList.remove("hidden");
+        testBox.className = "text-[11px] p-2.5 rounded-xl border leading-relaxed bg-rose-50 border-rose-200 text-rose-800";
+        testBox.textContent = "Terjadi kendala koneksi: " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
     }
 
     async function cetakLaporanKeuanganPdf() {
-      if (state.role !== "Admin") return;
+      if (state.role !== "Admin") {
+        showToast("Hanya Role Admin yang dapat mencetak Laporan Kas.", true);
+        return;
+      }
       if (!state.gasUrl) {
         showToast("URL Google Apps Script belum terhubung.", true);
         return;
       }
 
-      const bulanNama = document.getElementById("filterBulanCetakKeuangan").value || BULAN_OPTIONS[new Date().getMonth()];
-      const tahunVal = Number(document.getElementById("filterTahunKeuangan").value) || state.selectedYear;
-      const namaKetua = localStorage.getItem("ppg_pdf_nama_ketua") || "";
-      const namaBendahara = localStorage.getItem("ppg_pdf_nama_bendahara") || "";
-      const sertakanProker = localStorage.getItem("ppg_pdf_sertakan_proker") !== "false";
+      const bulanNama =
+        document.getElementById("filterBulanCetakKeuangan")?.value ||
+        BULAN_OPTIONS[new Date().getMonth()];
+      const tahunVal =
+        Number(document.getElementById("filterTahunKeuangan")?.value) ||
+        Number(state.selectedYear || CURRENT_YEAR);
+      const cfg = getKeuanganPdfSettings();
 
       const btn = document.getElementById("btnCetakKeuanganPdf");
-      const origHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = "⏳ Mencetak PDF ke Drive...";
+      const origHtml = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = "⏳ Menyinkronkan Template GDoc...";
+      }
 
-      const res = await apiPost("cetakLaporanKeuangan", {
-        data: {
-          bulan: bulanNama,
-          tahun: tahunVal,
-          namaKetua,
-          namaBendahara,
-          sertakanProker
+      try {
+        const res = await apiPost("cetakLaporanKeuangan", {
+          data: {
+            bulan: bulanNama,
+            tahun: tahunVal,
+            namaKetua: cfg.namaKetua,
+            namaBendahara: cfg.namaBendahara,
+            sertakanProker: cfg.sertakanProker,
+            simpanGdoc: cfg.simpanGdoc,
+            templateUrl: cfg.templateUrl || DEFAULT_TEMPLATE_GDOC_KEUANGAN_URL
+          }
+        });
+
+        if (!res || res.status !== "success") {
+          if (res && res.status === "offline") {
+            showToast("Mode offline: tidak dapat mengakses Template Google Docs.", true);
+          }
+          return;
         }
-      });
 
-      btn.disabled = false;
-      btn.innerHTML = origHtml;
+        if (res.arsip && res.arsip.ID_Arsip) {
+          const idx = (state.arsipKeuangan || []).findIndex(
+            a => String(a.ID_Arsip) === String(res.arsip.ID_Arsip)
+          );
+          if (idx > -1) state.arsipKeuangan[idx] = res.arsip;
+          else state.arsipKeuangan.unshift(res.arsip);
+          saveToLocalCache();
+          renderArsipKeuanganTable(state.selectedYear);
+        }
 
-      if (!res || res.status !== "success") {
-        return;
+        const r = res.ringkasan || {};
+        document.getElementById("keuPdfModalSub").textContent =
+          `Laporan Kas "${res.fileName || "Laporan Kas"}" tersinkron dari Template Google Docs dan tersimpan di folder "${res.folderName || "Arsip Keuangan"}".`;
+
+        document.getElementById("keuPdfSummaryBox").innerHTML = `
+          <div class="flex justify-between gap-2"><span class="text-slate-600">Periode Laporan:</span><strong class="text-blue-950">${escapeHtml(r.bulan || bulanNama)} ${escapeHtml(r.tahun || tahunVal)}</strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-600">Saldo Awal:</span><strong class="text-indigo-700">${formatRupiah(r.saldoAwal || 0)}</strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-600">Total Penerimaan (${r.jumlahPenerimaan || 0} item):</span><strong class="text-emerald-700">${formatRupiah(r.totalPemasukan || 0)}</strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-600">Total Pengeluaran (${r.jumlahPengeluaran || 0} item):</span><strong class="text-rose-700">${formatRupiah(r.totalPengeluaran || 0)}</strong></div>
+          <div class="flex justify-between gap-2 pt-1.5 border-t border-sky-200"><span class="font-bold text-blue-950">Saldo Akhir:</span><strong class="text-blue-900 text-sm">${formatRupiah(r.saldoAkhir || 0)}</strong></div>
+          <div class="flex justify-between gap-2 text-[11px] text-slate-500 pt-1"><span>TTD: ${escapeHtml(r.namaKetua || "-")} &amp; ${escapeHtml(r.namaBendahara || "-")}</span></div>
+        `;
+
+        const pdfUrl = res.pdfUrl || "#";
+        const gdocUrl = res.gdocUrl || "";
+        document.getElementById("btnOpenKeuPdfDrive").href = pdfUrl;
+
+        const btnGdoc = document.getElementById("btnOpenKeuGdocDrive");
+        if (btnGdoc) {
+          if (gdocUrl) {
+            btnGdoc.href = gdocUrl;
+            btnGdoc.classList.remove("hidden");
+            btnGdoc.classList.add("flex");
+          } else {
+            btnGdoc.classList.add("hidden");
+            btnGdoc.classList.remove("flex");
+          }
+        }
+
+        const waMsg =
+          `*LAPORAN KAS PPG GORONTALO*\n` +
+          `📅 Periode: *${String(r.bulan || bulanNama).toUpperCase()} ${r.tahun || tahunVal}*\n\n` +
+          `• Saldo Awal: ${formatRupiah(r.saldoAwal || 0)}\n` +
+          `• Total Penerimaan: ${formatRupiah(r.totalPemasukan || 0)}\n` +
+          `• Total Pengeluaran: ${formatRupiah(r.totalPengeluaran || 0)}\n` +
+          `• *Saldo Akhir: ${formatRupiah(r.saldoAkhir || 0)}*\n\n` +
+          `📄 *Dokumen PDF Resmi (Arsip Keuangan):*\n${pdfUrl}` +
+          (gdocUrl ? `\n\n📝 *Google Docs (Editable):*\n${gdocUrl}` : "");
+
+        document.getElementById("btnShareKeuWa").href =
+          `https://api.whatsapp.com/send?text=${encodeURIComponent(waMsg)}`;
+        document.getElementById("modalKeuanganPdfReady").classList.remove("hidden");
+        showToast("Laporan Kas berhasil disinkronkan dengan Template GDoc & disimpan!");
+      } catch (err) {
+        showToast("Gagal mencetak laporan keuangan: " + err.message, true);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
       }
-
-      if (res.arsip) {
-        const idx = state.arsipKeuangan.findIndex(a => String(a.ID_Arsip) === String(res.arsip.ID_Arsip));
-        if (idx > -1) state.arsipKeuangan[idx] = res.arsip;
-        else state.arsipKeuangan.unshift(res.arsip);
-        saveToLocalCache();
-        renderArsipKeuanganTable(state.selectedYear);
-      }
-
-      const r = res.ringkasan || {};
-      document.getElementById("keuPdfModalSub").textContent =
-        `File "${res.fileName || "Laporan Kas"}" tersimpan di folder Google Drive "${res.folderName || "Arsip Keuangan"}".`;
-
-      document.getElementById("keuPdfSummaryBox").innerHTML = `
-        <div class="flex justify-between"><span class="text-slate-600">Periode Laporan:</span><strong class="text-blue-950">${escapeHtml(r.bulan || bulanNama)} ${r.tahun || tahunVal}</strong></div>
-        <div class="flex justify-between"><span class="text-slate-600">Saldo Awal:</span><strong class="text-indigo-700">${formatRupiah(r.saldoAwal || 0)}</strong></div>
-        <div class="flex justify-between"><span class="text-slate-600">Total Penerimaan (${r.jumlahPenerimaan || 0} item):</span><strong class="text-emerald-700">${formatRupiah(r.totalPemasukan || 0)}</strong></div>
-        <div class="flex justify-between"><span class="text-slate-600">Total Pengeluaran (${r.jumlahPengeluaran || 0} item):</span><strong class="text-rose-700">${formatRupiah(r.totalPengeluaran || 0)}</strong></div>
-        <div class="flex justify-between pt-1.5 border-t border-sky-200"><span class="font-bold text-blue-950">Saldo Akhir:</span><strong class="text-blue-900 text-sm">${formatRupiah(r.saldoAkhir || 0)}</strong></div>
-      `;
-
-      const pdfUrl = res.pdfUrl || "#";
-      document.getElementById("btnOpenKeuPdfDrive").href = pdfUrl;
-
-      const waMsg =
-        `*LAPORAN KAS PPG GORONTALO*\n` +
-        `📅 Periode: *${String(r.bulan || bulanNama).toUpperCase()} ${r.tahun || tahunVal}*\n\n` +
-        `• Saldo Awal: ${formatRupiah(r.saldoAwal || 0)}\n` +
-        `• Total Penerimaan: ${formatRupiah(r.totalPemasukan || 0)}\n` +
-        `• Total Pengeluaran: ${formatRupiah(r.totalPengeluaran || 0)}\n` +
-        `• *Saldo Akhir: ${formatRupiah(r.saldoAkhir || 0)}*\n\n` +
-        `📄 *Dokumen PDF Resmi (Arsip Keuangan):*\n${pdfUrl}`;
-
-      document.getElementById("btnShareKeuWa").href = `https://api.whatsapp.com/send?text=${encodeURIComponent(waMsg)}`;
-      document.getElementById("modalKeuanganPdfReady").classList.remove("hidden");
-      showToast("PDF Laporan Kas berhasil dicetak ke folder Arsip Keuangan!");
     }
 
     function renderArsipKeuanganTable(activeYear) {
@@ -5762,36 +5987,38 @@
       if (!tbody) return;
 
       const isAdmin = state.role === "Admin";
-      const list = (state.arsipKeuangan || []).filter(a => Number(a.Tahun) === Number(activeYear));
+      const list = (state.arsipKeuangan || []).filter(
+        a => toSafeNumber(a.Tahun) === toSafeNumber(activeYear)
+      );
       if (badgeEl) badgeEl.textContent = `${list.length} file PDF`;
 
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="${isAdmin ? 8 : 7}" class="p-6 text-center text-slate-400">Belum ada arsip PDF Laporan Kas yang dicetak untuk tahun ${activeYear}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${isAdmin ? 8 : 7}" class="p-6 text-center text-slate-400">Belum ada arsip laporan kas yang dicetak untuk tahun ${activeYear}.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = list
         .map(a => {
           const hasPdf = a.Link_PDF && a.Link_PDF !== "#";
+          const hasGdoc = a.Link_GDoc && a.Link_GDoc !== "#";
           return `
             <tr class="hover:bg-sky-50/60">
-              <td class="px-4 py-3 font-extrabold text-blue-950">${escapeHtml(a.Bulan)} ${escapeHtml(a.Tahun)}</td>
+              <td class="px-4 py-3 font-extrabold text-blue-950 whitespace-nowrap">${escapeHtml(a.Bulan)} ${escapeHtml(a.Tahun)}</td>
               <td class="px-4 py-3 text-right text-xs font-semibold text-indigo-700">${formatRupiah(a.Saldo_Awal)}</td>
               <td class="px-4 py-3 text-right text-xs font-bold text-emerald-700">${formatRupiah(a.Total_Pemasukan)}</td>
               <td class="px-4 py-3 text-right text-xs font-bold text-rose-700">${formatRupiah(a.Total_Pengeluaran)}</td>
               <td class="px-4 py-3 text-right font-extrabold text-blue-900">${formatRupiah(a.Saldo_Akhir)}</td>
-              <td class="px-4 py-3 text-xs text-slate-500">${escapeHtml(a.Tanggal_Cetak || "-")}</td>
+              <td class="px-4 py-3 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(a.Tanggal_Cetak || "-")}</td>
               <td class="px-4 py-3 text-center whitespace-nowrap">
-                ${
-                  hasPdf
-                    ? `<a href="${escapeHtml(a.Link_PDF)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-blue-100 text-blue-900 hover:bg-blue-200 text-xs font-bold">📄 Buka PDF</a>`
-                    : `<span class="text-xs text-slate-400">-</span>`
-                }
+                <div class="inline-flex items-center gap-1.5">
+                  ${hasPdf ? `<a href="${escapeHtml(a.Link_PDF)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-blue-100 text-blue-900 hover:bg-blue-200 text-xs font-bold">📄 PDF</a>` : `<span class="text-xs text-slate-400">-</span>`}
+                  ${hasGdoc ? `<a href="${escapeHtml(a.Link_GDoc)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-sky-100 text-sky-800 hover:bg-sky-200 text-xs font-bold">📝 GDoc</a>` : ""}
+                </div>
               </td>
               ${
                 isAdmin
                   ? `<td class="px-4 py-3 text-center whitespace-nowrap">
-                      <button type="button" onclick="deleteArsipKeuangan('${a.ID_Arsip}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-bold">Hapus</button>
+                      <button type="button" onclick="deleteArsipKeuangan('${escapeHtml(a.ID_Arsip)}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-bold">Hapus</button>
                     </td>`
                   : ""
               }
@@ -5802,10 +6029,13 @@
     }
 
     async function deleteArsipKeuangan(id) {
-      if (!confirm("Hapus catatan arsip PDF ini dari daftar?")) return;
-      state.arsipKeuangan = state.arsipKeuangan.filter(a => String(a.ID_Arsip) !== String(id));
+      if (!confirm("Hapus catatan arsip laporan kas ini dari daftar?")) return;
+      state.arsipKeuangan = (state.arsipKeuangan || []).filter(
+        a => String(a.ID_Arsip) !== String(id)
+      );
+      saveToLocalCache();
       renderArsipKeuanganTable(state.selectedYear);
-      showToast("Catatan arsip PDF dihapus.");
+      showToast("Catatan arsip laporan kas dihapus.");
       await apiPost("deleteArsipKeuangan", { id });
     }
 
