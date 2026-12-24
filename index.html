@@ -458,10 +458,14 @@
 
               <input type="hidden" id="musyawarahId" />
 
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
                 <div>
                   <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tanggal Musyawarah</label>
                   <input type="date" id="musyawarahTanggal" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50/40 text-sm focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tempat Musyawarah</label>
+                  <input type="text" id="musyawarahTempat" placeholder="Contoh: Masjid / Aula PPG / Rumah Ketua" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50/40 text-sm focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none" />
                 </div>
                 <div class="md:col-span-2">
                   <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Judul / Agenda Musyawarah</label>
@@ -544,6 +548,7 @@
                   <thead class="bg-sky-600 text-white text-xs uppercase">
                     <tr>
                       <th class="px-4 py-3">Tanggal</th>
+                      <th class="px-4 py-3">Tempat</th>
                       <th class="px-4 py-3">Agenda Musyawarah</th>
                       <th class="px-4 py-3">Ringkasan Hasil</th>
                       <th class="px-4 py-3 text-center">Dokumen PDF</th>
@@ -4553,6 +4558,7 @@
       document.getElementById("formMusyawarahTitle").textContent = "Input Absensi & Notulensi Musyawarah";
       document.getElementById("musyawarahId").value = "";
       document.getElementById("musyawarahTanggal").valueAsDate = new Date();
+      document.getElementById("musyawarahTempat").value = "";
       document.getElementById("musyawarahAgenda").value = "";
       document.getElementById("hasilPembahasan").value = "";
       document.querySelectorAll("#laporanBidangContainer textarea").forEach(ta => (ta.value = ""));
@@ -4574,6 +4580,7 @@
 
     function buildMusyawarahPayloadFromForm() {
       const tanggal = document.getElementById("musyawarahTanggal").value;
+      const tempat = document.getElementById("musyawarahTempat").value.trim() || "-";
       const agenda = document.getElementById("musyawarahAgenda").value.trim() || "Musyawarah Rutin PPG";
       const hasilPembahasan = document.getElementById("hasilPembahasan").value.trim();
       const idMusy = document.getElementById("musyawarahId").value || "MUSY-" + Date.now();
@@ -4606,6 +4613,7 @@
       return {
         ID_Musyawarah: idMusy,
         Tanggal: tanggal,
+        Tempat: tempat,
         Agenda: agenda,
         absensiList,
         laporanBidang,
@@ -4641,6 +4649,7 @@
       return {
         ID_Musyawarah: notul.ID_Musyawarah,
         Tanggal: notul.Tanggal || "",
+        Tempat: notul.Tempat || "-",
         Agenda: notul.Agenda || "Musyawarah PPG",
         absensiList,
         laporanBidang,
@@ -4736,6 +4745,7 @@
       const notulRecord = {
         ID_Musyawarah: idMusy,
         Tanggal: payload.Tanggal,
+        Tempat: payload.Tempat || "-",
         Agenda: payload.Agenda,
         Laporan_Bidang_JSON: JSON.stringify(payload.laporanBidang || {}),
         Hasil_Pembahasan: payload.Hasil_Pembahasan,
@@ -4766,12 +4776,12 @@
       const tidakHadir = absList.filter(a => String(a.Status || "").trim() !== "Hadir");
 
       let text = `*LAPORAN HASIL MUSYAWARAH PPG*\n`;
-      text += `📅 Tanggal: *${data.Tanggal || "-"}*\n`;
-      text += `📌 Agenda: *${data.Agenda || "Musyawarah PPG"}*\n\n`;
+      text += `📅 Tanggal : *${data.Tanggal || "-"}*\n`;
+      text += `📍 Tempat  : *${data.Tempat || "-"}*\n`;
+      text += `📌 Agenda  : *${data.Agenda || "Musyawarah PPG"}*\n\n`;
 
       text += `*1. REKAP KEHADIRAN MUSYAWARAH*\n`;
       text += `📊 Persentase Kehadiran: *${stats.persenLabel}* (${stats.hadir}/${stats.total} pengurus)\n`;
-      text += `✅ Hadir : *${stats.hadir}* orang\n`;
       text += `📝 Izin  : *${stats.izin}* orang\n`;
       text += `🤒 Sakit : *${stats.sakit}* orang\n`;
       text += `❌ Alpa  : *${stats.alpa}* orang\n`;
@@ -4888,8 +4898,9 @@
         <html><head><meta charset="UTF-8"><title>Notulensi & Absensi Musyawarah PPG - ${escapeHtml(data.Tanggal)}</title>
         <style>
           body{font-family:Arial,sans-serif;padding:24px;color:#0f172a;font-size:12px}
-          h1{color:#1e3a8a;font-size:18px;text-align:center;margin:0 0 4px 0}
-          .sub{text-align:center;color:#334155;font-size:11.5px;border-bottom:2px solid #0284c7;padding-bottom:8px;margin-bottom:14px}
+          h1{color:#1e3a8a;font-size:18px;text-align:center;margin:0 0 8px 0}
+          .meta-table{width:100%;border-collapse:collapse;margin-bottom:14px;border-top:2px solid #0284c7;border-bottom:2px solid #0284c7}
+          .meta-table td{border:none;padding:4px 6px;font-size:11.5px}
           h2{color:#0369a1;font-size:13.5px;margin:18px 0 6px 0;border-left:4px solid #0284c7;padding-left:8px}
           table{width:100%;border-collapse:collapse;margin:8px 0 12px 0}
           th,td{border:1px solid #94a3b8;padding:6px 8px;font-size:11.5px;text-align:left}
@@ -4904,11 +4915,16 @@
         </style>
         </head><body>
           <h1>NOTULENSI &amp; ABSENSI MUSYAWARAH PPG</h1>
-          <div class="sub">
-            Tanggal: <b>${escapeHtml(data.Tanggal || "-")}</b> &nbsp;|&nbsp;
-            Agenda: <b>${escapeHtml(data.Agenda || "Musyawarah PPG")}</b> &nbsp;|&nbsp;
-            Dicetak: ${escapeHtml(waktuCetak)}
-          </div>
+          <table class="meta-table">
+            <tr>
+              <td style="width:15%"><b>Tanggal</b></td><td style="width:35%">: ${escapeHtml(data.Tanggal || "-")}</td>
+              <td style="width:15%"><b>Tempat</b></td><td style="width:35%">: ${escapeHtml(data.Tempat || "-")}</td>
+            </tr>
+            <tr>
+              <td><b>Agenda</b></td><td>: ${escapeHtml(data.Agenda || "Musyawarah PPG")}</td>
+              <td><b>Dicetak</b></td><td>: ${escapeHtml(waktuCetak)}</td>
+            </tr>
+          </table>
 
           <table class="kpi"><tr>
             <td><div class="lbl">Persentase Kehadiran</div><div class="val" style="color:#0369a1">${escapeHtml(stats.persenLabel)} (${stats.hadir}/${stats.total})</div></td>
@@ -4965,7 +4981,7 @@
       const isAdmin = state.role === "Admin";
 
       if (!state.notulensi.length) {
-        tbody.innerHTML = `<tr><td colspan="${isAdmin ? 5 : 4}" class="p-6 text-center text-slate-400">Belum ada arsip musyawarah tersimpan.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${isAdmin ? 6 : 5}" class="p-6 text-center text-slate-400">Belum ada arsip musyawarah tersimpan.</td></tr>`;
         return;
       }
 
@@ -4975,6 +4991,7 @@
           return `
             <tr class="hover:bg-sky-50/70">
               <td class="px-4 py-3 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(n.Tanggal)}</td>
+              <td class="px-4 py-3 text-xs font-semibold text-slate-700">${escapeHtml(n.Tempat || "-")}</td>
               <td class="px-4 py-3 font-bold text-blue-950">${escapeHtml(n.Agenda)}</td>
               <td class="px-4 py-3 text-xs text-slate-600 max-w-md truncate">${escapeHtml(n.Hasil_Pembahasan || "-")}</td>
               <td class="px-4 py-3 text-center whitespace-nowrap space-x-1">
@@ -5218,6 +5235,7 @@
       document.getElementById("formMusyawarahTitle").textContent = "Edit Arsip Musyawarah";
       document.getElementById("musyawarahId").value = notul.ID_Musyawarah;
       document.getElementById("musyawarahTanggal").value = notul.Tanggal;
+      document.getElementById("musyawarahTempat").value = notul.Tempat || "";
       document.getElementById("musyawarahAgenda").value = notul.Agenda;
       document.getElementById("hasilPembahasan").value = notul.Hasil_Pembahasan || "";
 
