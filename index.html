@@ -5939,6 +5939,8 @@
       showToast("Pengaturan pejabat & format cetak PDF Laporan Kas disimpan!");
     }
 
+    const TEMPLATE_KEUANGAN_DOC_ID = "1csceunoRtiQgGctIbaID415ATL3Ssl16_Qv7wVXmJUk";
+
     async function cetakLaporanKeuanganPdf() {
       if (state.role !== "Admin") return;
       if (!state.gasUrl) {
@@ -5955,7 +5957,7 @@
       const btn = document.getElementById("btnCetakKeuanganPdf");
       const origHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = "⏳ Mencetak PDF ke Drive...";
+      btn.innerHTML = "⏳ Mengisi Template Docs & Mencetak PDF...";
 
       const res = await apiPost("cetakLaporanKeuangan", {
         data: {
@@ -5963,7 +5965,8 @@
           tahun: tahunVal,
           namaKetua,
           namaBendahara,
-          sertakanProker
+          sertakanProker,
+          templateDocId: TEMPLATE_KEUANGAN_DOC_ID
         }
       });
 
@@ -5983,11 +5986,16 @@
       }
 
       const r = res.ringkasan || {};
-      document.getElementById("keuPdfModalSub").textContent =
-        `File "${res.fileName || "Laporan Kas"}" tersimpan di folder Google Drive "${res.folderName || "Arsip Keuangan"}".`;
+      const subEl = document.getElementById("keuPdfModalSub");
+      if (subEl) {
+        subEl.innerHTML = res.usedTemplate
+          ? `File <b>"${escapeHtml(res.fileName || "Laporan Kas")}"</b> berhasil dibuat dari <b>Template Google Docs Resmi</b> dan disimpan di folder Google Drive <b>"${escapeHtml(res.folderName || "Arsip Keuangan")}"</b>.`
+          : `File <b>"${escapeHtml(res.fileName || "Laporan Kas")}"</b> disimpan di folder <b>"${escapeHtml(res.folderName || "Arsip Keuangan")}"</b> (mode cadangan HTML karena akses Template Docs perlu otorisasi: <span class="text-rose-600">${escapeHtml(res.templateError || "")}</span>).`;
+      }
 
       document.getElementById("keuPdfSummaryBox").innerHTML = `
         <div class="flex justify-between"><span class="text-slate-600">Periode Laporan:</span><strong class="text-blue-950">${escapeHtml(r.bulan || bulanNama)} ${r.tahun || tahunVal}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-600">Sumber Format:</span><strong class="${res.usedTemplate ? "text-emerald-700" : "text-amber-700"}">${res.usedTemplate ? "Template Google Docs Resmi" : "Fallback Tabel Kas"}</strong></div>
         <div class="flex justify-between"><span class="text-slate-600">Saldo Awal:</span><strong class="text-indigo-700">${formatRupiah(r.saldoAwal || 0)}</strong></div>
         <div class="flex justify-between"><span class="text-slate-600">Total Penerimaan (${r.jumlahPenerimaan || 0} item):</span><strong class="text-emerald-700">${formatRupiah(r.totalPemasukan || 0)}</strong></div>
         <div class="flex justify-between"><span class="text-slate-600">Total Pengeluaran (${r.jumlahPengeluaran || 0} item):</span><strong class="text-rose-700">${formatRupiah(r.totalPengeluaran || 0)}</strong></div>
@@ -6008,7 +6016,12 @@
 
       document.getElementById("btnShareKeuWa").href = `https://api.whatsapp.com/send?text=${encodeURIComponent(waMsg)}`;
       document.getElementById("modalKeuanganPdfReady").classList.remove("hidden");
-      showToast("PDF Laporan Kas berhasil dicetak ke folder Arsip Keuangan!");
+      showToast(
+        res.usedTemplate
+          ? "PDF Laporan Kas berhasil dicetak dari Template Google Docs ke folder Arsip Keuangan!"
+          : "PDF tersimpan (mode cadangan). Pastikan izin Google Docs sudah diotorisasi di Apps Script.",
+        !res.usedTemplate
+      );
     }
 
     function renderArsipKeuanganTable(activeYear) {
