@@ -473,8 +473,15 @@
                 </div>
               </div>
 
-              <!-- Rekap Singkat Kehadiran -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+              <!-- Rekap Singkat Kehadiran & Persentase -->
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-center col-span-2 sm:col-span-1">
+                  <div class="text-xs font-bold text-blue-700">% KEHADIRAN</div>
+                  <div id="persenHadirForm" class="text-xl font-extrabold text-blue-900">0%</div>
+                  <div class="w-full h-1.5 bg-blue-200 rounded-full mt-1 overflow-hidden">
+                    <div id="progressHadirForm" class="h-full bg-blue-700 rounded-full transition-all" style="width: 0%"></div>
+                  </div>
+                </div>
                 <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">
                   <div class="text-xs font-bold text-emerald-700">HADIR</div>
                   <div id="countHadir" class="text-xl font-extrabold text-emerald-800">0</div>
@@ -550,6 +557,7 @@
                       <th class="px-4 py-3">Tanggal</th>
                       <th class="px-4 py-3">Tempat</th>
                       <th class="px-4 py-3">Agenda Musyawarah</th>
+                      <th class="px-4 py-3 text-center">Kehadiran (%)</th>
                       <th class="px-4 py-3">Ringkasan Hasil</th>
                       <th class="px-4 py-3 text-center">Dokumen PDF</th>
                       <th class="px-4 py-3 admin-only text-center">Aksi</th>
@@ -683,7 +691,7 @@
                 <button
                   type="button"
                   onclick="openPejabatKeuanganModal()"
-                  title="Atur Nama Ketua, Bendahara & Opsi Proker untuk Cetak PDF"
+                  title="Atur Nama Ketua & Bendahara untuk Cetak PDF Laporan Kas"
                   class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-bold transition"
                 >
                   ⚙️ TTD
@@ -712,7 +720,7 @@
             <div class="glass-card rounded-2xl p-4 border-l-4 border-l-rose-500">
               <div class="text-[11px] font-bold text-slate-500 uppercase">Total Pengeluaran</div>
               <div id="finAnggaranTerpakai" class="text-xl font-extrabold text-rose-700 mt-1">Rp 0</div>
-              <div id="finPersenSerapan" class="text-[10px] text-slate-600 mt-1 leading-snug">Proker: Rp 0 • Umum: Rp 0</div>
+              <div id="finPersenSerapan" class="text-[10px] text-slate-600 mt-1 leading-snug">Murni dari input pengeluaran manual</div>
             </div>
             <div class="glass-card rounded-2xl p-4 border-l-4 border-l-blue-800 bg-gradient-to-br from-white to-sky-50">
               <div class="text-[11px] font-bold text-blue-900 uppercase">Saldo Akhir Kas</div>
@@ -765,7 +773,7 @@
                 <h2 class="text-lg font-extrabold text-blue-950">
                   2. Input &amp; Daftar Pengeluaran — Tahun <span id="labelTahunPengeluaran" class="text-rose-700"></span>
                 </h2>
-                <p class="text-xs text-slate-600 mt-0.5">Catat pengeluaran operasional, konsumsi, ATK, atau belanja lainnya — otomatis mengurangi Saldo Akhir Kas</p>
+                <p class="text-xs text-slate-600 mt-0.5">Diisi manual (Jenis Pengeluaran, Untuk Kegiatan, Penerima Anggaran, Total) — terpisah dari Proker &amp; Role Sarpras</p>
               </div>
               <div class="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-right">
                 <div class="text-[10px] font-bold uppercase text-rose-700">Total Pengeluaran (Input)</div>
@@ -802,18 +810,38 @@
                   />
                 </div>
 
-                <div class="lg:col-span-4">
-                  <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Keterangan Pengeluaran</label>
+                <div class="lg:col-span-2">
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Jenis Pengeluaran</label>
+                  <select
+                    id="inputPengeluaranJenis"
+                    required
+                    class="w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white text-xs font-semibold focus:ring-2 focus:ring-rose-500 outline-none"
+                  >
+                    <option value="">-- Pilih Jenis --</option>
+                    <option value="Konsumsi">Konsumsi</option>
+                    <option value="Transportasi">Transportasi</option>
+                    <option value="ATK &amp; Perlengkapan">ATK &amp; Perlengkapan</option>
+                    <option value="Honor / Insentif">Honor / Insentif</option>
+                    <option value="Sarana &amp; Prasarana">Sarana &amp; Prasarana</option>
+                    <option value="Cetak &amp; Dokumentasi">Cetak &amp; Dokumentasi</option>
+                    <option value="Kegiatan / Acara">Kegiatan / Acara</option>
+                    <option value="Operasional">Operasional</option>
+                    <option value="Lain-lain">Lain-lain</option>
+                  </select>
+                </div>
+
+                <div class="lg:col-span-3">
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Untuk Kegiatan Apa</label>
                   <input
                     type="text"
-                    id="inputPengeluaranKet"
+                    id="inputPengeluaranKegiatan"
                     required
-                    placeholder="Contoh: Konsumsi musyawarah, ATK, cetak banner..."
+                    placeholder="Contoh: Musyawarah Bulanan PPG / Pengajian..."
                     class="w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white text-xs focus:ring-2 focus:ring-rose-500 outline-none"
                   />
                 </div>
 
-                <div class="lg:col-span-3">
+                <div class="lg:col-span-2">
                   <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Penerima Anggaran</label>
                   <input
                     type="text"
@@ -857,7 +885,8 @@
                   <tr>
                     <th class="px-3 py-3 text-center w-12">No</th>
                     <th class="px-4 py-3">Tanggal</th>
-                    <th class="px-4 py-3">Keterangan Pengeluaran</th>
+                    <th class="px-4 py-3">Jenis Pengeluaran</th>
+                    <th class="px-4 py-3">Untuk Kegiatan</th>
                     <th class="px-4 py-3">Penerima Anggaran</th>
                     <th class="px-4 py-3 text-right">Total Anggaran</th>
                     <th class="px-4 py-3 admin-only text-center">Aksi</th>
@@ -877,8 +906,8 @@
                   3. Realisasi &amp; Sisa Anggaran Kegiatan Proker — Tahun <span id="labelTahunKeuanganProker" class="text-sky-700"></span>
                 </h2>
                 <p class="text-xs text-slate-600">
-                  Otomatis sinkron dengan Tab 2 (Program Kerja).
-                  <span class="admin-only font-semibold text-sky-700">Klik tombol "✏️ Isi Terpakai" untuk memasukkan realisasi biaya tiap kegiatan.</span>
+                  Referensi monitoring anggaran Tab 2 (Program Kerja) — <strong>terpisah dan tidak memotong Saldo Kas maupun PDF Laporan Keuangan</strong>.
+                  <span class="admin-only font-semibold text-sky-700">Klik "✏️ Isi Terpakai" untuk mencatat serapan proker.</span>
                 </p>
               </div>
               <div class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-right">
@@ -2475,10 +2504,10 @@
           <label class="block text-xs font-bold text-slate-700 mb-1">Nama Bendahara 1 PPG Gorontalo</label>
           <input type="text" id="inputPdfNamaBendahara" placeholder="Otomatis dari Data Pengurus (Bendahara)" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
         </div>
-        <label class="flex items-center gap-2 pt-1 cursor-pointer">
-          <input type="checkbox" id="inputPdfSertakanProker" checked class="w-4 h-4 accent-blue-700 rounded" />
-          <span class="text-xs font-bold text-slate-700">Sertakan Realisasi Anggaran Proker dalam pengeluaran PDF</span>
-        </label>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900 leading-relaxed">
+          Laporan Kas hanya mengambil data <strong>Pemasukan</strong> dan <strong>Pengeluaran Manual</strong> (terpisah penuh dari Tab Program Kerja &amp; Role Sarpras).
+          <input type="checkbox" id="inputPdfSertakanProker" class="hidden" />
+        </div>
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
           <button type="button" onclick="closeModal('modalPejabatKeuangan')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
           <button type="submit" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold">Simpan Pengaturan</button>
@@ -2577,17 +2606,14 @@
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Hubungkan ke Proker Bidang Sarpras *</label>
-          <select id="terimaAjuanProker" onchange="updateTerimaAjuanPreview()" class="w-full px-3 py-2.5 rounded-xl border border-sky-300 bg-white text-xs font-bold"></select>
-          <div id="terimaAjuanProkerPreview" class="text-[11px] font-semibold text-sky-800 mt-1"></div>
-        </div>
+        <input type="hidden" id="terimaAjuanProker" value="" />
+        <div id="terimaAjuanProkerPreview" class="hidden"></div>
 
         <label class="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 cursor-pointer">
           <input type="checkbox" id="terimaAjuanLangsungRealisasi" checked onchange="updateTerimaAjuanPreview()" class="w-4 h-4 mt-0.5 accent-emerald-600 rounded" />
           <span class="text-xs text-emerald-950 font-semibold leading-snug">
             Langsung realisasi saat diterima<br/>
-            <span class="font-normal text-emerald-800">Otomatis masuk List Sarpras, memotong sisa anggaran Proker Sarpras, dan tercatat sebagai Pengeluaran di Laporan Keuangan Admin.</span>
+            <span class="font-normal text-emerald-800">Hanya tercatat pada List Sarpras (terpisah dari Program Kerja &amp; Laporan Keuangan Admin).</span>
           </span>
         </label>
 
@@ -2598,7 +2624,7 @@
 
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
           <button type="button" onclick="closeModal('modalTerimaAjuanSarpras')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
-          <button type="submit" id="btnSubmitTerimaAjuan" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow">✅ Terima &amp; Sinkronkan</button>
+          <button type="submit" id="btnSubmitTerimaAjuan" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow">✅ Terima Ajuan</button>
         </div>
       </form>
     </div>
@@ -2638,13 +2664,10 @@
           <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Realisasi *</label>
           <input type="date" id="realisasiSarprasTanggal" required class="w-full px-3 py-2.5 rounded-xl border border-sky-200 text-sm" />
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Potong Proker Bidang Sarpras *</label>
-          <select id="realisasiSarprasProker" onchange="updateRealisasiSarprasPreview()" class="w-full px-3 py-2.5 rounded-xl border border-sky-300 bg-white text-xs font-bold"></select>
-          <div id="realisasiSarprasProkerPreview" class="text-[11px] font-semibold text-sky-800 mt-1"></div>
-        </div>
-        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-[11px] text-sky-900">
-          Otomatis tercatat sebagai <strong>Pengeluaran</strong> di Tab Laporan Keuangan (Admin) dan langsung mengurangi sisa anggaran Proker terpilih.
+        <input type="hidden" id="realisasiSarprasProker" value="" />
+        <div id="realisasiSarprasProkerPreview" class="hidden"></div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+          Realisasi ini hanya dicatat di <strong>Role Sarpras</strong> — tidak mengubah Program Kerja maupun Laporan Keuangan di Role Admin.
         </div>
         <div class="flex justify-end gap-2 pt-3">
           <button type="button" onclick="closeModal('modalRealisasiSarpras')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
@@ -4525,6 +4548,12 @@
       updateAttendanceCounters();
     }
 
+    function formatPersenMusy(part, total) {
+      if (!total || total <= 0) return "0%";
+      const pctRounded = Math.round(((part / total) * 100) * 10) / 10;
+      return (pctRounded % 1 === 0 ? pctRounded.toFixed(0) : pctRounded.toFixed(1)) + "%";
+    }
+
     function updateAttendanceCounters() {
       let h = 0, s = 0, i = 0, a = 0;
       state.pengurus.forEach(p => {
@@ -4535,10 +4564,16 @@
         else if (val === "Izin") i++;
         else if (val === "Alpa") a++;
       });
+      const total = h + s + i + a;
+      const pct = formatPersenMusy(h, total);
       document.getElementById("countHadir").textContent = h;
       document.getElementById("countSakit").textContent = s;
       document.getElementById("countIzin").textContent = i;
       document.getElementById("countAlpa").textContent = a;
+      const pctEl = document.getElementById("persenHadirForm");
+      if (pctEl) pctEl.textContent = pct;
+      const barEl = document.getElementById("progressHadirForm");
+      if (barEl) barEl.style.width = pct;
     }
 
     function renderBidangInputs() {
@@ -4568,14 +4603,16 @@
     function calcMusyawarahStats(absensiList) {
       const list = Array.isArray(absensiList) ? absensiList : [];
       const total = list.length;
-      const hadir = list.filter(a => String(a.Status || "").trim() === "Hadir").length;
-      const izin = list.filter(a => String(a.Status || "").trim() === "Izin").length;
-      const sakit = list.filter(a => String(a.Status || "").trim() === "Sakit").length;
-      const alpa = list.filter(a => String(a.Status || "").trim() === "Alpa").length;
-      const pctRaw = total > 0 ? (hadir / total) * 100 : 0;
-      const pctRounded = Math.round(pctRaw * 10) / 10;
-      const persenLabel = (pctRounded % 1 === 0 ? pctRounded.toFixed(0) : pctRounded.toFixed(1)) + "%";
-      return { total, hadir, izin, sakit, alpa, persenLabel };
+      const countStatus = st => list.filter(a => String(a.Status || "").trim().toLowerCase() === st).length;
+      const hadir = countStatus("hadir");
+      const izin = countStatus("izin");
+      const sakit = countStatus("sakit");
+      const alpa = countStatus("alpa");
+      const persenHadir = formatPersenMusy(hadir, total);
+      const persenIzin = formatPersenMusy(izin, total);
+      const persenSakit = formatPersenMusy(sakit, total);
+      const persenAlpa = formatPersenMusy(alpa, total);
+      return { total, hadir, izin, sakit, alpa, persenLabel: persenHadir, persenHadir, persenIzin, persenSakit, persenAlpa };
     }
 
     function buildMusyawarahPayloadFromForm() {
@@ -4922,16 +4959,19 @@
             </tr>
             <tr>
               <td><b>Agenda</b></td><td>: ${escapeHtml(data.Agenda || "Musyawarah PPG")}</td>
-              <td><b>Dicetak</b></td><td>: ${escapeHtml(waktuCetak)}</td>
+              <td><b>Kehadiran</b></td><td>: <b>${escapeHtml(stats.persenHadir)}</b> (${stats.hadir} dari ${stats.total} peserta)</td>
+            </tr>
+            <tr>
+              <td><b>Dicetak</b></td><td colspan="3">: ${escapeHtml(waktuCetak)}</td>
             </tr>
           </table>
 
           <table class="kpi"><tr>
-            <td><div class="lbl">Persentase Kehadiran</div><div class="val" style="color:#0369a1">${escapeHtml(stats.persenLabel)} (${stats.hadir}/${stats.total})</div></td>
-            <td><div class="lbl">Hadir</div><div class="val" style="color:#15803d">${stats.hadir}</div></td>
-            <td><div class="lbl">Izin</div><div class="val" style="color:#0284c7">${stats.izin}</div></td>
-            <td><div class="lbl">Sakit</div><div class="val" style="color:#b45309">${stats.sakit}</div></td>
-            <td><div class="lbl">Alpa</div><div class="val" style="color:#be123c">${stats.alpa}</div></td>
+            <td><div class="lbl">Persentase Kehadiran</div><div class="val" style="color:#0369a1">${escapeHtml(stats.persenHadir)}</div><div style="font-size:10px;color:#475569">${stats.hadir} / ${stats.total} peserta</div></td>
+            <td><div class="lbl">Hadir</div><div class="val" style="color:#15803d">${stats.hadir}</div><div style="font-size:10px;color:#475569">${escapeHtml(stats.persenHadir)}</div></td>
+            <td><div class="lbl">Izin</div><div class="val" style="color:#0284c7">${stats.izin}</div><div style="font-size:10px;color:#475569">${escapeHtml(stats.persenIzin)}</div></td>
+            <td><div class="lbl">Sakit</div><div class="val" style="color:#b45309">${stats.sakit}</div><div style="font-size:10px;color:#475569">${escapeHtml(stats.persenSakit)}</div></td>
+            <td><div class="lbl">Alpa</div><div class="val" style="color:#be123c">${stats.alpa}</div><div style="font-size:10px;color:#475569">${escapeHtml(stats.persenAlpa)}</div></td>
           </tr></table>
 
           <h2>1. Daftar Lengkap Kehadiran Pengurus</h2>
@@ -4947,6 +4987,13 @@
               </tr>
             </thead>
             <tbody>${rows}</tbody>
+            <tfoot>
+              <tr style="background:#f0f9ff;font-weight:bold">
+                <td colspan="4" style="text-align:right">Rekap &amp; Persentase Kehadiran Peserta (${stats.total} peserta)</td>
+                <td style="text-align:center;color:#0369a1">${escapeHtml(stats.persenHadir)}</td>
+                <td>Hadir: ${stats.hadir} (${escapeHtml(stats.persenHadir)}) | Izin: ${stats.izin} | Sakit: ${stats.sakit} | Alpa: ${stats.alpa}</td>
+              </tr>
+            </tfoot>
           </table>
 
           <h2>2. Laporan Masing-Masing Bidang</h2>
@@ -4981,18 +5028,24 @@
       const isAdmin = state.role === "Admin";
 
       if (!state.notulensi.length) {
-        tbody.innerHTML = `<tr><td colspan="${isAdmin ? 6 : 5}" class="p-6 text-center text-slate-400">Belum ada arsip musyawarah tersimpan.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${isAdmin ? 7 : 6}" class="p-6 text-center text-slate-400">Belum ada arsip musyawarah tersimpan.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = state.notulensi
         .map(n => {
           const hasPdf = n.Link_PDF && n.Link_PDF !== "#";
+          const absRow = (state.absensi || []).filter(a => String(a.ID_Musyawarah) === String(n.ID_Musyawarah));
+          const st = calcMusyawarahStats(absRow);
           return `
             <tr class="hover:bg-sky-50/70">
               <td class="px-4 py-3 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(n.Tanggal)}</td>
               <td class="px-4 py-3 text-xs font-semibold text-slate-700">${escapeHtml(n.Tempat || "-")}</td>
               <td class="px-4 py-3 font-bold text-blue-950">${escapeHtml(n.Agenda)}</td>
+              <td class="px-4 py-3 text-center whitespace-nowrap">
+                <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-extrabold">${escapeHtml(st.persenHadir)}</span>
+                <div class="text-[10px] text-slate-500 mt-0.5">${st.hadir}/${st.total} hadir</div>
+              </td>
               <td class="px-4 py-3 text-xs text-slate-600 max-w-md truncate">${escapeHtml(n.Hasil_Pembahasan || "-")}</td>
               <td class="px-4 py-3 text-center whitespace-nowrap space-x-1">
                 ${
@@ -5402,7 +5455,7 @@
           return `
             <tr class="hover:bg-sky-50/70">
               <td class="px-4 py-3 font-bold text-slate-500">${idx + 1}</td>
-              <td class="px-4 py-3 font-bold text-slate-900">${escapeHtml(p.Nama_Kegiatan)}${getSarprasLinkedTotalForProker(p.ID_Proker) > 0 ? `<div class="text-[10px] font-semibold text-amber-700 mt-0.5">🏗️ Realisasi Sarpras: ${formatRupiah(getSarprasLinkedTotalForProker(p.ID_Proker))} • Sisa: ${formatRupiah(toSafeNumber(p.Nominal_Anggaran) - toSafeNumber(p.Anggaran_Terpakai))}</div>` : ""}</td>
+              <td class="px-4 py-3 font-bold text-slate-900">${escapeHtml(p.Nama_Kegiatan)}</td>
               <td class="px-4 py-3 text-xs font-semibold text-blue-900">${escapeHtml(p.Penanggungjawab)}</td>
               <td class="px-4 py-3 text-slate-700">${escapeHtml(p.Tempat)}</td>
               <td class="px-4 py-3">
@@ -5505,17 +5558,13 @@
     }
 
     async function deleteProker(id) {
-      if (!confirm("Hapus program kerja ini? Tautan proker pada data Sarpras, Ajuan Guru, dan Pengeluaran akan dilepas.")) return;
+      if (!confirm("Hapus program kerja ini?")) return;
       const pid = String(id);
       state.proker = state.proker.filter(p => String(p.ID_Proker) !== pid);
-      (state.kebutuhanSarpras || []).forEach(s => { if (String(s.ID_Proker_Terkait || "") === pid) s.ID_Proker_Terkait = ""; });
-      (state.ajuanSarpras || []).forEach(a => { if (String(a.ID_Proker_Terkait || "") === pid) a.ID_Proker_Terkait = ""; });
-      (state.pengeluaran || []).forEach(k => { if (String(k.ID_Proker_Terkait || "") === pid) k.ID_Proker_Terkait = ""; });
       saveToLocalCache();
       renderProker();
       renderKeuangan();
-      if (state.role === "SarprasDana") renderBidangWorkspace();
-      showToast("Program kerja dihapus & tautan terkait dibersihkan.");
+      showToast("Program kerja berhasil dihapus.");
       await apiPost("deleteProker", { id });
     }
 
@@ -5633,9 +5682,6 @@
       (state.pengeluaran || []).forEach(k => {
         if (getPengeluaranYear(k) < targetYear) saldoAwal -= toSafeNumber(k.Total_Anggaran);
       });
-      (state.proker || []).forEach(p => {
-        if (getProkerYear(p) < targetYear) saldoAwal -= getProkerManualTerpakai(p);
-      });
 
       const pemasukanTahunIni = (state.pemasukan || []).filter(m => getPemasukanYear(m) === targetYear);
       const pengeluaranTahunIni = (state.pengeluaran || []).filter(k => getPengeluaranYear(k) === targetYear);
@@ -5645,21 +5691,16 @@
       const totalKasTersedia = saldoAwal + totalPemasukan;
       const totalDibutuhkan = prokerTahunIni.reduce((acc, p) => acc + toSafeNumber(p.Nominal_Anggaran), 0);
       const totalTerpakaiProker = prokerTahunIni.reduce((acc, p) => acc + toSafeNumber(p.Anggaran_Terpakai), 0);
-      const totalTerpakaiProkerNonSarpras = prokerTahunIni.reduce((acc, p) => acc + getProkerManualTerpakai(p), 0);
       const totalPengeluaranUmum = pengeluaranTahunIni.reduce((acc, k) => acc + toSafeNumber(k.Total_Anggaran), 0);
-      const totalPengeluaranSarpras = pengeluaranTahunIni.filter(isSarprasExpense).reduce((acc, k) => acc + toSafeNumber(k.Total_Anggaran), 0);
-      const totalPengeluaranNonProkerLinked = pengeluaranTahunIni
-        .filter(k => !(isSarprasExpense(k) && String(k.ID_Proker_Terkait || "").trim() !== ""))
-        .reduce((acc, k) => acc + toSafeNumber(k.Total_Anggaran), 0);
 
-      // Bebas double-counting: seluruh Pengeluaran_Keuangan (termasuk Sarpras) + porsi NON-Sarpras dari Program_Kerja
-      const totalSemuaPengeluaran = totalPengeluaranUmum + totalTerpakaiProkerNonSarpras;
+      // Murni dari input pengeluaran manual (terpisah penuh dari Proker & Sarpras)
+      const totalSemuaPengeluaran = totalPengeluaranUmum;
       const totalSisaKegiatan = prokerTahunIni.reduce(
         (acc, p) => acc + (toSafeNumber(p.Nominal_Anggaran) - toSafeNumber(p.Anggaran_Terpakai)),
         0
       );
       const saldoAkhir = totalKasTersedia - totalSemuaPengeluaran;
-      const proyeksiAkhir = totalKasTersedia - totalDibutuhkan - totalPengeluaranNonProkerLinked;
+      const proyeksiAkhir = totalKasTersedia - totalDibutuhkan;
 
       return {
         saldoAwal,
@@ -5670,9 +5711,9 @@
         totalKasTersedia,
         totalDibutuhkan,
         totalTerpakaiProker,
-        totalTerpakaiProkerNonSarpras,
+        totalTerpakaiProkerNonSarpras: 0,
         totalPengeluaranUmum,
-        totalPengeluaranSarpras,
+        totalPengeluaranSarpras: 0,
         totalSemuaPengeluaran,
         totalSisaKegiatan,
         saldoAkhir,
@@ -5714,7 +5755,7 @@
 
       document.getElementById("finAnggaranTerpakai").textContent = formatRupiah(totalSemuaPengeluaran);
       document.getElementById("finPersenSerapan").textContent =
-        `Proker Non-Srp: ${formatRupiah(totalTerpakaiProkerNonSarpras)} • Pengeluaran (incl. Sarpras ${formatRupiah(totalPengeluaranSarpras)}): ${formatRupiah(totalPengeluaranUmum)}`;
+        `${pengeluaranTahunIni.length} transaksi pengeluaran manual`;
 
       document.getElementById("finTotalPengeluaranUmum").textContent = formatRupiah(totalPengeluaranUmum);
 
@@ -5786,28 +5827,23 @@
         `;
       }
 
-      // Render Tabel 2: Daftar Pengeluaran
+      // Render Tabel 2: Daftar Pengeluaran Manual
       const kBody = document.getElementById("tablePengeluaranBody");
       const kFoot = document.getElementById("tablePengeluaranFoot");
       if (kBody) {
         if (!pengeluaranTahunIni.length) {
-          kBody.innerHTML = `<tr><td colspan="${isAdmin ? 6 : 5}" class="p-6 text-center text-slate-400">Belum ada data pengeluaran tercatat pada tahun ${activeYear}.</td></tr>`;
+          kBody.innerHTML = `<tr><td colspan="${isAdmin ? 7 : 6}" class="p-6 text-center text-slate-400">Belum ada data pengeluaran manual tercatat pada tahun ${activeYear}.</td></tr>`;
         } else {
           kBody.innerHTML = pengeluaranTahunIni
             .map((k, idx) => {
-              const isSrp = isSarprasExpense(k);
-              const isAjuan = String(k.Sumber_Transaksi || "").toLowerCase().includes("ajuan");
-              const srcBadge = isSrp
-                ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isAjuan ? "bg-emerald-100 text-emerald-800 border border-emerald-200" : "bg-amber-100 text-amber-800 border border-amber-200"}">${isAjuan ? "📩 Ajuan Guru" : "🏗️ Sarpras"}</span>`
-                : "";
-              const prokerInfo = k.ID_Proker_Terkait
-                ? `<div class="text-[10px] font-semibold text-sky-700 mt-0.5">🔗 Proker: ${escapeHtml(getProkerNameById(k.ID_Proker_Terkait) || k.ID_Proker_Terkait)}</div>`
-                : "";
+              const jenisLabel = String(k.Jenis_Pengeluaran || "").trim() || "Umum";
+              const kegiatanLabel = String(k.Untuk_Kegiatan || k.Keterangan_Pengeluaran || "-").trim();
               return `
                 <tr class="hover:bg-rose-50/50 transition">
                   <td class="px-3 py-3 text-center font-bold text-slate-500">${idx + 1}</td>
                   <td class="px-4 py-3 font-semibold text-slate-700 whitespace-nowrap">${escapeHtml(k.Tanggal)}</td>
-                  <td class="px-4 py-3 font-bold text-slate-900">${escapeHtml(k.Keterangan_Pengeluaran)}${srcBadge}${prokerInfo}</td>
+                  <td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">${escapeHtml(jenisLabel)}</span></td>
+                  <td class="px-4 py-3 font-bold text-slate-900">${escapeHtml(kegiatanLabel)}</td>
                   <td class="px-4 py-3 text-xs font-semibold text-blue-900">${escapeHtml(k.Penerima_Anggaran || "-")}</td>
                   <td class="px-4 py-3 text-right font-extrabold text-rose-700">${formatRupiah(k.Total_Anggaran)}</td>
                   ${
@@ -5827,7 +5863,7 @@
         if (kFoot) {
           kFoot.innerHTML = `
             <tr>
-              <td colspan="4" class="px-4 py-3 text-right uppercase">Total Pengeluaran (Input) Tahun ${activeYear}:</td>
+              <td colspan="5" class="px-4 py-3 text-right uppercase">Total Pengeluaran Manual Tahun ${activeYear}:</td>
               <td class="px-4 py-3 text-right text-sm text-rose-800">${formatRupiah(totalPengeluaranUmum)}</td>
               ${isAdmin ? `<td></td>` : ""}
             </tr>
@@ -5868,7 +5904,7 @@
                 <td class="px-4 py-3 text-xs font-semibold text-blue-900">${escapeHtml(p.Penanggungjawab)}</td>
                 <td class="px-4 py-3 text-xs text-slate-600">${escapeHtml(p.Waktu_Bulan)} ${activeYear}</td>
                 <td class="px-4 py-3 text-right font-semibold text-slate-800">${formatRupiah(dibutuhkan)}</td>
-                <td class="px-4 py-3 text-right font-extrabold text-rose-700">${formatRupiah(terpakai)}${getSarprasLinkedTotalForProker(p.ID_Proker) > 0 ? `<div class="text-[10px] font-semibold text-amber-700">🏗️ Sarpras: ${formatRupiah(getSarprasLinkedTotalForProker(p.ID_Proker))}</div>` : ""}</td>
+                <td class="px-4 py-3 text-right font-extrabold text-rose-700">${formatRupiah(terpakai)}</td>
                 <td class="px-4 py-3 text-right whitespace-nowrap">
                   <span class="px-2.5 py-1 rounded-lg border text-xs font-extrabold ${sisaBadgeClass}">
                     ${formatRupiah(sisa)}
@@ -5952,7 +5988,7 @@
       const tahunVal = Number(document.getElementById("filterTahunKeuangan").value) || state.selectedYear;
       const namaKetua = localStorage.getItem("ppg_pdf_nama_ketua") || "";
       const namaBendahara = localStorage.getItem("ppg_pdf_nama_bendahara") || "";
-      const sertakanProker = localStorage.getItem("ppg_pdf_sertakan_proker") !== "false";
+      const sertakanProker = false;
 
       const btn = document.getElementById("btnCetakKeuanganPdf");
       const origHtml = btn.innerHTML;
@@ -6077,36 +6113,39 @@
       await apiPost("deleteArsipKeuangan", { id });
     }
 
-    // ==================== KELOLA FORM PENGELUARAN ====================
+    // ==================== KELOLA FORM PENGELUARAN MANUAL ====================
     async function savePengeluaranForm(e) {
       e.preventDefault();
       if (state.role !== "Admin") return;
 
       const id = document.getElementById("editPengeluaranId").value || "KLR-" + Date.now().toString().slice(-6);
       const tanggal = document.getElementById("inputPengeluaranTanggal").value;
-      const keterangan = document.getElementById("inputPengeluaranKet").value.trim();
+      const jenis = document.getElementById("inputPengeluaranJenis").value.trim();
+      const kegiatan = document.getElementById("inputPengeluaranKegiatan").value.trim();
       const penerima = document.getElementById("inputPengeluaranPenerima").value.trim();
       const total = Number(document.getElementById("inputPengeluaranTotal").value) || 0;
 
-      if (!tanggal || !keterangan) {
-        showToast("Lengkapi tanggal dan keterangan pengeluaran!", true);
+      if (!tanggal || !jenis || !kegiatan) {
+        showToast("Lengkapi tanggal, jenis pengeluaran, dan kegiatan!", true);
         return;
       }
 
       const parsedYear = extractYearFromDate(tanggal);
       const parsedMonth = extractMonthNameFromDate(tanggal);
 
-      const existing = (state.pengeluaran || []).find(k => String(k.ID_Pengeluaran) === String(id)) || {};
       const record = {
-        ...existing,
         ID_Pengeluaran: id,
         Tanggal: tanggal,
         Bulan: parsedMonth,
         Tahun: parsedYear,
-        Keterangan_Pengeluaran: keterangan,
+        Jenis_Pengeluaran: jenis,
+        Untuk_Kegiatan: kegiatan,
+        Keterangan_Pengeluaran: `${jenis} — Untuk: ${kegiatan}`,
         Penerima_Anggaran: penerima,
         Total_Anggaran: total,
-        Sumber_Transaksi: existing.Sumber_Transaksi || "Manual"
+        Sumber_Transaksi: "Manual",
+        ID_Sarpras_Terkait: "",
+        ID_Proker_Terkait: ""
       };
 
       const idx = state.pengeluaran.findIndex(k => String(k.ID_Pengeluaran) === String(id));
@@ -6115,15 +6154,14 @@
 
       resetPengeluaranForm();
       populateYearDropdowns();
-      const res = await apiPost("savePengeluaran", { data: record });
-      if (res && res.status === "success") applyServerSarprasSync(res);
+      saveToLocalCache();
+      await apiPost("savePengeluaran", { data: record });
       if (parsedYear !== state.selectedYear) {
         changeSelectedYear(parsedYear);
       } else {
         renderKeuangan();
-        renderProker();
       }
-      showToast(isSarprasExpense(record) ? "Pengeluaran Sarpras diperbarui & tersinkron ke Sarpras + Proker!" : "Data pengeluaran disimpan & Saldo Akhir Kas diperbarui!");
+      showToast("Data pengeluaran manual disimpan & Saldo Akhir Kas diperbarui!");
     }
 
     function editPengeluaranRow(id) {
@@ -6132,20 +6170,30 @@
 
       document.getElementById("editPengeluaranId").value = item.ID_Pengeluaran;
       document.getElementById("inputPengeluaranTanggal").value = item.Tanggal || "";
-      document.getElementById("inputPengeluaranKet").value = item.Keterangan_Pengeluaran || "";
+      const jenisEl = document.getElementById("inputPengeluaranJenis");
+      const jenisVal = String(item.Jenis_Pengeluaran || "").trim();
+      if (jenisVal && !Array.from(jenisEl.options).some(o => o.value === jenisVal)) {
+        const opt = document.createElement("option");
+        opt.value = jenisVal;
+        opt.textContent = jenisVal;
+        jenisEl.appendChild(opt);
+      }
+      jenisEl.value = jenisVal || "Lain-lain";
+      document.getElementById("inputPengeluaranKegiatan").value = item.Untuk_Kegiatan || item.Keterangan_Pengeluaran || "";
       document.getElementById("inputPengeluaranPenerima").value = item.Penerima_Anggaran || "";
       document.getElementById("inputPengeluaranTotal").value = toSafeNumber(item.Total_Anggaran);
 
-      document.getElementById("formPengeluaranTitle").textContent = "✏️ Edit Data Pengeluaran";
+      document.getElementById("formPengeluaranTitle").textContent = "✏️ Edit Pengeluaran Manual";
       document.getElementById("btnSubmitPengeluaran").textContent = "Update";
       document.getElementById("btnCancelEditPengeluaran").classList.remove("hidden");
-      document.getElementById("inputPengeluaranKet").focus();
+      document.getElementById("inputPengeluaranJenis").focus();
     }
 
     function resetPengeluaranForm() {
       document.getElementById("editPengeluaranId").value = "";
       document.getElementById("inputPengeluaranTanggal").valueAsDate = new Date();
-      document.getElementById("inputPengeluaranKet").value = "";
+      document.getElementById("inputPengeluaranJenis").value = "";
+      document.getElementById("inputPengeluaranKegiatan").value = "";
       document.getElementById("inputPengeluaranPenerima").value = "";
       document.getElementById("inputPengeluaranTotal").value = "";
 
@@ -6155,19 +6203,13 @@
     }
 
     async function deletePengeluaran(id) {
-      const target = (state.pengeluaran || []).find(k => String(k.ID_Pengeluaran) === String(id));
-      const msg = isSarprasExpense(target)
-        ? "Hapus pengeluaran hasil Realisasi Sarpras ini? Status realisasi di Tab Sarpras akan dibatalkan & sisa anggaran Proker dikembalikan."
-        : "Hapus catatan pengeluaran ini? Saldo Akhir Kas akan dihitung ulang.";
-      if (!confirm(msg)) return;
+      if (!confirm("Hapus catatan pengeluaran manual ini? Saldo Akhir Kas akan dihitung ulang.")) return;
       const res = await apiPost("deletePengeluaran", { id });
       if (res && res.status === "error") return;
       state.pengeluaran = (state.pengeluaran || []).filter(k => String(k.ID_Pengeluaran) !== String(id));
-      if (res && res.status === "success") applyServerSarprasSync(res);
-      renderProker();
+      saveToLocalCache();
       renderKeuangan();
-      if (state.role === "SarprasDana") renderBidangWorkspace();
-      showToast(isSarprasExpense(target) ? "Pengeluaran Sarpras dihapus, status realisasi dibatalkan & saldo proker dikembalikan." : "Data pengeluaran dihapus & Saldo Akhir Kas diperbarui.");
+      showToast("Data pengeluaran dihapus & Saldo Akhir Kas diperbarui.");
     }
 
     // ==================== KELOLA REALISASI ANGGARAN PROKER ====================
@@ -6222,24 +6264,13 @@
       const item = state.proker.find(p => String(p.ID_Proker) === String(id));
       if (!item) return;
 
-      const linkedSrp = getSarprasLinkedTotalForProker(item.ID_Proker);
-      let terpakai = toSafeNumber(document.getElementById("inputRealisasiTerpakai").value);
-      const isDone = document.getElementById("inputRealisasiTerlaksana").checked;
-      if (terpakai < linkedSrp) {
-        terpakai = linkedSrp;
-        showToast(`Minimal sebesar realisasi Sarpras tertaut (${formatRupiah(linkedSrp)}).`, true);
-      }
-
-      item.Anggaran_Terpakai = terpakai;
-      item.Terpakai_Sarpras = linkedSrp;
-      item.Terlaksana = isDone ? "TRUE" : "FALSE";
+      item.Anggaran_Terpakai = toSafeNumber(document.getElementById("inputRealisasiTerpakai").value);
+      item.Terpakai_Sarpras = 0;
+      item.Terlaksana = document.getElementById("inputRealisasiTerlaksana").checked ? "TRUE" : "FALSE";
 
       closeModal("modalRealisasiAnggaran");
-      const res = await apiPost("saveProker", { data: item });
-      if (res && res.status === "success") {
-        applyServerSarprasSync(res);
-        if (res.warning) showToast(res.warning, true);
-      }
+      saveToLocalCache();
+      await apiPost("saveProker", { data: item });
       renderProker();
       renderKeuangan();
       showToast("Anggaran terpakai & sisa anggaran kegiatan diperbarui!");
@@ -10123,7 +10154,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h2 class="text-lg font-extrabold text-indigo-950">📩 Ajuan Sarpras dari Role Guru Pengajar</h2>
-              <p class="text-xs text-slate-600">Klik <strong>Terima</strong> untuk otomatis memasukkan ke List Sarpras, memotong Proker Sarpras, dan mencatat Pengeluaran di Laporan Keuangan Admin.</p>
+              <p class="text-xs text-slate-600">Klik <strong>Terima</strong> untuk memasukkan ajuan guru ke List Sarpras (terpisah dari Program Kerja &amp; Laporan Keuangan Admin).</p>
             </div>
             <select onchange="window._filterAjuanSarprasStatus = this.value; renderBidangWorkspace();" class="px-3 py-1.5 rounded-xl border border-indigo-200 bg-white text-xs font-bold">
               <option value="ALL" ${fAjn === "ALL" ? "selected" : ""}>Semua Status (${listAjn.length})</option>
@@ -10172,8 +10203,7 @@
                         <span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${badge}">${escapeHtml(stRaw)}</span>
                         ${a.Tanggapan_Sarpras ? `<div class="text-[10px] text-slate-600 mt-1">${escapeHtml(a.Tanggapan_Sarpras)}</div>` : ""}
                         ${stLow === "diterima" && a.ID_Sarpras_Terkait ? `<div class="text-[10px] font-semibold text-emerald-800 mt-0.5">✅ List: ${escapeHtml(a.ID_Sarpras_Terkait)}</div>` : ""}
-                        ${a.ID_Proker_Terkait ? `<div class="text-[10px] font-semibold text-sky-700">🔗 ${escapeHtml(getProkerNameById(a.ID_Proker_Terkait) || a.ID_Proker_Terkait)}</div>` : ""}
-                        ${a.ID_Pengeluaran_Terkait ? `<div class="text-[10px] font-semibold text-indigo-700">💰 Keuangan Admin</div>` : ""}
+                        
                       </td>
                       <td class="px-3 py-2.5 text-center whitespace-nowrap">
                         ${stLow !== "diterima" && stLow !== "ditolak" ? `
@@ -10192,20 +10222,15 @@
 
         <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-amber-500">
           <h2 class="text-lg font-extrabold text-amber-950 mb-1">➕ Input / Edit Kebutuhan &amp; Realisasi Sarpras</h2>
-          <p class="text-xs text-slate-600 mb-4">Jika <strong>Sudah Realisasi</strong> dicentang, pengeluaran otomatis tercatat di Laporan Keuangan Admin dan langsung mengurangi sisa anggaran Proker Bidang Sarpras.</p>
+          <p class="text-xs text-slate-600 mb-4">Data kebutuhan &amp; realisasi di sini berdiri sendiri di <strong>Role Sarpras</strong> — terpisah dari Tab Program Kerja maupun Laporan Keuangan Admin.</p>
           <form onsubmit="saveSarprasForm(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-amber-50/70 p-4 rounded-xl border border-amber-200">
             <input type="hidden" id="srpEditId" />
+            <input type="hidden" id="srpProker" value="" />
             <div><label class="block text-xs font-bold text-amber-900 mb-1">Desa *</label><input type="text" id="srpDesa" required class="w-full px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" /></div>
             <div><label class="block text-xs font-bold text-amber-900 mb-1">Kelompok *</label><input type="text" id="srpKelompok" required class="w-full px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" /></div>
             <div class="sm:col-span-2"><label class="block text-xs font-bold text-amber-900 mb-1">Nama Barang / Sarpras *</label><input type="text" id="srpBarang" required class="w-full px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" /></div>
             <div><label class="block text-xs font-bold text-amber-900 mb-1">Jumlah *</label><input type="number" id="srpJumlah" min="1" value="1" required class="w-full px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white font-bold" /></div>
             <div><label class="block text-xs font-bold text-amber-900 mb-1">Harga Satuan (Rp) *</label><input type="number" id="srpHarga" min="0" value="0" required class="w-full px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white font-bold" /></div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-bold text-amber-900 mb-1">Proker Bidang Sarpras (Terhubung)</label>
-              <select id="srpProker" class="w-full px-3 py-2 rounded-lg border border-amber-300 text-xs bg-white font-semibold">
-                ${buildProkerSelectOptionsHtml(defaultSarprasProker ? defaultSarprasProker.ID_Proker : "__NONE__", false)}
-              </select>
-            </div>
             <div class="sm:col-span-2"><label class="block text-xs font-bold text-amber-900 mb-1">Keterangan</label><input type="text" id="srpKet" class="w-full px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" /></div>
             <div><label class="block text-xs font-bold text-amber-900 mb-1">Tgl Realisasi</label><input type="date" id="srpTglReal" value="${new Date().toISOString().slice(0,10)}" class="w-full px-3 py-2 rounded-lg border border-amber-200 text-xs bg-white" /></div>
             <div class="flex items-end">
@@ -10237,8 +10262,8 @@
                   <th class="px-3 py-2.5">Barang / Sumber</th>
                   <th class="px-3 py-2.5">Desa / Kelompok</th>
                   <th class="px-3 py-2.5 text-right">Jml × Harga = Total</th>
-                  <th class="px-3 py-2.5">Proker Terkait</th>
-                  <th class="px-3 py-2.5 text-center">Realisasi &amp; Keuangan</th>
+                  <th class="px-3 py-2.5">Keterangan</th>
+                  <th class="px-3 py-2.5 text-center">Status Realisasi</th>
                   <th class="px-3 py-2.5 text-center">Aksi</th>
                 </tr>
               </thead>
@@ -10258,11 +10283,11 @@
                         <div class="font-semibold">${toSafeNumber(x.Jumlah)} × ${formatRupiah(x.Harga_Satuan)}</div>
                         <div class="font-extrabold text-slate-900">${formatRupiah(total)}</div>
                       </td>
-                      <td class="px-3 py-2.5">${x.ID_Proker_Terkait ? `<span class="text-sky-800 font-semibold">${escapeHtml(getProkerNameById(x.ID_Proker_Terkait) || x.ID_Proker_Terkait)}</span>` : `<span class="text-slate-400">Belum ditautkan</span>`}</td>
+                      <td class="px-3 py-2.5 text-slate-600">${escapeHtml(x.Keterangan || "-")}</td>
                       <td class="px-3 py-2.5 text-center">
                         ${done ? `
                           <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px]">✅ ${formatRupiah(nomReal)}</span>
-                          <div class="text-[10px] text-emerald-800 mt-0.5">${escapeHtml(x.Tanggal_Realisasi || "-")} • Keuangan ✓</div>
+                          <div class="text-[10px] text-emerald-800 mt-0.5">${escapeHtml(x.Tanggal_Realisasi || "-")}</div>
                         ` : `
                           <button type="button" onclick="openRealisasiSarprasModal('${escapeHtml(x.ID_Sarpras)}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold">✅ Realisasikan</button>
                         `}
@@ -10300,7 +10325,7 @@
       document.getElementById("srpJumlah").value = toSafeNumber(x.Jumlah) || 1;
       document.getElementById("srpHarga").value = toSafeNumber(x.Harga_Satuan) || 0;
       document.getElementById("srpKet").value = x.Keterangan || "";
-      document.getElementById("srpProker").value = x.ID_Proker_Terkait || "__NONE__";
+      const srpProkerEl = document.getElementById("srpProker"); if (srpProkerEl) srpProkerEl.value = "";
       document.getElementById("srpTglReal").value = x.Tanggal_Realisasi || new Date().toISOString().slice(0, 10);
       document.getElementById("srpRealisasi").checked = isTruthyFlag(x.Realisasi);
       document.getElementById("srpBarang").focus();
@@ -10313,8 +10338,6 @@
       const jumlah = Math.max(1, toSafeNumber(document.getElementById("srpJumlah").value) || 1);
       const harga = Math.max(0, toSafeNumber(document.getElementById("srpHarga").value));
       const realisasi = document.getElementById("srpRealisasi").checked;
-      const selProker = document.getElementById("srpProker").value || "__NONE__";
-
       const record = {
         ...existing,
         ID_Sarpras: id,
@@ -10327,7 +10350,7 @@
         Tanggal_Realisasi: realisasi ? (document.getElementById("srpTglReal").value || new Date().toISOString().slice(0, 10)) : "",
         Nominal_Realisasi: realisasi ? (jumlah * harga) : 0,
         Keterangan: document.getElementById("srpKet").value.trim(),
-        ID_Proker_Terkait: selProker === "__NONE__" ? "" : selProker,
+        ID_Proker_Terkait: "",
         autoLinkProker: false
       };
 
@@ -10345,21 +10368,20 @@
       }
       resetSarprasForm();
       renderBidangWorkspace();
-      showToast(realisasi ? "Realisasi Sarpras tersimpan & tersinkron ke Laporan Keuangan + Proker!" : "Kebutuhan Sarpras berhasil disimpan.");
+      showToast(realisasi ? "Realisasi Sarpras berhasil disimpan!" : "Kebutuhan Sarpras berhasil disimpan.");
     }
 
     function openRealisasiSarprasModal(id) {
       const x = (state.kebutuhanSarpras || []).find(r => String(r.ID_Sarpras) === String(id));
       if (!x) return;
       const defNom = toSafeNumber(x.Nominal_Realisasi) || (toSafeNumber(x.Jumlah) * toSafeNumber(x.Harga_Satuan));
-      const defProker = x.ID_Proker_Terkait || ((state.proker || []).find(isSarprasProker)?.ID_Proker || "__NONE__");
 
       document.getElementById("realisasiSarprasId").value = x.ID_Sarpras;
       document.getElementById("realisasiSarprasBarang").textContent = `${x.Barang} (${toSafeNumber(x.Jumlah)} unit — ${x.Kelompok}/${x.Desa})`;
       document.getElementById("realisasiSarprasNominal").value = defNom;
       document.getElementById("realisasiSarprasTanggal").value = x.Tanggal_Realisasi || new Date().toISOString().slice(0, 10);
-      document.getElementById("realisasiSarprasProker").innerHTML = buildProkerSelectOptionsHtml(defProker, false);
-      updateRealisasiSarprasPreview();
+      const prkEl = document.getElementById("realisasiSarprasProker");
+      if (prkEl) prkEl.value = "";
       document.getElementById("modalRealisasiSarpras").classList.remove("hidden");
     }
 
@@ -10385,14 +10407,13 @@
       const id = document.getElementById("realisasiSarprasId").value;
       const x = (state.kebutuhanSarpras || []).find(r => String(r.ID_Sarpras) === String(id));
       if (!x) return;
-      const selProker = document.getElementById("realisasiSarprasProker").value || "__NONE__";
 
       const updated = {
         ...x,
         Realisasi: "TRUE",
         Nominal_Realisasi: toSafeNumber(document.getElementById("realisasiSarprasNominal").value),
         Tanggal_Realisasi: document.getElementById("realisasiSarprasTanggal").value || new Date().toISOString().slice(0, 10),
-        ID_Proker_Terkait: selProker === "__NONE__" ? "" : selProker,
+        ID_Proker_Terkait: "",
         autoLinkProker: false
       };
 
@@ -10405,24 +10426,24 @@
       if (res && res.status === "success") applyServerSarprasSync(res);
       closeModal("modalRealisasiSarpras");
       renderBidangWorkspace();
-      showToast("Realisasi tercatat di Laporan Keuangan & langsung mengurangi sisa Proker!");
+      showToast("Realisasi Sarpras berhasil dicatat!");
     }
 
     async function toggleSarprasRealisasi(id, checked) {
       if (checked) { openRealisasiSarprasModal(id); return; }
       const x = (state.kebutuhanSarpras || []).find(r => String(r.ID_Sarpras) === String(id));
-      if (!x || !confirm("Batalkan status realisasi item ini? Pengeluaran di Laporan Keuangan akan dihapus & saldo proker dikembalikan.")) return;
+      if (!x || !confirm("Batalkan status realisasi item Sarpras ini?")) return;
       const res = await apiPost("saveKebutuhanSarpras", {
-        data: { ...x, Realisasi: "FALSE", Nominal_Realisasi: 0, Tanggal_Realisasi: "", autoLinkProker: false }
+        data: { ...x, Realisasi: "FALSE", Nominal_Realisasi: 0, Tanggal_Realisasi: "", ID_Proker_Terkait: "", autoLinkProker: false }
       });
       if (res && res.status === "error") return;
       if (res && res.status === "success") applyServerSarprasSync(res);
       renderBidangWorkspace();
-      showToast("Realisasi dibatalkan. Saldo Proker & Laporan Keuangan telah diperbarui.");
+      showToast("Status realisasi Sarpras dibatalkan.");
     }
 
     async function deleteSarprasItem(id) {
-      if (!confirm("Hapus item Sarpras ini? Jika sudah terealisasi, pengeluaran tertaut ikut dihapus dan saldo proker dikembalikan.")) return;
+      if (!confirm("Hapus item Sarpras ini?")) return;
       const res = await apiPost("deleteKebutuhanSarpras", { id });
       if (res && res.status === "error") return;
       state.kebutuhanSarpras = (state.kebutuhanSarpras || []).filter(x => String(x.ID_Sarpras) !== String(id));
@@ -10437,7 +10458,6 @@
       _terimaNominalManual = false;
       const jml = Math.max(1, toSafeNumber(a.Jumlah) || 1);
       const harga = Math.max(0, toSafeNumber(a.Estimasi_Harga));
-      const defProker = a.ID_Proker_Terkait || ((state.proker || []).find(isSarprasProker)?.ID_Proker || "__AUTO_NEW__");
 
       document.getElementById("terimaAjuanId").value = a.ID_Ajuan;
       document.getElementById("terimaAjuanMeta").textContent = `Diajukan oleh ${a.Nama_Guru || "Guru"} • ${a.Tanggal || "-"} • Urgensi: ${a.Urgensi || "Sedang"}`;
@@ -10447,7 +10467,8 @@
       document.getElementById("terimaAjuanHarga").value = harga;
       document.getElementById("terimaAjuanNominal").value = jml * harga;
       document.getElementById("terimaAjuanTanggal").value = new Date().toISOString().slice(0, 10);
-      document.getElementById("terimaAjuanProker").innerHTML = buildProkerSelectOptionsHtml(defProker, true);
+      const prkEl = document.getElementById("terimaAjuanProker");
+      if (prkEl) prkEl.value = "";
       document.getElementById("terimaAjuanLangsungRealisasi").checked = true;
       document.getElementById("terimaAjuanTanggapan").value = "Ajuan diterima, masuk List Sarpras & diproses.";
       updateTerimaAjuanPreview();
@@ -10497,22 +10518,22 @@
         Harga_Satuan: Math.max(0, toSafeNumber(document.getElementById("terimaAjuanHarga").value)),
         Nominal_Realisasi: toSafeNumber(document.getElementById("terimaAjuanNominal").value),
         Tanggal_Realisasi: document.getElementById("terimaAjuanTanggal").value || new Date().toISOString().slice(0, 10),
-        ID_Proker_Terkait: document.getElementById("terimaAjuanProker").value || "__NONE__",
+        ID_Proker_Terkait: "",
         langsungRealisasi: document.getElementById("terimaAjuanLangsungRealisasi").checked,
         tanggapan: document.getElementById("terimaAjuanTanggapan").value.trim(),
         Diproses_Oleh: (state.user && (state.user.nama || state.user.username)) || "SarprasDana"
       };
 
       const btn = document.getElementById("btnSubmitTerimaAjuan");
-      btn.disabled = true; btn.textContent = "Menyinkronkan...";
+      btn.disabled = true; btn.textContent = "Memproses...";
       const res = await apiPost("prosesAjuanSarpras", { data: payloadData });
-      btn.disabled = false; btn.textContent = "✅ Terima & Sinkronkan";
+      btn.disabled = false; btn.textContent = "✅ Terima Ajuan";
 
       if (res && res.status === "error") return;
       if (res && res.status === "success") applyServerSarprasSync(res);
       closeModal("modalTerimaAjuanSarpras");
       renderBidangWorkspace();
-      showToast("Ajuan diterima! Masuk List Sarpras, memotong Proker Sarpras & tercatat di Laporan Keuangan Admin.");
+      showToast("Ajuan diterima & berhasil masuk ke List Sarpras!");
     }
 
     function openTolakAjuanModal(idAjuan) {
