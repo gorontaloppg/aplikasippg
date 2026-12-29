@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistem Terpadu PPG — Absensi, Monitoring Musyawarah, Pembelajaran & Rekapan</title>
+  <title>Sistem Terpadu PPG v5.4 — Absensi, Monitoring Musyawarah, Pembelajaran &amp; Executive Analytics</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1083,86 +1084,193 @@
           </div>
         </div>
 
-        <!-- ==================== TAB 6 (KHUSUS ADMIN): REKAPAN PENGAJAR, SISWA & KEHADIRAN (%) ==================== -->
+        <!-- ==================== TAB 6 (KHUSUS ADMIN): EXECUTIVE ANALYTICS & REKAPAN TERPADU (v5.4) ==================== -->
         <div id="tabContent-rekapan" class="hidden space-y-6">
 
-          <!-- Header Dashboard Rekapan Admin -->
+          <!-- Header Dashboard Rekapan Admin v5.4 -->
           <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-blue-800">
             <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-sky-100">
               <div>
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[11px] font-bold uppercase tracking-wide mb-1">
-                  📊 Executive Analytics &amp; Live Monitoring Admin
+                  📊 Executive Analytics &amp; Live Monitoring Admin • v5.4
                 </div>
-                <h2 class="text-xl font-extrabold text-blue-950">Rekapan Pengajar, Siswa &amp; Kehadiran (%)</h2>
-                <p class="text-xs text-slate-600 mt-0.5">Ringkasan terpadu berdasarkan status MT/Asisten, wilayah Desa &amp; Kelompok, jenjang kelas, serta persentase kehadiran siswa</p>
+                <h2 class="text-xl font-extrabold text-blue-950">Dashboard Rekapan Terpadu PPG</h2>
+                <p class="text-xs text-slate-600 mt-0.5">Analitik grafik interaktif kehadiran musyawarah pengurus, sebaran pengajar (MT/Asisten), matriks generus (PAUD s/d Pra-Nikah), dan kehadiran pembelajaran siswa</p>
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
                 <button type="button" onclick="openLivePengajarModal()" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-                  📡 Live Data Pengajar
+                  📡 Live Pengajar
                 </button>
                 <button type="button" onclick="openLiveSiswaModal()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-                  📡 Live Data Siswa
+                  📡 Live Generus
                 </button>
                 <button type="button" onclick="openLiveKehadiranSiswaModal()" class="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-                  👥 Kehadiran Per Siswa (%)
+                  👥 Kehadiran Siswa (%)
+                </button>
+                <button type="button" onclick="refreshFromServer()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                  🔄 Sinkronisasi
                 </button>
               </div>
             </div>
 
-            <!-- 4 KPI Utama -->
+            <!-- 4 KPI Utama v5.4 -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+              <div class="rounded-2xl p-4 bg-gradient-to-br from-blue-900 to-indigo-800 text-white shadow-md">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Kehadiran Musyawarah</div>
+                <div id="rekapKpiPersenMusy" class="text-3xl font-extrabold mt-1">0%</div>
+                <div class="w-full h-1.5 bg-white/20 rounded-full mt-2 overflow-hidden">
+                  <div id="rekapKpiProgressMusy" class="h-full bg-cyan-300 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div id="rekapKpiSubMusy" class="text-[11px] text-sky-100 mt-1.5 font-medium">0 Rapat • 0 Pengurus terdaftar</div>
+              </div>
+
               <div class="rounded-2xl p-4 bg-gradient-to-br from-teal-800 to-emerald-700 text-white shadow-md">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Total Pengajar</div>
                 <div id="rekapKpiTotalPengajar" class="text-3xl font-extrabold mt-1">0</div>
                 <div id="rekapKpiSubPengajar" class="text-[11px] text-emerald-100 mt-1.5 font-medium">MT: 0 (0%) • Asisten: 0 (0%)</div>
               </div>
 
-              <div class="rounded-2xl p-4 bg-gradient-to-br from-sky-700 to-blue-900 text-white shadow-md">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Total Siswa Aktif</div>
+              <div class="rounded-2xl p-4 bg-gradient-to-br from-sky-700 to-blue-800 text-white shadow-md">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Total Generus / Siswa Aktif</div>
                 <div id="rekapKpiTotalSiswa" class="text-3xl font-extrabold mt-1">0</div>
                 <div id="rekapKpiSubSiswa" class="text-[11px] text-sky-100 mt-1.5 font-medium">0 Desa • 0 Kelompok</div>
               </div>
 
               <div class="rounded-2xl p-4 bg-emerald-50 border border-emerald-200">
-                <div class="text-[11px] font-bold uppercase text-emerald-800">Persentase Kehadiran Siswa</div>
+                <div class="text-[11px] font-bold uppercase text-emerald-800">Kehadiran Pembelajaran Siswa</div>
                 <div id="rekapKpiPersenHadir" class="text-3xl font-extrabold text-emerald-900 mt-1">0%</div>
                 <div class="w-full h-2 bg-emerald-200 rounded-full mt-2 overflow-hidden">
                   <div id="rekapKpiProgressHadir" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
                 </div>
-                <div id="rekapKpiSubHadir" class="text-[11px] text-emerald-800/80 mt-1">0 Hadir dari 0 rekaman</div>
-              </div>
-
-              <div class="rounded-2xl p-4 bg-indigo-50 border border-indigo-200">
-                <div class="text-[11px] font-bold uppercase text-indigo-800">Jumlah Pertemuan (Absensi)</div>
-                <div id="rekapKpiTotalPertemuan" class="text-3xl font-extrabold text-indigo-950 mt-1">0</div>
-                <div id="rekapKpiSubPertemuan" class="text-[11px] text-indigo-800/80 mt-1.5">Total sesi pertemuan tercatat</div>
+                <div id="rekapKpiSubHadir" class="text-[11px] text-emerald-800/80 mt-1">0 Hadir • 0 sesi pertemuan</div>
+                <span id="rekapKpiTotalPertemuan" class="hidden">0</span>
+                <span id="rekapKpiSubPertemuan" class="hidden"></span>
               </div>
             </div>
 
-            <!-- Sub-Navigasi Bagian Rekapan -->
+            <!-- Sub-Navigasi 5 Bagian Rekapan -->
             <div class="flex flex-wrap items-center gap-2 mt-5 pt-4 border-t border-sky-100">
               <span class="text-xs font-bold text-slate-500 mr-1">Tampilkan Bagian:</span>
               <button type="button" onclick="switchRekapanSubView('all')" id="rekapSubBtn-all" class="rekap-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-blue-900 text-white shadow-sm transition">
                 📋 Semua Rekapan
               </button>
+              <button type="button" onclick="switchRekapanSubView('musyawarah')" id="rekapSubBtn-musyawarah" class="rekap-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-900 hover:bg-sky-200 transition">
+                🏛️ 1. Musyawarah &amp; Pengurus
+              </button>
               <button type="button" onclick="switchRekapanSubView('pengajar')" id="rekapSubBtn-pengajar" class="rekap-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-900 hover:bg-sky-200 transition">
-                👨‍🏫 1. Rekapan Pengajar
+                👨‍🏫 2. Pengajar (MT/Asisten)
               </button>
               <button type="button" onclick="switchRekapanSubView('siswa')" id="rekapSubBtn-siswa" class="rekap-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-900 hover:bg-sky-200 transition">
-                🎓 2. Rekapan Siswa
+                🎓 3. Matriks Generus
               </button>
               <button type="button" onclick="switchRekapanSubView('kehadiran')" id="rekapSubBtn-kehadiran" class="rekap-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-900 hover:bg-sky-200 transition">
-                📈 3. Rekapan Kehadiran (%)
+                📈 4. Kehadiran Siswa (%)
               </button>
             </div>
           </div>
 
-          <!-- ==================== BAGIAN 1: REKAPAN PENGAJAR ==================== -->
+          <!-- ==================== BAGIAN 1: REKAPAN MUSYAWARAH & PENGURUS ==================== -->
+          <div id="rekapSection-musyawarah" class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-blue-700 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-sky-100">
+              <div>
+                <h3 class="text-lg font-extrabold text-blue-950">🏛️ 1. Rekapan Kehadiran Musyawarah &amp; Pengurus PPG</h3>
+                <p class="text-xs text-slate-600">Statistik kehadiran musyawarah per rapat, per pengurus, dan agregasi wilayah Desa (tersinkron otomatis dari Data Pengurus &amp; Absensi Musyawarah)</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-xl">
+                <label for="filterRekapMusyBulan" class="text-xs font-bold text-blue-950">Bulan:</label>
+                <select id="filterRekapMusyBulan" onchange="renderAdminRekapanMusyawarah()" class="px-2 py-1 rounded-lg border border-blue-200 bg-white text-xs font-bold text-blue-950 outline-none">
+                  <option value="ALL">Semua Bulan</option>
+                </select>
+                <label for="filterRekapMusyTahun" class="text-xs font-bold text-blue-950 ml-1">Tahun:</label>
+                <select id="filterRekapMusyTahun" onchange="renderAdminRekapanMusyawarah()" class="px-2 py-1 rounded-lg border border-blue-200 bg-white text-xs font-bold text-blue-950 outline-none">
+                  <option value="ALL">Semua Tahun</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Ringkasan Mini Musyawarah -->
+            <div id="rekapMusySummaryStrip" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+
+            <!-- Grafik Chart.js Musyawarah -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div class="lg:col-span-2 rounded-2xl border border-sky-200 bg-white p-4">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-blue-950 mb-2">📈 Tren Persentase Kehadiran Per Rapat Musyawarah (%)</div>
+                <div class="relative h-64">
+                  <canvas id="chartRekapMusyTrend"></canvas>
+                </div>
+              </div>
+              <div class="rounded-2xl border border-sky-200 bg-white p-4">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-blue-950 mb-2">🍩 Proporsi Status Kehadiran</div>
+                <div class="relative h-64">
+                  <canvas id="chartRekapMusyStatus"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1A. Rekap Kehadiran Musyawarah Per Desa -->
+            <div>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-blue-950 mb-3 flex items-center gap-2">
+                <span class="w-2 h-4 bg-blue-600 rounded-full inline-block"></span>
+                A. Rekapan Kehadiran Musyawarah Per Desa (Lookup Data Pengurus)
+              </h4>
+              <div class="overflow-x-auto rounded-xl border border-sky-200">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-blue-900 text-white text-xs uppercase">
+                    <tr>
+                      <th class="px-3 py-2.5 text-center w-12">No</th>
+                      <th class="px-4 py-2.5">Desa</th>
+                      <th class="px-3 py-2.5 text-center">Jml Pengurus</th>
+                      <th class="px-3 py-2.5 text-center">Hadir</th>
+                      <th class="px-3 py-2.5 text-center">Izin</th>
+                      <th class="px-3 py-2.5 text-center">Sakit</th>
+                      <th class="px-3 py-2.5 text-center">Alpa</th>
+                      <th class="px-4 py-2.5 w-48">Persentase Hadir (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tableRekapMusyDesaBody" class="divide-y divide-sky-100 bg-white"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 1B. Rekap Kehadiran Per Pengurus -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-blue-950 flex items-center gap-2">
+                  <span class="w-2 h-4 bg-indigo-500 rounded-full inline-block"></span>
+                  B. Rekapan Kehadiran Per Pengurus PPG
+                </h4>
+                <div class="flex flex-wrap items-center gap-2">
+                  <select id="filterRekapMusyDesa" onchange="renderRekapMusyPengurusTable()" class="px-3 py-1.5 rounded-xl border border-sky-200 bg-white text-xs font-bold text-slate-800 outline-none">
+                    <option value="ALL">Semua Desa</option>
+                  </select>
+                  <input id="searchRekapMusyPengurus" type="text" oninput="renderRekapMusyPengurusTable()" placeholder="Cari nama / dapukan..." class="px-3 py-1.5 rounded-xl border border-sky-200 bg-white text-xs font-semibold text-slate-800 outline-none w-48" />
+                </div>
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-sky-200 max-h-[420px] overflow-y-auto">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-slate-800 text-white text-xs uppercase sticky top-0 z-10">
+                    <tr>
+                      <th class="px-3 py-2.5 text-center w-12">No</th>
+                      <th class="px-4 py-2.5">Nama Pengurus</th>
+                      <th class="px-4 py-2.5">Dapukan</th>
+                      <th class="px-4 py-2.5">Desa / Kelompok</th>
+                      <th class="px-3 py-2.5 text-center">Rapat</th>
+                      <th class="px-3 py-2.5 text-center">H / I / S / A</th>
+                      <th class="px-4 py-2.5 w-48">Persentase Hadir (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tableRekapMusyPengurusBody" class="divide-y divide-sky-100 bg-white"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== BAGIAN 2: REKAPAN PENGAJAR ==================== -->
           <div id="rekapSection-pengajar" class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-teal-600 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-sky-100">
               <div>
-                <h3 class="text-lg font-extrabold text-teal-950">👨‍🏫 1. Rekapan Pengajar (MT / Asisten, Desa &amp; Kelompok)</h3>
+                <h3 class="text-lg font-extrabold text-teal-950">👨‍🏫 2. Rekapan Pengajar (MT / Asisten, Desa &amp; Kelompok)</h3>
                 <p class="text-xs text-slate-600">Distribusi tenaga pendidik berdasarkan status MT &amp; Asisten serta sebaran tiap Desa dan Kelompok</p>
               </div>
               <button type="button" onclick="openLivePengajarModal()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
@@ -1170,7 +1278,23 @@
               </button>
             </div>
 
-            <!-- 1A. Rekapan Pengajar Berdasarkan Status MT / Asisten -->
+            <!-- Grafik Chart.js Pengajar -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div class="rounded-2xl border border-teal-200 bg-white p-4">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-teal-950 mb-2">🍩 Proporsi Status MT vs Asisten</div>
+                <div class="relative h-60">
+                  <canvas id="chartRekapPengajarStatus"></canvas>
+                </div>
+              </div>
+              <div class="lg:col-span-2 rounded-2xl border border-teal-200 bg-white p-4">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-teal-950 mb-2">📊 Sebaran Pengajar Per Desa (MT &amp; Asisten)</div>
+                <div class="relative h-60">
+                  <canvas id="chartRekapPengajarDesa"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2A. Rekapan Pengajar Berdasarkan Status MT / Asisten -->
             <div>
               <h4 class="text-xs font-extrabold uppercase tracking-wider text-teal-900 mb-3 flex items-center gap-2">
                 <span class="w-2 h-4 bg-teal-500 rounded-full inline-block"></span>
@@ -1194,7 +1318,7 @@
               </div>
             </div>
 
-            <!-- 1B. Rekapan Pengajar Berdasarkan Desa -->
+            <!-- 2B. Rekapan Pengajar Berdasarkan Desa -->
             <div>
               <h4 class="text-xs font-extrabold uppercase tracking-wider text-teal-900 mb-3 flex items-center gap-2">
                 <span class="w-2 h-4 bg-emerald-500 rounded-full inline-block"></span>
@@ -1219,7 +1343,7 @@
               </div>
             </div>
 
-            <!-- 1C. Rekapan Pengajar Berdasarkan Kelompok -->
+            <!-- 2C. Rekapan Pengajar Berdasarkan Kelompok -->
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <h4 class="text-xs font-extrabold uppercase tracking-wider text-teal-900 flex items-center gap-2">
@@ -1250,30 +1374,46 @@
             </div>
           </div>
 
-          <!-- ==================== BAGIAN 2: REKAPAN SISWA ==================== -->
+          <!-- ==================== BAGIAN 3: MATRIKS GENERUS / SISWA (PAUD vs CABERAWIT SD) ==================== -->
           <div id="rekapSection-siswa" class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-sky-600 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-sky-100">
               <div>
-                <h3 class="text-lg font-extrabold text-blue-950">🎓 2. Rekapan Siswa / Generus (Desa, Kelompok &amp; Jenjang)</h3>
-                <p class="text-xs text-slate-600">Statistik jumlah siswa berdasarkan wilayah Desa, Kelompok, dan Jenjang Pendidikan PPG</p>
+                <h3 class="text-lg font-extrabold text-blue-950">🎓 3. Matriks Generus / Siswa (PAUD, Caberawit SD, Pra-Remaja, Remaja &amp; Pra-Nikah)</h3>
+                <p class="text-xs text-slate-600">Pemisahan kategori PAUD vs Caberawit (SD Kelas 1–6), sebaran gender L/P, serta klik angka untuk membuka live daftar siswa terfilter</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <select id="filterRekapSiswaStatus" onchange="renderAdminRekapanSiswa()" class="px-3 py-2 rounded-xl border border-sky-200 bg-sky-50 text-xs font-bold text-blue-950 outline-none">
+                <select id="filterGenStatus" onchange="renderAdminRekapanSiswa()" class="px-3 py-2 rounded-xl border border-sky-200 bg-sky-50 text-xs font-bold text-blue-950 outline-none">
                   <option value="Aktif">Status: Siswa Aktif</option>
                   <option value="ALL">Status: Semua Siswa</option>
                   <option value="Non-Aktif">Status: Non-Aktif</option>
                 </select>
                 <button type="button" onclick="openLiveSiswaModal()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-                  👁️ Lihat Live Data Siswa
+                  👁️ Lihat Live Data Generus
                 </button>
               </div>
             </div>
 
-            <!-- 2A. Rekapan Siswa Berdasarkan Desa -->
+            <!-- Grafik Chart.js Generus -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-sky-200 bg-white p-4">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-blue-950 mb-2">📊 Distribusi Generus Per Kategori Jenjang (Laki-laki vs Perempuan)</div>
+                <div class="relative h-64">
+                  <canvas id="chartRekapGenerusJenjang"></canvas>
+                </div>
+              </div>
+              <div class="rounded-2xl border border-sky-200 bg-white p-4">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-blue-950 mb-2">🏘️ Total Generus Per Desa</div>
+                <div class="relative h-64">
+                  <canvas id="chartRekapGenerusDesa"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3A. Matriks Generus Per Desa -->
             <div>
               <h4 class="text-xs font-extrabold uppercase tracking-wider text-blue-950 mb-3 flex items-center gap-2">
                 <span class="w-2 h-4 bg-blue-600 rounded-full inline-block"></span>
-                A. Rekapan Siswa Per Desa
+                A. Matriks Generus Per Desa (PAUD Terpisah dari Caberawit SD)
               </h4>
               <div class="overflow-x-auto rounded-xl border border-sky-200">
                 <table class="w-full text-sm text-left">
@@ -1283,12 +1423,13 @@
                       <th class="px-4 py-2.5">Nama Desa</th>
                       <th class="px-3 py-2.5 text-center">Kelompok</th>
                       <th class="px-3 py-2.5 text-center">L / P</th>
-                      <th class="px-3 py-2.5 text-center">Caberawit</th>
+                      <th class="px-3 py-2.5 text-center">PAUD</th>
+                      <th class="px-3 py-2.5 text-center">Caberawit (SD)</th>
                       <th class="px-3 py-2.5 text-center">Pra-Remaja</th>
                       <th class="px-3 py-2.5 text-center">Remaja</th>
                       <th class="px-3 py-2.5 text-center">Pra-Nikah</th>
-                      <th class="px-4 py-2.5 text-center">Total Siswa</th>
-                      <th class="px-4 py-2.5 w-36">Persentase</th>
+                      <th class="px-4 py-2.5 text-center">Total</th>
+                      <th class="px-4 py-2.5 w-32">Persentase</th>
                       <th class="px-4 py-2.5 text-center">Live Data</th>
                     </tr>
                   </thead>
@@ -1297,12 +1438,12 @@
               </div>
             </div>
 
-            <!-- 2B. Rekapan Siswa Berdasarkan Kelompok -->
+            <!-- 3B. Matriks Generus Per Kelompok -->
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <h4 class="text-xs font-extrabold uppercase tracking-wider text-blue-950 flex items-center gap-2">
                   <span class="w-2 h-4 bg-sky-500 rounded-full inline-block"></span>
-                  B. Rekapan Siswa Per Kelompok
+                  B. Matriks Generus Per Kelompok
                 </h4>
                 <select id="filterRekapSiswaDesa" onchange="renderRekapSiswaKelompokTable()" class="px-3 py-1.5 rounded-xl border border-sky-200 bg-white text-xs font-bold text-slate-800 outline-none">
                   <option value="ALL">Semua Desa</option>
@@ -1316,12 +1457,13 @@
                       <th class="px-4 py-2.5">Desa</th>
                       <th class="px-4 py-2.5">Kelompok</th>
                       <th class="px-3 py-2.5 text-center">L / P</th>
-                      <th class="px-3 py-2.5 text-center">Caberawit</th>
+                      <th class="px-3 py-2.5 text-center">PAUD</th>
+                      <th class="px-3 py-2.5 text-center">Caberawit (SD)</th>
                       <th class="px-3 py-2.5 text-center">Pra-Remaja</th>
                       <th class="px-3 py-2.5 text-center">Remaja</th>
                       <th class="px-3 py-2.5 text-center">Pra-Nikah</th>
-                      <th class="px-4 py-2.5 text-center">Total Siswa</th>
-                      <th class="px-4 py-2.5 w-36">Persentase</th>
+                      <th class="px-4 py-2.5 text-center">Total</th>
+                      <th class="px-4 py-2.5 w-32">Persentase</th>
                       <th class="px-4 py-2.5 text-center">Live Data</th>
                     </tr>
                   </thead>
@@ -1330,11 +1472,11 @@
               </div>
             </div>
 
-            <!-- 2C. Rekapan Siswa Berdasarkan Jenjang -->
+            <!-- 3C. Rekapan Rinci Per Jenjang / Kelas -->
             <div>
               <h4 class="text-xs font-extrabold uppercase tracking-wider text-blue-950 mb-3 flex items-center gap-2">
                 <span class="w-2 h-4 bg-cyan-500 rounded-full inline-block"></span>
-                C. Rekapan Siswa Per Jenjang / Kelas
+                C. Rekapan Rinci Per Jenjang / Kelas
               </h4>
               <div class="overflow-x-auto rounded-xl border border-sky-200">
                 <table class="w-full text-sm text-left">
@@ -1356,12 +1498,12 @@
             </div>
           </div>
 
-          <!-- ==================== BAGIAN 3: REKAPAN KEHADIRAN SISWA (%) ==================== -->
+          <!-- ==================== BAGIAN 4: REKAPAN KEHADIRAN SISWA (%) ==================== -->
           <div id="rekapSection-kehadiran" class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-indigo-600 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-sky-100">
               <div>
-                <h3 class="text-lg font-extrabold text-indigo-950">📈 3. Rekapan Kehadiran Siswa dalam Persentase (%)</h3>
-                <p class="text-xs text-slate-600">Rekap persentase kehadiran &amp; jumlah pertemuan berdasarkan absensi untuk masing-masing Desa, Kelompok, serta per Siswa</p>
+                <h3 class="text-lg font-extrabold text-indigo-950">📈 4. Rekapan Kehadiran Pembelajaran Siswa (%)</h3>
+                <p class="text-xs text-slate-600">Rekap persentase kehadiran &amp; jumlah pertemuan berdasarkan absensi pembelajaran untuk masing-masing Desa, Kelompok, serta per Siswa</p>
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
@@ -1377,12 +1519,20 @@
                 </div>
 
                 <button type="button" onclick="openLiveKehadiranSiswaModal()" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-                  👥 Lihat Rekapan Kehadiran Per Siswa (%)
+                  👥 Kehadiran Per Siswa (%)
                 </button>
               </div>
             </div>
 
-            <!-- 3A. Rekapan Kehadiran Masing-masing Desa -->
+            <!-- Grafik Chart.js Kehadiran Siswa Per Desa -->
+            <div class="rounded-2xl border border-indigo-200 bg-white p-4">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-950 mb-2">📊 Perbandingan Persentase Kehadiran Siswa Per Desa (%)</div>
+              <div class="relative h-60">
+                <canvas id="chartRekapKehadiranDesa"></canvas>
+              </div>
+            </div>
+
+            <!-- 4A. Rekapan Kehadiran Masing-masing Desa -->
             <div>
               <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-950 mb-3 flex items-center gap-2">
                 <span class="w-2 h-4 bg-indigo-600 rounded-full inline-block"></span>
@@ -1396,7 +1546,7 @@
                       <th class="px-4 py-2.5">Desa</th>
                       <th class="px-3 py-2.5 text-center">Jml Kelompok</th>
                       <th class="px-3 py-2.5 text-center">Jml Siswa</th>
-                      <th class="px-4 py-2.5 text-center">Jml Pertemuan (Absensi)</th>
+                      <th class="px-4 py-2.5 text-center">Jml Pertemuan</th>
                       <th class="px-4 py-2.5 text-center">Hadir / Total</th>
                       <th class="px-4 py-2.5 text-center">S / I / A</th>
                       <th class="px-4 py-2.5 w-48">Persentase Kehadiran</th>
@@ -1408,7 +1558,7 @@
               </div>
             </div>
 
-            <!-- 3B. Rekapan Kehadiran Masing-masing Kelompok -->
+            <!-- 4B. Rekapan Kehadiran Masing-masing Kelompok -->
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-950 flex items-center gap-2">
@@ -1427,7 +1577,7 @@
                       <th class="px-4 py-2.5">Desa</th>
                       <th class="px-4 py-2.5">Kelompok</th>
                       <th class="px-3 py-2.5 text-center">Jml Siswa</th>
-                      <th class="px-4 py-2.5 text-center">Jml Pertemuan (Absensi)</th>
+                      <th class="px-4 py-2.5 text-center">Jml Pertemuan</th>
                       <th class="px-4 py-2.5 text-center">Hadir / Total</th>
                       <th class="px-4 py-2.5 text-center">S / I / A</th>
                       <th class="px-4 py-2.5 w-48">Persentase Kehadiran</th>
@@ -3127,12 +3277,25 @@
       }
     }
 
+    const CABERAWIT_SD_ONLY_LIST = [
+      "SD Kelas 1",
+      "SD Kelas 2",
+      "SD Kelas 3",
+      "SD Kelas 4",
+      "SD Kelas 5",
+      "SD Kelas 6"
+    ];
+
     function matchesJenjangFilter(itemJenjang, filterVal) {
       if (!filterVal || filterVal === "ALL") return true;
+      const clean = String(itemJenjang || "").trim();
       if (filterVal === "CABERAWIT_ALL") {
-        return CABERAWIT_JENJANG_LIST.includes(String(itemJenjang || "").trim());
+        return CABERAWIT_JENJANG_LIST.includes(clean);
       }
-      return String(itemJenjang || "").trim() === filterVal;
+      if (filterVal === "CABERAWIT_SD") {
+        return CABERAWIT_SD_ONLY_LIST.includes(clean);
+      }
+      return clean === filterVal;
     }
 
     function showToast(msg, isError = false) {
@@ -3242,6 +3405,7 @@
       const bGuruProker = document.getElementById("guruFilterBulanProker");
       const bMusyPengurus = document.getElementById("filterBulanMusyawarahPengurus");
       const bRekapKehadiran = document.getElementById("filterRekapKehadiranBulan");
+      const bRekapMusy = document.getElementById("filterRekapMusyBulan");
       const bLiveKehadiran = document.getElementById("liveKehadiranFilterBulan");
 
       BULAN_OPTIONS.forEach(b => {
@@ -3252,6 +3416,7 @@
         if (bGuruProker) bGuruProker.innerHTML += `<option value="${b}">${b}</option>`;
         if (bMusyPengurus) bMusyPengurus.innerHTML += `<option value="${b}">${b}</option>`;
         if (bRekapKehadiran) bRekapKehadiran.innerHTML += `<option value="${b}">${b}</option>`;
+        if (bRekapMusy) bRekapMusy.innerHTML += `<option value="${b}">${b}</option>`;
         if (bLiveKehadiran) bLiveKehadiran.innerHTML += `<option value="${b}">${b}</option>`;
       });
 
@@ -3281,7 +3446,8 @@
         if (!el) return;
         const isFilterDropdown = id !== "jurnalJenjang" && id !== "inputSiswaJenjang";
         if (isFilterDropdown) {
-          el.innerHTML += `<option value="CABERAWIT_ALL">⭐ Caberawit (PAUD - SD Kelas 6)</option>`;
+          el.innerHTML += `<option value="CABERAWIT_SD">📚 Caberawit SD (SD Kelas 1 - 6)</option>`;
+          el.innerHTML += `<option value="CABERAWIT_ALL">⭐ Caberawit Gabungan (PAUD - SD Kelas 6)</option>`;
         }
         JENJANG_OPTIONS.forEach(j => {
           el.innerHTML += `<option value="${j}">${j}</option>`;
@@ -3329,6 +3495,7 @@
       const selGuruProker = document.getElementById("guruFilterTahunProker");
       const selMusyPengurus = document.getElementById("filterTahunMusyawarahPengurus");
       const selRekapKehadiran = document.getElementById("filterRekapKehadiranTahun");
+      const selRekapMusy = document.getElementById("filterRekapMusyTahun");
 
       const optionsHtml = sortedYears
         .map(y => `<option value="${y}">${y}${y === CURRENT_YEAR ? " (Berjalan)" : ""}</option>`)
@@ -3354,6 +3521,11 @@
         const prevVal = selRekapKehadiran.value || "ALL";
         selRekapKehadiran.innerHTML = `<option value="ALL">Semua Tahun</option>` + optionsHtml;
         selRekapKehadiran.value = prevVal;
+      }
+      if (selRekapMusy) {
+        const prevMusyVal = selRekapMusy.value || "ALL";
+        selRekapMusy.innerHTML = `<option value="ALL">Semua Tahun</option>` + optionsHtml;
+        selRekapMusy.value = prevMusyVal;
       }
     }
 
@@ -4129,6 +4301,7 @@
       state.pengurus = updated;
       renderPengurus();
       renderAbsensiInput();
+      if (state.role === "Admin") renderAdminRekapanAll();
       showToast("Urutan pengurus diperbarui");
       await apiPost("reorderPengurus", { data: state.pengurus });
     }
@@ -4160,6 +4333,7 @@
       state.pengurus = updated;
       renderPengurus();
       renderAbsensiInput();
+      if (state.role === "Admin") renderAdminRekapanAll();
       showToast("Urutan pengurus berhasil digeser");
       await apiPost("reorderPengurus", { data: state.pengurus });
     }
@@ -4209,6 +4383,7 @@
       populatePenerimaSaran();
       renderPengurus();
       renderAbsensiInput();
+      if (state.role === "Admin") renderAdminRekapanAll();
       showToast("Data pengurus berhasil disimpan!");
       await apiPost("savePengurus", { data: record });
     }
@@ -4219,6 +4394,7 @@
       populatePenerimaSaran();
       renderPengurus();
       renderAbsensiInput();
+      if (state.role === "Admin") renderAdminRekapanAll();
       showToast("Data pengurus dihapus.");
       await apiPost("deletePengurus", { id });
     }
@@ -4793,7 +4969,9 @@
       else state.notulensi.unshift(notulRecord);
 
       saveToLocalCache();
+      populateYearDropdowns();
       renderRiwayatMusyawarah();
+      if (state.role === "Admin") renderAdminRekapanAll();
       btnMain.disabled = false;
       btnMain.innerHTML = origText;
 
@@ -5320,6 +5498,7 @@
       state.notulensi = state.notulensi.filter(n => String(n.ID_Musyawarah) !== String(id));
       state.absensi = state.absensi.filter(a => String(a.ID_Musyawarah) !== String(id));
       renderRiwayatMusyawarah();
+      if (state.role === "Admin") renderAdminRekapanAll();
       showToast("Arsip musyawarah dihapus.");
       await apiPost("deleteMusyawarah", { id });
     }
@@ -6352,8 +6531,32 @@
     }
 
     // =========================================================================
-    // 8. TAB 6 KHUSUS ROLE ADMIN: REKAPAN PENGAJAR, SISWA & KEHADIRAN (%)
+    // 8. TAB 6 KHUSUS ROLE ADMIN: EXECUTIVE ANALYTICS & REKAPAN TERPADU (v5.4)
     // =========================================================================
+    window._rekapCharts = window._rekapCharts || {};
+
+    function destroyRekapChart(canvasId) {
+      if (window._rekapCharts && window._rekapCharts[canvasId]) {
+        try { window._rekapCharts[canvasId].destroy(); } catch (_) {}
+        delete window._rekapCharts[canvasId];
+      }
+    }
+
+    function createRekapChart(canvasId, config) {
+      destroyRekapChart(canvasId);
+      if (typeof Chart === "undefined") return null;
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return null;
+      try {
+        const ctx = canvas.getContext("2d");
+        window._rekapCharts[canvasId] = new Chart(ctx, config);
+        return window._rekapCharts[canvasId];
+      } catch (err) {
+        console.warn("Chart render skipped:", canvasId, err);
+        return null;
+      }
+    }
+
     function normGroupKey(val) {
       return String(val || "").trim().toLowerCase().replace(/\s+/g, " ");
     }
@@ -6364,7 +6567,7 @@
     }
 
     function switchRekapanSubView(subName) {
-      const sections = ["pengajar", "siswa", "kehadiran"];
+      const sections = ["musyawarah", "pengajar", "siswa", "kehadiran"];
       sections.forEach(s => {
         const el = document.getElementById(`rekapSection-${s}`);
         if (el) {
@@ -6372,7 +6575,7 @@
         }
       });
 
-      ["all", "pengajar", "siswa", "kehadiran"].forEach(btnKey => {
+      ["all", "musyawarah", "pengajar", "siswa", "kehadiran"].forEach(btnKey => {
         const btn = document.getElementById(`rekapSubBtn-${btnKey}`);
         if (!btn) return;
         if (btnKey === subName) {
@@ -6381,6 +6584,12 @@
           btn.className = "rekap-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-900 hover:bg-sky-200 transition";
         }
       });
+
+      setTimeout(() => {
+        Object.values(window._rekapCharts || {}).forEach(ch => {
+          try { if (ch && typeof ch.resize === "function") ch.resize(); } catch (_) {}
+        });
+      }, 60);
     }
 
     function buildSiswaLookupHelpers() {
@@ -6440,10 +6649,80 @@
       });
     }
 
+    function buildPengurusLookupHelpers() {
+      const byId = new Map();
+      const byName = new Map();
+      (state.pengurus || []).forEach(p => {
+        const pid = String(p.ID_Pengurus || "").trim();
+        if (pid) byId.set(pid, p);
+        const nk = normGroupKey(p.Nama_Pengurus);
+        if (nk && !byName.has(nk)) byName.set(nk, p);
+      });
+      return { byId, byName };
+    }
+
+    function resolvePengurusMeta(absRec, lookup) {
+      const pid = String(absRec.ID_Pengurus || "").trim();
+      const pObj = (pid && lookup.byId.get(pid)) || lookup.byName.get(normGroupKey(absRec.Nama_Pengurus)) || null;
+      return {
+        id: pid || (pObj ? String(pObj.ID_Pengurus || "") : normGroupKey(absRec.Nama_Pengurus)),
+        nama: String((pObj && pObj.Nama_Pengurus) || absRec.Nama_Pengurus || "Pengurus").trim(),
+        dapukan: String((pObj && pObj.Dapukan) || absRec.Dapukan || "-").trim(),
+        desa: String((pObj && pObj.Desa) || "Tanpa Desa").trim() || "Tanpa Desa",
+        kelompok: String((pObj && pObj.Kelompok) || "-").trim() || "-"
+      };
+    }
+
+    function getFilteredMusyawarahData(bulanVal, tahunVal) {
+      const targetMonthIdx = !bulanVal || bulanVal === "ALL" ? -1 : getMonthIndex(bulanVal);
+      const targetYear = !tahunVal || tahunVal === "ALL" ? -1 : Number(tahunVal);
+
+      const matchDate = (tgl) => {
+        if (targetMonthIdx === -1 && targetYear === -1) return true;
+        const clean = String(tgl || "").trim();
+        const m = clean.match(/^(\d{4})-(\d{2})/);
+        if (!m) return false;
+        const y = Number(m[1]);
+        const mIdx = Number(m[2]) - 1;
+        if (targetYear !== -1 && y !== targetYear) return false;
+        if (targetMonthIdx !== -1 && mIdx !== targetMonthIdx) return false;
+        return true;
+      };
+
+      const notulById = new Map();
+      (state.notulensi || []).forEach(n => {
+        const idm = String(n.ID_Musyawarah || "").trim();
+        if (idm) notulById.set(idm, n);
+      });
+
+      const notulensi = (state.notulensi || []).filter(n => matchDate(n.Tanggal));
+      const absensi = (state.absensi || []).filter(a => {
+        const idm = String(a.ID_Musyawarah || "").trim();
+        const nObj = idm ? notulById.get(idm) : null;
+        return matchDate(a.Tanggal || (nObj && nObj.Tanggal) || "");
+      });
+
+      return { notulensi, absensi, notulById };
+    }
+
     function renderAdminRekapanAll() {
       if (state.role !== "Admin") return;
 
-      // Update Top 4 Executive KPI Cards
+      // 1. KPI Musyawarah & Pengurus
+      const absMusyAll = state.absensi || [];
+      const hadirMusyAll = absMusyAll.filter(a => normGroupKey(a.Status) === "hadir").length;
+      const pctMusyAll = formatPct1(hadirMusyAll, absMusyAll.length);
+      const totalRapat = (state.notulensi || []).length;
+      const totalPengurus = (state.pengurus || []).length;
+
+      const elPctMusy = document.getElementById("rekapKpiPersenMusy");
+      const elProgMusy = document.getElementById("rekapKpiProgressMusy");
+      const elSubMusy = document.getElementById("rekapKpiSubMusy");
+      if (elPctMusy) elPctMusy.textContent = `${pctMusyAll}%`;
+      if (elProgMusy) elProgMusy.style.width = `${Math.min(100, pctMusyAll)}%`;
+      if (elSubMusy) elSubMusy.textContent = `${totalRapat} Rapat • ${totalPengurus} Pengurus terdaftar`;
+
+      // 2. KPI Pengajar
       const pengajarList = state.pengajar || [];
       const totalPgj = pengajarList.length;
       const mtCount = pengajarList.filter(p => String(p.Status || "").trim().toUpperCase() === "MT").length;
@@ -6451,17 +6730,23 @@
       const mtPct = formatPct1(mtCount, totalPgj);
       const asPct = formatPct1(asCount, totalPgj);
 
-      document.getElementById("rekapKpiTotalPengajar").textContent = totalPgj;
-      document.getElementById("rekapKpiSubPengajar").textContent = `MT: ${mtCount} (${mtPct}%) • Asisten: ${asCount} (${asPct}%)`;
+      const elTotPgj = document.getElementById("rekapKpiTotalPengajar");
+      const elSubPgj = document.getElementById("rekapKpiSubPengajar");
+      if (elTotPgj) elTotPgj.textContent = totalPgj;
+      if (elSubPgj) elSubPgj.textContent = `MT: ${mtCount} (${mtPct}%) • Asisten: ${asCount} (${asPct}%)`;
 
+      // 3. KPI Generus / Siswa Aktif
       const siswaList = state.siswa || [];
       const siswaAktif = siswaList.filter(s => String(s.Status || "Aktif").trim() === "Aktif");
       const desaSet = new Set(siswaAktif.map(s => normGroupKey(s.Desa)).filter(Boolean));
       const kelSet = new Set(siswaAktif.map(s => `${normGroupKey(s.Desa)}|${normGroupKey(s.Kelompok)}`).filter(k => !k.endsWith("|")));
 
-      document.getElementById("rekapKpiTotalSiswa").textContent = siswaAktif.length;
-      document.getElementById("rekapKpiSubSiswa").textContent = `${desaSet.size} Desa • ${kelSet.size} Kelompok (Total DB: ${siswaList.length})`;
+      const elTotSiswa = document.getElementById("rekapKpiTotalSiswa");
+      const elSubSiswa = document.getElementById("rekapKpiSubSiswa");
+      if (elTotSiswa) elTotSiswa.textContent = siswaAktif.length;
+      if (elSubSiswa) elSubSiswa.textContent = `${desaSet.size} Desa • ${kelSet.size} Kelompok (Total DB: ${siswaList.length})`;
 
+      // 4. KPI Kehadiran Pembelajaran Siswa
       const helpers = buildSiswaLookupHelpers();
       const absAll = state.absensiSiswa || [];
       const hadirAll = absAll.filter(a => String(a.Status || "").trim() === "Hadir").length;
@@ -6475,180 +6760,481 @@
         if (tgl) sessionSet.add(`${normGroupKey(dk.desa)}|${normGroupKey(dk.kelompok)}|${tgl}|${normGroupKey(sesi)}`);
       });
 
-      document.getElementById("rekapKpiPersenHadir").textContent = `${pctHadirAll}%`;
-      document.getElementById("rekapKpiProgressHadir").style.width = `${Math.min(100, pctHadirAll)}%`;
-      document.getElementById("rekapKpiSubHadir").textContent = `${hadirAll} Hadir dari ${absAll.length} rekaman absensi`;
-      document.getElementById("rekapKpiTotalPertemuan").textContent = sessionSet.size;
-      document.getElementById("rekapKpiSubPertemuan").textContent = `Total sesi pertemuan tercatat di semua kelompok`;
+      const elPctHadir = document.getElementById("rekapKpiPersenHadir");
+      const elProgHadir = document.getElementById("rekapKpiProgressHadir");
+      const elSubHadir = document.getElementById("rekapKpiSubHadir");
+      const elTotPert = document.getElementById("rekapKpiTotalPertemuan");
+      const elSubPert = document.getElementById("rekapKpiSubPertemuan");
+      if (elPctHadir) elPctHadir.textContent = `${pctHadirAll}%`;
+      if (elProgHadir) elProgHadir.style.width = `${Math.min(100, pctHadirAll)}%`;
+      if (elSubHadir) elSubHadir.textContent = `${hadirAll}/${absAll.length} Hadir • ${sessionSet.size} sesi pertemuan`;
+      if (elTotPert) elTotPert.textContent = sessionSet.size;
+      if (elSubPert) elSubPert.textContent = `Total sesi pertemuan tercatat di semua kelompok`;
 
+      renderAdminRekapanMusyawarah();
       renderAdminRekapanPengajar();
       renderAdminRekapanSiswa();
       renderAdminRekapanKehadiran();
     }
 
-    // ---------- 8A. REKAPAN PENGAJAR (MT/ASISTEN, DESA, KELOMPOK) ----------
+    // ---------- 8.0. REKAPAN MUSYAWARAH & PENGURUS (v5.4 + CHART.JS) ----------
+    function renderAdminRekapanMusyawarah() {
+      const bulanVal = document.getElementById("filterRekapMusyBulan")?.value || "ALL";
+      const tahunVal = document.getElementById("filterRekapMusyTahun")?.value || "ALL";
+      const { notulensi, absensi, notulById } = getFilteredMusyawarahData(bulanVal, tahunVal);
+      const lookup = buildPengurusLookupHelpers();
+
+      let totalH = 0, totalI = 0, totalS = 0, totalA = 0;
+      absensi.forEach(a => {
+        const st = normGroupKey(a.Status);
+        if (st === "hadir") totalH++;
+        else if (st === "izin") totalI++;
+        else if (st === "sakit") totalS++;
+        else if (st === "alpa") totalA++;
+      });
+      const totalRec = absensi.length;
+      const pctH = formatPct1(totalH, totalRec);
+
+      const stripEl = document.getElementById("rekapMusySummaryStrip");
+      if (stripEl) {
+        stripEl.innerHTML = `
+          <div class="rounded-xl bg-blue-50 border border-blue-200 p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-blue-700">Jumlah Rapat</div>
+            <div class="text-xl font-extrabold text-blue-950">${notulensi.length}</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-emerald-700">Hadir</div>
+            <div class="text-xl font-extrabold text-emerald-900">${totalH} <span class="text-xs font-bold">(${pctH}%)</span></div>
+          </div>
+          <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-amber-700">Izin</div>
+            <div class="text-xl font-extrabold text-amber-900">${totalI} <span class="text-xs font-bold">(${formatPct1(totalI, totalRec)}%)</span></div>
+          </div>
+          <div class="rounded-xl bg-sky-50 border border-sky-200 p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-sky-700">Sakit</div>
+            <div class="text-xl font-extrabold text-sky-900">${totalS} <span class="text-xs font-bold">(${formatPct1(totalS, totalRec)}%)</span></div>
+          </div>
+          <div class="rounded-xl bg-rose-50 border border-rose-200 p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-rose-700">Alpa</div>
+            <div class="text-xl font-extrabold text-rose-900">${totalA} <span class="text-xs font-bold">(${formatPct1(totalA, totalRec)}%)</span></div>
+          </div>
+        `;
+      }
+
+      const rapatMap = new Map();
+      notulensi.forEach(n => {
+        const idm = String(n.ID_Musyawarah || "").trim();
+        if (!idm) return;
+        rapatMap.set(idm, {
+          id: idm,
+          tanggal: String(n.Tanggal || "").trim(),
+          agenda: String(n.Agenda || "Musyawarah").trim(),
+          hadir: 0,
+          total: 0
+        });
+      });
+      absensi.forEach(a => {
+        const idm = String(a.ID_Musyawarah || "").trim();
+        if (!idm) return;
+        if (!rapatMap.has(idm)) {
+          const nObj = notulById.get(idm);
+          rapatMap.set(idm, {
+            id: idm,
+            tanggal: String(a.Tanggal || (nObj && nObj.Tanggal) || "").trim(),
+            agenda: String((nObj && nObj.Agenda) || "Musyawarah").trim(),
+            hadir: 0,
+            total: 0
+          });
+        }
+        const entry = rapatMap.get(idm);
+        entry.total++;
+        if (normGroupKey(a.Status) === "hadir") entry.hadir++;
+      });
+
+      const rapatRows = Array.from(rapatMap.values())
+        .sort((a, b) => a.tanggal.localeCompare(b.tanggal))
+        .slice(-12);
+
+      createRekapChart("chartRekapMusyTrend", {
+        type: "line",
+        data: {
+          labels: rapatRows.length ? rapatRows.map(r => r.tanggal || r.id) : ["Belum ada data"],
+          datasets: [{
+            label: "Kehadiran (%)",
+            data: rapatRows.length ? rapatRows.map(r => formatPct1(r.hadir, r.total)) : [0],
+            borderColor: "#1D4ED8",
+            backgroundColor: "rgba(37, 99, 235, 0.16)",
+            borderWidth: 3,
+            pointBackgroundColor: "#0284C7",
+            pointRadius: 4,
+            fill: true,
+            tension: 0.3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, max: 100, ticks: { callback: v => v + "%" } }
+          }
+        }
+      });
+
+      createRekapChart("chartRekapMusyStatus", {
+        type: "doughnut",
+        data: {
+          labels: ["Hadir", "Izin", "Sakit", "Alpa"],
+          datasets: [{
+            data: totalRec > 0 ? [totalH, totalI, totalS, totalA] : [1, 0, 0, 0],
+            backgroundColor: totalRec > 0 ? ["#10B981", "#F59E0B", "#0284C7", "#F43F5E"] : ["#E2E8F0", "#E2E8F0", "#E2E8F0", "#E2E8F0"],
+            borderWidth: 2,
+            borderColor: "#FFFFFF"
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } }
+        }
+      });
+
+      const desaMap = new Map();
+      (state.pengurus || []).forEach(p => {
+        const desaClean = String(p.Desa || "Tanpa Desa").trim() || "Tanpa Desa";
+        const key = normGroupKey(desaClean);
+        if (!desaMap.has(key)) {
+          desaMap.set(key, { desa: desaClean, pengurusSet: new Set(), hadir: 0, izin: 0, sakit: 0, alpa: 0, total: 0 });
+        }
+        desaMap.get(key).pengurusSet.add(String(p.ID_Pengurus || normGroupKey(p.Nama_Pengurus)));
+      });
+
+      absensi.forEach(a => {
+        const meta = resolvePengurusMeta(a, lookup);
+        const key = normGroupKey(meta.desa);
+        if (!desaMap.has(key)) {
+          desaMap.set(key, { desa: meta.desa, pengurusSet: new Set(), hadir: 0, izin: 0, sakit: 0, alpa: 0, total: 0 });
+        }
+        const entry = desaMap.get(key);
+        entry.pengurusSet.add(meta.id);
+        entry.total++;
+        const st = normGroupKey(a.Status);
+        if (st === "hadir") entry.hadir++;
+        else if (st === "izin") entry.izin++;
+        else if (st === "sakit") entry.sakit++;
+        else if (st === "alpa") entry.alpa++;
+      });
+
+      const desaRows = Array.from(desaMap.values()).sort((a, b) => formatPct1(b.hadir, b.total) - formatPct1(a.hadir, a.total) || a.desa.localeCompare(b.desa));
+
+      const desaSel = document.getElementById("filterRekapMusyDesa");
+      if (desaSel) {
+        const prev = desaSel.value || "ALL";
+        desaSel.innerHTML = `<option value="ALL">Semua Desa (${desaRows.length})</option>` +
+          desaRows.map(r => `<option value="${escapeHtml(r.desa)}">${escapeHtml(r.desa)}</option>`).join("");
+        if (Array.from(desaSel.options).some(o => o.value === prev)) desaSel.value = prev;
+      }
+
+      const tbodyDesa = document.getElementById("tableRekapMusyDesaBody");
+      if (tbodyDesa) {
+        if (!desaRows.length) {
+          tbodyDesa.innerHTML = `<tr><td colspan="8" class="px-4 py-6 text-center text-xs text-slate-400">Belum ada data pengurus atau absensi musyawarah pada periode terpilih.</td></tr>`;
+        } else {
+          tbodyDesa.innerHTML = desaRows.map((r, i) => {
+            const pct = formatPct1(r.hadir, r.total);
+            const barColor = pct >= 80 ? "bg-emerald-500" : pct >= 60 ? "bg-amber-500" : "bg-rose-500";
+            const badgeColor = pct >= 80 ? "bg-emerald-100 text-emerald-900" : pct >= 60 ? "bg-amber-100 text-amber-900" : "bg-rose-100 text-rose-900";
+            return `
+              <tr class="hover:bg-sky-50/70 transition">
+                <td class="px-3 py-2.5 text-center font-bold text-slate-500">${i + 1}</td>
+                <td class="px-4 py-2.5 font-extrabold text-blue-950">${escapeHtml(r.desa)}</td>
+                <td class="px-3 py-2.5 text-center font-bold text-slate-700">${r.pengurusSet.size}</td>
+                <td class="px-3 py-2.5 text-center font-bold text-emerald-700">${r.hadir}</td>
+                <td class="px-3 py-2.5 text-center font-semibold text-amber-700">${r.izin}</td>
+                <td class="px-3 py-2.5 text-center font-semibold text-sky-700">${r.sakit}</td>
+                <td class="px-3 py-2.5 text-center font-semibold text-rose-700">${r.alpa}</td>
+                <td class="px-4 py-2.5">
+                  <div class="flex items-center gap-2">
+                    <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                      <div class="h-full ${barColor} rounded-full" style="width:${pct}%"></div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${badgeColor} min-w-[48px] text-center">${pct}%</span>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join("");
+        }
+      }
+
+      renderRekapMusyPengurusTable();
+    }
+
+    function renderRekapMusyPengurusTable() {
+      const bulanVal = document.getElementById("filterRekapMusyBulan")?.value || "ALL";
+      const tahunVal = document.getElementById("filterRekapMusyTahun")?.value || "ALL";
+      const desaFilter = document.getElementById("filterRekapMusyDesa")?.value || "ALL";
+      const query = (document.getElementById("searchRekapMusyPengurus")?.value || "").toLowerCase().trim();
+      const { absensi } = getFilteredMusyawarahData(bulanVal, tahunVal);
+      const lookup = buildPengurusLookupHelpers();
+
+      const map = new Map();
+      (state.pengurus || []).forEach(p => {
+        const pid = String(p.ID_Pengurus || normGroupKey(p.Nama_Pengurus)).trim();
+        map.set(pid, {
+          id: pid,
+          nama: String(p.Nama_Pengurus || "-").trim(),
+          dapukan: String(p.Dapukan || "-").trim(),
+          desa: String(p.Desa || "Tanpa Desa").trim() || "Tanpa Desa",
+          kelompok: String(p.Kelompok || "-").trim() || "-",
+          hadir: 0, izin: 0, sakit: 0, alpa: 0, total: 0
+        });
+      });
+
+      absensi.forEach(a => {
+        const meta = resolvePengurusMeta(a, lookup);
+        if (!map.has(meta.id)) {
+          map.set(meta.id, {
+            id: meta.id,
+            nama: meta.nama,
+            dapukan: meta.dapukan,
+            desa: meta.desa,
+            kelompok: meta.kelompok,
+            hadir: 0, izin: 0, sakit: 0, alpa: 0, total: 0
+          });
+        }
+        const entry = map.get(meta.id);
+        entry.total++;
+        const st = normGroupKey(a.Status);
+        if (st === "hadir") entry.hadir++;
+        else if (st === "izin") entry.izin++;
+        else if (st === "sakit") entry.sakit++;
+        else if (st === "alpa") entry.alpa++;
+      });
+
+      let rows = Array.from(map.values()).filter(r => {
+        if (desaFilter !== "ALL" && normGroupKey(r.desa) !== normGroupKey(desaFilter)) return false;
+        if (query) {
+          const hay = `${r.nama} ${r.dapukan} ${r.desa} ${r.kelompok}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      rows.sort((a, b) => formatPct1(b.hadir, b.total) - formatPct1(a.hadir, a.total) || b.hadir - a.hadir || a.nama.localeCompare(b.nama));
+
+      const tbody = document.getElementById("tableRekapMusyPengurusBody");
+      if (!tbody) return;
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-6 text-center text-xs text-slate-400">Tidak ada data pengurus yang sesuai filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((r, i) => {
+        const pct = formatPct1(r.hadir, r.total);
+        const barColor = r.total === 0 ? "bg-slate-300" : pct >= 80 ? "bg-emerald-500" : pct >= 60 ? "bg-amber-500" : "bg-rose-500";
+        const badgeColor = r.total === 0 ? "bg-slate-100 text-slate-600" : pct >= 80 ? "bg-emerald-100 text-emerald-900" : pct >= 60 ? "bg-amber-100 text-amber-900" : "bg-rose-100 text-rose-900";
+        return `
+          <tr class="hover:bg-sky-50/70 transition">
+            <td class="px-3 py-2 text-center font-bold text-slate-500">${i + 1}</td>
+            <td class="px-4 py-2 font-bold text-slate-900">${escapeHtml(r.nama)}</td>
+            <td class="px-4 py-2 text-xs font-semibold text-blue-900">${escapeHtml(r.dapukan)}</td>
+            <td class="px-4 py-2 text-xs text-slate-600">${escapeHtml(r.desa)} • ${escapeHtml(r.kelompok)}</td>
+            <td class="px-3 py-2 text-center font-bold text-slate-700">${r.total}</td>
+            <td class="px-3 py-2 text-center text-xs font-semibold text-slate-700">
+              <span class="text-emerald-700 font-bold">${r.hadir}</span> /
+              <span class="text-amber-700">${r.izin}</span> /
+              <span class="text-sky-700">${r.sakit}</span> /
+              <span class="text-rose-700">${r.alpa}</span>
+            </td>
+            <td class="px-4 py-2">
+              <div class="flex items-center gap-2">
+                <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full ${barColor} rounded-full" style="width:${pct}%"></div>
+                </div>
+                <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${badgeColor} min-w-[48px] text-center">${r.total > 0 ? pct + "%" : "-"}</span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // ---------- 8A. REKAPAN PENGAJAR (MT/ASISTEN, DESA, KELOMPOK + CHART.JS) ----------
     function renderAdminRekapanPengajar() {
       const list = state.pengajar || [];
       const total = list.length;
 
       const mtList = list.filter(p => String(p.Status || "").trim().toUpperCase() === "MT");
       const asList = list.filter(p => String(p.Status || "").trim().toLowerCase() === "asisten");
-      const lainList = list.filter(p => {
-        const st = String(p.Status || "").trim().toLowerCase();
-        return st !== "mt" && st !== "asisten";
+      const otherList = list.filter(p => {
+        const s = String(p.Status || "").trim().toLowerCase();
+        return s !== "mt" && s !== "asisten";
       });
 
-      const mtPct = formatPct1(mtList.length, total);
-      const asPct = formatPct1(asList.length, total);
+      const statusRows = [
+        { key: "MT", label: "Muballigh Tugasan (MT)", items: mtList, color: "emerald" },
+        { key: "Asisten", label: "Asisten Pengajar", items: asList, color: "sky" }
+      ];
+      if (otherList.length > 0) {
+        statusRows.push({ key: "ALL", label: "Status Lainnya", items: otherList, color: "slate" });
+      }
 
-      // Cards Status MT / Asisten
+      createRekapChart("chartRekapPengajarStatus", {
+        type: "doughnut",
+        data: {
+          labels: otherList.length > 0 ? ["MT", "Asisten", "Lainnya"] : ["MT", "Asisten"],
+          datasets: [{
+            data: total > 0
+              ? (otherList.length > 0 ? [mtList.length, asList.length, otherList.length] : [mtList.length, asList.length])
+              : [1, 0],
+            backgroundColor: total > 0 ? ["#0D9488", "#0284C7", "#64748B"] : ["#E2E8F0", "#E2E8F0"],
+            borderWidth: 2,
+            borderColor: "#FFFFFF"
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } }
+        }
+      });
+
       const cardsEl = document.getElementById("rekapPengajarStatusCards");
       if (cardsEl) {
-        cardsEl.innerHTML = `
-          <div class="rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50/80 to-white p-4 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-xs font-extrabold uppercase text-emerald-800">Status: MT (Mubaligh Tugasan)</div>
-              <div class="flex items-baseline gap-2 mt-1">
-                <span class="text-2xl font-extrabold text-emerald-950">${mtList.length} Pengajar</span>
-                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">${mtPct}%</span>
+        cardsEl.innerHTML = statusRows.slice(0, 2).map(r => {
+          const pct = formatPct1(r.items.length, total);
+          const laki = r.items.filter(x => String(x.Jenis_Kelamin || "").trim() === "Laki-laki").length;
+          const peremp = r.items.filter(x => String(x.Jenis_Kelamin || "").trim() === "Perempuan").length;
+          const bgCls = r.key === "MT" ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-sky-50 border-sky-200 text-sky-950";
+          const barCls = r.key === "MT" ? "bg-emerald-600" : "bg-sky-600";
+          return `
+            <div class="rounded-2xl p-4 border ${bgCls} flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-extrabold uppercase tracking-wide opacity-80">${escapeHtml(r.label)}</div>
+                  <div class="text-3xl font-extrabold mt-0.5">${r.items.length} <span class="text-sm font-bold opacity-75">(${pct}%)</span></div>
+                </div>
+                <button type="button" onclick="openLivePengajarModal({ status: '${r.key}' })" class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-xs font-bold shadow-sm border border-slate-200 transition">
+                  👁️ Lihat Data
+                </button>
               </div>
-              <div class="w-44 h-2 bg-emerald-100 rounded-full mt-2 overflow-hidden">
-                <div class="h-full bg-emerald-600 rounded-full" style="width:${mtPct}%"></div>
+              <div class="w-full h-2 bg-white/80 rounded-full overflow-hidden">
+                <div class="h-full ${barCls} rounded-full" style="width:${pct}%"></div>
               </div>
+              <div class="text-[11px] font-semibold opacity-80">Laki-laki: ${laki} • Perempuan: ${peremp}</div>
             </div>
-            <button type="button" onclick="openLivePengajarModal({ status: 'MT' })" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
-              👁️ Live MT
-            </button>
-          </div>
-
-          <div class="rounded-2xl border border-sky-200 bg-gradient-to-r from-sky-50/80 to-white p-4 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-xs font-extrabold uppercase text-sky-800">Status: Asisten Pengajar</div>
-              <div class="flex items-baseline gap-2 mt-1">
-                <span class="text-2xl font-extrabold text-sky-950">${asList.length} Pengajar</span>
-                <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">${asPct}%</span>
-              </div>
-              <div class="w-44 h-2 bg-sky-100 rounded-full mt-2 overflow-hidden">
-                <div class="h-full bg-sky-600 rounded-full" style="width:${asPct}%"></div>
-              </div>
-            </div>
-            <button type="button" onclick="openLivePengajarModal({ status: 'Asisten' })" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
-              👁️ Live Asisten
-            </button>
-          </div>
-        `;
+          `;
+        }).join("");
       }
 
-      // Table Status MT / Asisten
-      const statusBody = document.getElementById("tableRekapPengajarStatusBody");
-      if (statusBody) {
-        const statusGroups = [
-          { label: "MT (Mubaligh Tugasan)", filterVal: "MT", items: mtList, badge: "bg-emerald-100 text-emerald-800", bar: "bg-emerald-500" },
-          { label: "Asisten", filterVal: "Asisten", items: asList, badge: "bg-sky-100 text-sky-800", bar: "bg-sky-500" }
-        ];
-        if (lainList.length > 0) {
-          statusGroups.push({ label: "Status Lainnya", filterVal: "ALL", items: lainList, badge: "bg-slate-100 text-slate-700", bar: "bg-slate-500" });
-        }
-
+      const tbodyStatus = document.getElementById("tableRekapPengajarStatusBody");
+      if (tbodyStatus) {
         if (!total) {
-          statusBody.innerHTML = `<tr><td colspan="6" class="p-5 text-center text-slate-400">Belum ada data pengajar.</td></tr>`;
+          tbodyStatus.innerHTML = `<tr><td colspan="6" class="px-4 py-6 text-center text-xs text-slate-400">Belum ada data pengajar.</td></tr>`;
         } else {
-          statusBody.innerHTML = statusGroups
-            .map(g => {
-              const laki = g.items.filter(x => String(x.Jenis_Kelamin || "").trim() === "Laki-laki").length;
-              const peremp = g.items.filter(x => String(x.Jenis_Kelamin || "").trim() === "Perempuan").length;
-              const pct = formatPct1(g.items.length, total);
-              return `
-                <tr class="hover:bg-teal-50/40">
-                  <td class="px-4 py-3 font-extrabold text-slate-900">
-                    <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${g.badge}">${escapeHtml(g.label)}</span>
-                  </td>
-                  <td class="px-4 py-3 text-center font-bold text-sky-800">${laki}</td>
-                  <td class="px-4 py-3 text-center font-bold text-pink-700">${peremp}</td>
-                  <td class="px-4 py-3 text-center font-extrabold text-slate-900">${g.items.length}</td>
-                  <td class="px-4 py-3">
-                    <div class="flex items-center gap-2">
-                      <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-                        <div class="h-full ${g.bar} rounded-full" style="width:${pct}%"></div>
-                      </div>
-                      <span class="text-xs font-extrabold text-slate-800 w-12 text-right">${pct}%</span>
+          tbodyStatus.innerHTML = statusRows.map(r => {
+            const pct = formatPct1(r.items.length, total);
+            const laki = r.items.filter(x => String(x.Jenis_Kelamin || "").trim() === "Laki-laki").length;
+            const peremp = r.items.filter(x => String(x.Jenis_Kelamin || "").trim() === "Perempuan").length;
+            return `
+              <tr class="hover:bg-teal-50/60 transition">
+                <td class="px-4 py-2.5 font-extrabold text-slate-900">${escapeHtml(r.label)}</td>
+                <td class="px-4 py-2.5 text-center font-bold text-blue-800">${laki}</td>
+                <td class="px-4 py-2.5 text-center font-bold text-pink-700">${peremp}</td>
+                <td class="px-4 py-2.5 text-center font-extrabold text-teal-900">${r.items.length}</td>
+                <td class="px-4 py-2.5">
+                  <div class="flex items-center gap-2">
+                    <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-teal-600 rounded-full" style="width:${pct}%"></div>
                     </div>
-                  </td>
-                  <td class="px-4 py-3 text-center">
-                    <button type="button" onclick="openLivePengajarModal({ status: '${g.filterVal}' })" class="px-3 py-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-900 text-xs font-bold transition">
-                      👁️ Lihat Live Data
-                    </button>
-                  </td>
-                </tr>
-              `;
-            })
-            .join("");
+                    <span class="text-xs font-extrabold text-teal-900 min-w-[42px] text-right">${pct}%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-2.5 text-center">
+                  <button type="button" onclick="openLivePengajarModal({ status: '${r.key}' })" class="px-3 py-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-900 text-xs font-bold transition">👁️ Live</button>
+                </td>
+              </tr>
+            `;
+          }).join("");
         }
       }
 
-      // Grouping Per Desa
       const desaMap = new Map();
       list.forEach(p => {
-        const desaLabel = String(p.Desa || "Tanpa Desa").trim() || "Tanpa Desa";
-        const desaKey = normGroupKey(desaLabel);
-        if (!desaMap.has(desaKey)) {
-          desaMap.set(desaKey, { desa: desaLabel, kelompokSet: new Set(), mt: 0, asisten: 0, total: 0 });
+        const desaClean = String(p.Desa || "Tanpa Desa").trim() || "Tanpa Desa";
+        const key = normGroupKey(desaClean);
+        if (!desaMap.has(key)) {
+          desaMap.set(key, { desa: desaClean, kelSet: new Set(), mt: 0, asisten: 0, total: 0 });
         }
-        const entry = desaMap.get(desaKey);
-        const kelKey = normGroupKey(p.Kelompok);
-        if (kelKey) entry.kelompokSet.add(kelKey);
+        const entry = desaMap.get(key);
+        const kelClean = String(p.Kelompok || "").trim();
+        if (kelClean) entry.kelSet.add(normGroupKey(kelClean));
         const st = String(p.Status || "").trim().toLowerCase();
         if (st === "mt") entry.mt++;
         else if (st === "asisten") entry.asisten++;
         entry.total++;
       });
 
-      const desaRows = Array.from(desaMap.values()).sort((a, b) => a.desa.localeCompare(b.desa));
+      const desaRows = Array.from(desaMap.values()).sort((a, b) => b.total - a.total || a.desa.localeCompare(b.desa));
 
-      // Populate Filter Desa dropdown for Pengajar Kelompok
-      const selDesaPgj = document.getElementById("filterRekapPengajarDesa");
-      if (selDesaPgj) {
-        const prev = selDesaPgj.value || "ALL";
-        selDesaPgj.innerHTML = `<option value="ALL">Semua Desa (${desaRows.length})</option>` +
-          desaRows.map(d => `<option value="${escapeHtml(d.desa)}">${escapeHtml(d.desa)}</option>`).join("");
-        if (Array.from(selDesaPgj.options).some(o => o.value === prev)) {
-          selDesaPgj.value = prev;
+      createRekapChart("chartRekapPengajarDesa", {
+        type: "bar",
+        data: {
+          labels: desaRows.length ? desaRows.map(r => r.desa) : ["Belum ada data"],
+          datasets: [
+            { label: "MT", data: desaRows.length ? desaRows.map(r => r.mt) : [0], backgroundColor: "#0D9488", borderRadius: 4 },
+            { label: "Asisten", data: desaRows.length ? desaRows.map(r => r.asisten) : [0], backgroundColor: "#0284C7", borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: {
+            x: { stacked: true },
+            y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } }
+          }
         }
+      });
+
+      const desaSel = document.getElementById("filterRekapPengajarDesa");
+      if (desaSel) {
+        const prev = desaSel.value || "ALL";
+        desaSel.innerHTML = `<option value="ALL">Semua Desa (${desaRows.length})</option>` +
+          desaRows.map(r => `<option value="${escapeHtml(r.desa)}">${escapeHtml(r.desa)}</option>`).join("");
+        if (Array.from(desaSel.options).some(o => o.value === prev)) desaSel.value = prev;
       }
 
-      const desaBody = document.getElementById("tableRekapPengajarDesaBody");
-      if (desaBody) {
+      const tbodyDesa = document.getElementById("tableRekapPengajarDesaBody");
+      if (tbodyDesa) {
         if (!desaRows.length) {
-          desaBody.innerHTML = `<tr><td colspan="8" class="p-5 text-center text-slate-400">Belum ada data pengajar per desa.</td></tr>`;
+          tbodyDesa.innerHTML = `<tr><td colspan="8" class="px-4 py-6 text-center text-xs text-slate-400">Belum ada data pengajar per desa.</td></tr>`;
         } else {
-          desaBody.innerHTML = desaRows
-            .map((d, idx) => {
-              const pct = formatPct1(d.total, total);
-              return `
-                <tr class="hover:bg-sky-50/60">
-                  <td class="px-3 py-2.5 text-center font-bold text-slate-500">${idx + 1}</td>
-                  <td class="px-4 py-2.5 font-extrabold text-slate-900">${escapeHtml(d.desa)}</td>
-                  <td class="px-4 py-2.5 text-center font-bold text-slate-700">${d.kelompokSet.size}</td>
-                  <td class="px-4 py-2.5 text-center font-bold text-emerald-700">${d.mt}</td>
-                  <td class="px-4 py-2.5 text-center font-bold text-sky-700">${d.asisten}</td>
-                  <td class="px-4 py-2.5 text-center font-extrabold text-slate-900">${d.total}</td>
-                  <td class="px-4 py-2.5">
-                    <div class="flex items-center gap-2">
-                      <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-                        <div class="h-full bg-teal-600 rounded-full" style="width:${pct}%"></div>
-                      </div>
-                      <span class="text-xs font-extrabold text-slate-700 w-12 text-right">${pct}%</span>
+          tbodyDesa.innerHTML = desaRows.map((r, i) => {
+            const pct = formatPct1(r.total, total);
+            return `
+              <tr class="hover:bg-sky-50/70 transition">
+                <td class="px-3 py-2.5 text-center font-bold text-slate-500">${i + 1}</td>
+                <td class="px-4 py-2.5 font-extrabold text-blue-950">${escapeHtml(r.desa)}</td>
+                <td class="px-4 py-2.5 text-center font-bold text-slate-700">${r.kelSet.size}</td>
+                <td class="px-4 py-2.5 text-center font-bold text-emerald-700">${r.mt}</td>
+                <td class="px-4 py-2.5 text-center font-bold text-sky-700">${r.asisten}</td>
+                <td class="px-4 py-2.5 text-center font-extrabold text-slate-900">${r.total}</td>
+                <td class="px-4 py-2.5">
+                  <div class="flex items-center gap-2">
+                    <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-teal-600 rounded-full" style="width:${pct}%"></div>
                     </div>
-                  </td>
-                  <td class="px-4 py-2.5 text-center whitespace-nowrap">
-                    <button type="button" onclick="openLivePengajarModal({ desa: '${escapeHtml(d.desa)}' })" class="px-3 py-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-900 text-xs font-bold transition">
-                      👁️ Lihat Live Data
-                    </button>
-                  </td>
-                </tr>
-              `;
-            })
-            .join("");
+                    <span class="text-xs font-extrabold text-slate-800 min-w-[40px] text-right">${pct}%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-2.5 text-center">
+                  <button type="button" onclick="openLivePengajarModal({ desa: '${escapeHtml(r.desa)}' })" class="px-3 py-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-900 text-xs font-bold transition">👁️ Live</button>
+                </td>
+              </tr>
+            `;
+          }).join("");
         }
       }
 
@@ -6657,79 +7243,74 @@
 
     function renderRekapPengajarKelompokTable() {
       const list = state.pengajar || [];
-      const totalAll = list.length;
-      const filterDesa = document.getElementById("filterRekapPengajarDesa")?.value || "ALL";
-      const kelMap = new Map();
+      const total = list.length;
+      const desaFilter = document.getElementById("filterRekapPengajarDesa")?.value || "ALL";
 
+      const map = new Map();
       list.forEach(p => {
-        const desaLabel = String(p.Desa || "Tanpa Desa").trim() || "Tanpa Desa";
-        const kelLabel = String(p.Kelompok || "Tanpa Kelompok").trim() || "Tanpa Kelompok";
-        if (filterDesa !== "ALL" && normGroupKey(desaLabel) !== normGroupKey(filterDesa)) return;
+        const desaClean = String(p.Desa || "Tanpa Desa").trim() || "Tanpa Desa";
+        const kelClean = String(p.Kelompok || "Tanpa Kelompok").trim() || "Tanpa Kelompok";
+        if (desaFilter !== "ALL" && normGroupKey(desaClean) !== normGroupKey(desaFilter)) return;
 
-        const key = `${normGroupKey(desaLabel)}|${normGroupKey(kelLabel)}`;
-        if (!kelMap.has(key)) {
-          kelMap.set(key, { desa: desaLabel, kelompok: kelLabel, mt: 0, asisten: 0, total: 0 });
+        const key = `${normGroupKey(desaClean)}|${normGroupKey(kelClean)}`;
+        if (!map.has(key)) {
+          map.set(key, { desa: desaClean, kelompok: kelClean, mt: 0, asisten: 0, total: 0 });
         }
-        const entry = kelMap.get(key);
+        const entry = map.get(key);
         const st = String(p.Status || "").trim().toLowerCase();
         if (st === "mt") entry.mt++;
         else if (st === "asisten") entry.asisten++;
         entry.total++;
       });
 
-      const rows = Array.from(kelMap.values()).sort((a, b) =>
-        a.desa.localeCompare(b.desa) || a.kelompok.localeCompare(b.kelompok)
-      );
-
+      const rows = Array.from(map.values()).sort((a, b) => a.desa.localeCompare(b.desa) || b.total - a.total || a.kelompok.localeCompare(b.kelompok));
       const tbody = document.getElementById("tableRekapPengajarKelompokBody");
       if (!tbody) return;
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="p-5 text-center text-slate-400">Belum ada data pengajar pada kelompok/desa terpilih.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-6 text-center text-xs text-slate-400">Belum ada data pengajar pada filter desa terpilih.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = rows
-        .map((r, idx) => {
-          const pct = formatPct1(r.total, totalAll);
-          return `
-            <tr class="hover:bg-sky-50/60">
-              <td class="px-3 py-2.5 text-center font-bold text-slate-500">${idx + 1}</td>
-              <td class="px-4 py-2.5 font-semibold text-slate-700">${escapeHtml(r.desa)}</td>
-              <td class="px-4 py-2.5 font-extrabold text-slate-900">${escapeHtml(r.kelompok)}</td>
-              <td class="px-4 py-2.5 text-center font-bold text-emerald-700">${r.mt}</td>
-              <td class="px-4 py-2.5 text-center font-bold text-sky-700">${r.asisten}</td>
-              <td class="px-4 py-2.5 text-center font-extrabold text-slate-900">${r.total}</td>
-              <td class="px-4 py-2.5">
-                <div class="flex items-center gap-2">
-                  <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-                    <div class="h-full bg-emerald-600 rounded-full" style="width:${pct}%"></div>
-                  </div>
-                  <span class="text-xs font-extrabold text-slate-700 w-12 text-right">${pct}%</span>
+      tbody.innerHTML = rows.map((r, i) => {
+        const pct = formatPct1(r.total, total);
+        return `
+          <tr class="hover:bg-teal-50/60 transition">
+            <td class="px-3 py-2.5 text-center font-bold text-slate-500">${i + 1}</td>
+            <td class="px-4 py-2.5 font-semibold text-slate-700">${escapeHtml(r.desa)}</td>
+            <td class="px-4 py-2.5 font-extrabold text-teal-950">${escapeHtml(r.kelompok)}</td>
+            <td class="px-4 py-2.5 text-center font-bold text-emerald-700">${r.mt}</td>
+            <td class="px-4 py-2.5 text-center font-bold text-sky-700">${r.asisten}</td>
+            <td class="px-4 py-2.5 text-center font-extrabold text-slate-900">${r.total}</td>
+            <td class="px-4 py-2.5">
+              <div class="flex items-center gap-2">
+                <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-sky-600 rounded-full" style="width:${pct}%"></div>
                 </div>
-              </td>
-              <td class="px-4 py-2.5 text-center whitespace-nowrap">
-                <button type="button" onclick="openLivePengajarModal({ desa: '${escapeHtml(r.desa)}', kelompok: '${escapeHtml(r.kelompok)}' })" class="px-3 py-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-900 text-xs font-bold transition">
-                  👁️ Lihat Live Data
-                </button>
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
+                <span class="text-xs font-extrabold text-slate-800 min-w-[40px] text-right">${pct}%</span>
+              </div>
+            </td>
+            <td class="px-4 py-2.5 text-center">
+              <button type="button" onclick="openLivePengajarModal({ desa: '${escapeHtml(r.desa)}', kelompok: '${escapeHtml(r.kelompok)}' })" class="px-3 py-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-900 text-xs font-bold transition">👁️ Live</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
-    // ---------- 8B. REKAPAN SISWA (DESA, KELOMPOK, JENJANG) ----------
+    // ---------- 8B. MATRIKS GENERUS / SISWA (PAUD vs CABERAWIT SD + CHART.JS) ----------
     function classifyJenjangCategory(jenjangStr) {
-      const j = String(jenjangStr || "").trim();
-      if (CABERAWIT_JENJANG_LIST.includes(j)) return "Caberawit";
-      if (j.toLowerCase().includes("pra-remaja")) return "Pra-Remaja";
-      if (j.toLowerCase().includes("remaja")) return "Remaja";
-      if (j.toLowerCase().includes("pra-nikah") || j.toLowerCase().includes("muda")) return "Pra-Nikah";
+      const clean = String(jenjangStr || "").trim();
+      const low = clean.toLowerCase();
+      if (low === "paud" || low.includes("paud") || low.includes("tk")) return "PAUD";
+      if (CABERAWIT_SD_ONLY_LIST.includes(clean) || low.includes("sd")) return "Caberawit (SD)";
+      if (low.includes("pra-remaja") || low.includes("smp")) return "Pra-Remaja";
+      if (low.includes("pra-nikah") || low.includes("muda")) return "Pra-Nikah";
+      if (low.includes("remaja") || low.includes("sma")) return "Remaja";
       return "Lainnya";
     }
 
     function getFilteredSiswaForRekap() {
-      const statusFilter = document.getElementById("filterRekapSiswaStatus")?.value || "Aktif";
+      const statusFilter = document.getElementById("filterGenStatus")?.value || document.getElementById("filterRekapSiswaStatus")?.value || "Aktif";
       return (state.siswa || []).filter(s => {
         if (statusFilter === "ALL") return true;
         return String(s.Status || "Aktif").trim() === statusFilter;
@@ -6738,347 +7319,368 @@
 
     function renderAdminRekapanSiswa() {
       const list = getFilteredSiswaForRekap();
-      const totalAll = list.length;
+      const total = list.length;
 
-      // 1. Per Desa
+      const catKeys = ["PAUD", "Caberawit (SD)", "Pra-Remaja", "Remaja", "Pra-Nikah"];
+      const catL = { "PAUD": 0, "Caberawit (SD)": 0, "Pra-Remaja": 0, "Remaja": 0, "Pra-Nikah": 0 };
+      const catP = { "PAUD": 0, "Caberawit (SD)": 0, "Pra-Remaja": 0, "Remaja": 0, "Pra-Nikah": 0 };
+
       const desaMap = new Map();
       list.forEach(s => {
-        const desaLabel = String(s.Desa || "Tanpa Desa").trim() || "Tanpa Desa";
-        const desaKey = normGroupKey(desaLabel);
-        if (!desaMap.has(desaKey)) {
-          desaMap.set(desaKey, {
-            desa: desaLabel,
-            kelompokSet: new Set(),
-            laki: 0,
-            peremp: 0,
-            caberawit: 0,
-            praremaja: 0,
-            remaja: 0,
-            pranikah: 0,
-            total: 0
+        const desaClean = String(s.Desa || "Tanpa Desa").trim() || "Tanpa Desa";
+        const key = normGroupKey(desaClean);
+        if (!desaMap.has(key)) {
+          desaMap.set(key, {
+            desa: desaClean, kelSet: new Set(),
+            l: 0, p: 0, paud: 0, sd: 0, praremaja: 0, remaja: 0, pranikah: 0, total: 0
           });
         }
-        const entry = desaMap.get(desaKey);
-        const kelKey = normGroupKey(s.Kelompok);
-        if (kelKey) entry.kelompokSet.add(kelKey);
-        if (String(s.Jenis_Kelamin || "").trim() === "Perempuan") entry.peremp++;
-        else entry.laki++;
+        const entry = desaMap.get(key);
+        const kelClean = String(s.Kelompok || "").trim();
+        if (kelClean) entry.kelSet.add(normGroupKey(kelClean));
+        const isL = String(s.Jenis_Kelamin || "").trim() === "Laki-laki";
+        const isP = String(s.Jenis_Kelamin || "").trim() === "Perempuan";
+        if (isL) entry.l++;
+        else if (isP) entry.p++;
 
         const cat = classifyJenjangCategory(s.Jenjang_Kelas);
-        if (cat === "Caberawit") entry.caberawit++;
+        if (cat === "PAUD") entry.paud++;
+        else if (cat === "Caberawit (SD)") entry.sd++;
         else if (cat === "Pra-Remaja") entry.praremaja++;
         else if (cat === "Remaja") entry.remaja++;
         else if (cat === "Pra-Nikah") entry.pranikah++;
 
+        if (catKeys.includes(cat)) {
+          if (isL) catL[cat]++;
+          else if (isP) catP[cat]++;
+        }
         entry.total++;
       });
 
-      const desaRows = Array.from(desaMap.values()).sort((a, b) => a.desa.localeCompare(b.desa));
+      const desaRows = Array.from(desaMap.values()).sort((a, b) => b.total - a.total || a.desa.localeCompare(b.desa));
 
-      const selDesaSiswa = document.getElementById("filterRekapSiswaDesa");
-      if (selDesaSiswa) {
-        const prev = selDesaSiswa.value || "ALL";
-        selDesaSiswa.innerHTML = `<option value="ALL">Semua Desa (${desaRows.length})</option>` +
-          desaRows.map(d => `<option value="${escapeHtml(d.desa)}">${escapeHtml(d.desa)}</option>`).join("");
-        if (Array.from(selDesaSiswa.options).some(o => o.value === prev)) {
-          selDesaSiswa.value = prev;
+      createRekapChart("chartRekapGenerusJenjang", {
+        type: "bar",
+        data: {
+          labels: catKeys,
+          datasets: [
+            { label: "Laki-laki", data: catKeys.map(k => catL[k]), backgroundColor: "#0284C7", borderRadius: 6 },
+            { label: "Perempuan", data: catKeys.map(k => catP[k]), backgroundColor: "#EC4899", borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
         }
+      });
+
+      createRekapChart("chartRekapGenerusDesa", {
+        type: "bar",
+        data: {
+          labels: desaRows.length ? desaRows.map(r => r.desa) : ["Belum ada data"],
+          datasets: [{
+            label: "Total Generus",
+            data: desaRows.length ? desaRows.map(r => r.total) : [0],
+            backgroundColor: "#1E40AF",
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+      });
+
+      const desaSel = document.getElementById("filterRekapSiswaDesa");
+      if (desaSel) {
+        const prev = desaSel.value || "ALL";
+        desaSel.innerHTML = `<option value="ALL">Semua Desa (${desaRows.length})</option>` +
+          desaRows.map(r => `<option value="${escapeHtml(r.desa)}">${escapeHtml(r.desa)}</option>`).join("");
+        if (Array.from(desaSel.options).some(o => o.value === prev)) desaSel.value = prev;
       }
 
-      const desaBody = document.getElementById("tableRekapSiswaDesaBody");
-      if (desaBody) {
+      const tbodyDesa = document.getElementById("tableRekapSiswaDesaBody");
+      if (tbodyDesa) {
         if (!desaRows.length) {
-          desaBody.innerHTML = `<tr><td colspan="11" class="p-5 text-center text-slate-400">Belum ada data siswa sesuai status terpilih.</td></tr>`;
+          tbodyDesa.innerHTML = `<tr><td colspan="12" class="px-4 py-6 text-center text-xs text-slate-400">Belum ada data siswa sesuai filter status.</td></tr>`;
         } else {
-          desaBody.innerHTML = desaRows
-            .map((d, idx) => {
-              const pct = formatPct1(d.total, totalAll);
-              return `
-                <tr class="hover:bg-sky-50/70">
-                  <td class="px-3 py-2.5 text-center font-bold text-slate-500">${idx + 1}</td>
-                  <td class="px-4 py-2.5 font-extrabold text-slate-900">${escapeHtml(d.desa)}</td>
-                  <td class="px-3 py-2.5 text-center font-bold text-slate-700">${d.kelompokSet.size}</td>
-                  <td class="px-3 py-2.5 text-center text-xs font-bold"><span class="text-sky-800">${d.laki}</span> / <span class="text-pink-700">${d.peremp}</span></td>
-                  <td class="px-3 py-2.5 text-center font-semibold text-slate-700">${d.caberawit}</td>
-                  <td class="px-3 py-2.5 text-center font-semibold text-slate-700">${d.praremaja}</td>
-                  <td class="px-3 py-2.5 text-center font-semibold text-slate-700">${d.remaja}</td>
-                  <td class="px-3 py-2.5 text-center font-semibold text-slate-700">${d.pranikah}</td>
-                  <td class="px-4 py-2.5 text-center font-extrabold text-blue-950">${d.total}</td>
-                  <td class="px-4 py-2.5">
-                    <div class="flex items-center gap-1.5">
-                      <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-                        <div class="h-full bg-blue-600 rounded-full" style="width:${pct}%"></div>
-                      </div>
-                      <span class="text-xs font-extrabold text-slate-700 w-11 text-right">${pct}%</span>
+          tbodyDesa.innerHTML = desaRows.map((r, i) => {
+            const pct = formatPct1(r.total, total);
+            const dEsc = escapeHtml(r.desa);
+            return `
+              <tr class="hover:bg-sky-50/70 transition">
+                <td class="px-3 py-2.5 text-center font-bold text-slate-500">${i + 1}</td>
+                <td class="px-4 py-2.5 font-extrabold text-blue-950">${dEsc}</td>
+                <td class="px-3 py-2.5 text-center font-bold text-slate-700">${r.kelSet.size}</td>
+                <td class="px-3 py-2.5 text-center text-xs font-bold"><span class="text-blue-700">${r.l}</span> / <span class="text-pink-700">${r.p}</span></td>
+                <td class="px-3 py-2.5 text-center"><button type="button" onclick="openLiveSiswaModal({ desa: '${dEsc}', jenjang: 'PAUD' })" class="px-2 py-0.5 rounded-md hover:bg-amber-100 font-bold text-amber-800">${r.paud}</button></td>
+                <td class="px-3 py-2.5 text-center"><button type="button" onclick="openLiveSiswaModal({ desa: '${dEsc}', jenjang: 'CABERAWIT_SD' })" class="px-2 py-0.5 rounded-md hover:bg-emerald-100 font-bold text-emerald-800">${r.sd}</button></td>
+                <td class="px-3 py-2.5 text-center"><button type="button" onclick="openLiveSiswaModal({ desa: '${dEsc}', jenjang: 'Pra-Remaja (SMP)' })" class="px-2 py-0.5 rounded-md hover:bg-sky-100 font-bold text-sky-800">${r.praremaja}</button></td>
+                <td class="px-3 py-2.5 text-center"><button type="button" onclick="openLiveSiswaModal({ desa: '${dEsc}', jenjang: 'Remaja (SMA)' })" class="px-2 py-0.5 rounded-md hover:bg-indigo-100 font-bold text-indigo-800">${r.remaja}</button></td>
+                <td class="px-3 py-2.5 text-center"><button type="button" onclick="openLiveSiswaModal({ desa: '${dEsc}', jenjang: 'Pra-Nikah / Muda-mudi' })" class="px-2 py-0.5 rounded-md hover:bg-purple-100 font-bold text-purple-800">${r.pranikah}</button></td>
+                <td class="px-4 py-2.5 text-center font-extrabold text-blue-950">${r.total}</td>
+                <td class="px-4 py-2.5">
+                  <div class="flex items-center gap-1.5">
+                    <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-blue-600 rounded-full" style="width:${pct}%"></div>
                     </div>
-                  </td>
-                  <td class="px-4 py-2.5 text-center whitespace-nowrap">
-                    <button type="button" onclick="openLiveSiswaModal({ desa: '${escapeHtml(d.desa)}' })" class="px-3 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">
-                      👁️ Lihat Live Data
-                    </button>
-                  </td>
-                </tr>
-              `;
-            })
-            .join("");
+                    <span class="text-xs font-extrabold text-slate-800 min-w-[38px] text-right">${pct}%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-2.5 text-center">
+                  <button type="button" onclick="openLiveSiswaModal({ desa: '${dEsc}' })" class="px-3 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">👁️ Live</button>
+                </td>
+              </tr>
+            `;
+          }).join("");
         }
       }
 
       renderRekapSiswaKelompokTable();
 
-      // 3. Per Jenjang
       const jenjangMap = new Map();
       JENJANG_OPTIONS.forEach(j => {
-        jenjangMap.set(j, { jenjang: j, kategori: classifyJenjangCategory(j), laki: 0, peremp: 0, total: 0 });
+        jenjangMap.set(j, { jenjang: j, cat: classifyJenjangCategory(j), l: 0, p: 0, total: 0 });
       });
-
       list.forEach(s => {
-        const jLabel = String(s.Jenjang_Kelas || "Belum Diatur").trim() || "Belum Diatur";
-        if (!jenjangMap.has(jLabel)) {
-          jenjangMap.set(jLabel, { jenjang: jLabel, kategori: classifyJenjangCategory(jLabel), laki: 0, peremp: 0, total: 0 });
+        const j = String(s.Jenjang_Kelas || "Lainnya").trim() || "Lainnya";
+        if (!jenjangMap.has(j)) {
+          jenjangMap.set(j, { jenjang: j, cat: classifyJenjangCategory(j), l: 0, p: 0, total: 0 });
         }
-        const entry = jenjangMap.get(jLabel);
-        if (String(s.Jenis_Kelamin || "").trim() === "Perempuan") entry.peremp++;
-        else entry.laki++;
+        const entry = jenjangMap.get(j);
+        if (String(s.Jenis_Kelamin || "").trim() === "Laki-laki") entry.l++;
+        else if (String(s.Jenis_Kelamin || "").trim() === "Perempuan") entry.p++;
         entry.total++;
       });
 
       const jenjangRows = Array.from(jenjangMap.values());
-      const jenjangBody = document.getElementById("tableRekapSiswaJenjangBody");
-      if (jenjangBody) {
-        jenjangBody.innerHTML = jenjangRows
-          .map((j, idx) => {
-            const pct = formatPct1(j.total, totalAll);
-            const catBadge =
-              j.kategori === "Caberawit"
-                ? "bg-amber-100 text-amber-800"
-                : j.kategori === "Pra-Remaja"
-                ? "bg-cyan-100 text-cyan-800"
-                : j.kategori === "Remaja"
-                ? "bg-indigo-100 text-indigo-800"
-                : "bg-emerald-100 text-emerald-800";
-
-            return `
-              <tr class="hover:bg-sky-50/70">
-                <td class="px-3 py-2.5 text-center font-bold text-slate-500">${idx + 1}</td>
-                <td class="px-4 py-2.5 font-extrabold text-slate-900">${escapeHtml(j.jenjang)}</td>
-                <td class="px-4 py-2.5">
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${catBadge}">${escapeHtml(j.kategori)}</span>
-                </td>
-                <td class="px-4 py-2.5 text-center font-bold text-sky-800">${j.laki}</td>
-                <td class="px-4 py-2.5 text-center font-bold text-pink-700">${j.peremp}</td>
-                <td class="px-4 py-2.5 text-center font-extrabold text-blue-950">${j.total}</td>
-                <td class="px-4 py-2.5">
-                  <div class="flex items-center gap-2">
-                    <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-                      <div class="h-full bg-cyan-600 rounded-full" style="width:${pct}%"></div>
-                    </div>
-                    <span class="text-xs font-extrabold text-slate-700 w-12 text-right">${pct}%</span>
+      const tbodyJenjang = document.getElementById("tableRekapSiswaJenjangBody");
+      if (tbodyJenjang) {
+        tbodyJenjang.innerHTML = jenjangRows.map((r, i) => {
+          const pct = formatPct1(r.total, total);
+          const badgeMap = {
+            "PAUD": "bg-amber-100 text-amber-900",
+            "Caberawit (SD)": "bg-emerald-100 text-emerald-900",
+            "Pra-Remaja": "bg-sky-100 text-sky-900",
+            "Remaja": "bg-indigo-100 text-indigo-900",
+            "Pra-Nikah": "bg-purple-100 text-purple-900"
+          };
+          const catBadge = badgeMap[r.cat] || "bg-slate-100 text-slate-800";
+          return `
+            <tr class="hover:bg-sky-50/70 transition">
+              <td class="px-3 py-2.5 text-center font-bold text-slate-500">${i + 1}</td>
+              <td class="px-4 py-2.5 font-extrabold text-slate-900">${escapeHtml(r.jenjang)}</td>
+              <td class="px-4 py-2.5"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${catBadge}">${escapeHtml(r.cat)}</span></td>
+              <td class="px-4 py-2.5 text-center font-bold text-blue-700">${r.l}</td>
+              <td class="px-4 py-2.5 text-center font-bold text-pink-700">${r.p}</td>
+              <td class="px-4 py-2.5 text-center font-extrabold text-blue-950">${r.total}</td>
+              <td class="px-4 py-2.5">
+                <div class="flex items-center gap-2">
+                  <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full bg-cyan-600 rounded-full" style="width:${pct}%"></div>
                   </div>
-                </td>
-                <td class="px-4 py-2.5 text-center whitespace-nowrap">
-                  <button type="button" onclick="openLiveSiswaModal({ jenjang: '${escapeHtml(j.jenjang)}' })" class="px-3 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">
-                    👁️ Lihat Live Data
-                  </button>
-                </td>
-              </tr>
-            `;
-          })
-          .join("");
+                  <span class="text-xs font-extrabold text-slate-800 min-w-[40px] text-right">${pct}%</span>
+                </div>
+              </td>
+              <td class="px-4 py-2.5 text-center">
+                <button type="button" onclick="openLiveSiswaModal({ jenjang: '${escapeHtml(r.jenjang)}' })" class="px-3 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">👁️ Live</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
       }
     }
 
     function renderRekapSiswaKelompokTable() {
       const list = getFilteredSiswaForRekap();
-      const totalAll = list.length;
-      const filterDesa = document.getElementById("filterRekapSiswaDesa")?.value || "ALL";
-      const kelMap = new Map();
+      const total = list.length;
+      const desaFilter = document.getElementById("filterRekapSiswaDesa")?.value || "ALL";
 
+      const map = new Map();
       list.forEach(s => {
-        const desaLabel = String(s.Desa || "Tanpa Desa").trim() || "Tanpa Desa";
-        const kelLabel = String(s.Kelompok || "Tanpa Kelompok").trim() || "Tanpa Kelompok";
-        if (filterDesa !== "ALL" && normGroupKey(desaLabel) !== normGroupKey(filterDesa)) return;
+        const desaClean = String(s.Desa || "Tanpa Desa").trim() || "Tanpa Desa";
+        const kelClean = String(s.Kelompok || "Tanpa Kelompok").trim() || "Tanpa Kelompok";
+        if (desaFilter !== "ALL" && normGroupKey(desaClean) !== normGroupKey(desaFilter)) return;
 
-        const key = `${normGroupKey(desaLabel)}|${normGroupKey(kelLabel)}`;
-        if (!kelMap.has(key)) {
-          kelMap.set(key, {
-            desa: desaLabel,
-            kelompok: kelLabel,
-            laki: 0,
-            peremp: 0,
-            caberawit: 0,
-            praremaja: 0,
-            remaja: 0,
-            pranikah: 0,
-            total: 0
+        const key = `${normGroupKey(desaClean)}|${normGroupKey(kelClean)}`;
+        if (!map.has(key)) {
+          map.set(key, {
+            desa: desaClean, kelompok: kelClean,
+            l: 0, p: 0, paud: 0, sd: 0, praremaja: 0, remaja: 0, pranikah: 0, total: 0
           });
         }
-        const entry = kelMap.get(key);
-        if (String(s.Jenis_Kelamin || "").trim() === "Perempuan") entry.peremp++;
-        else entry.laki++;
+        const entry = map.get(key);
+        if (String(s.Jenis_Kelamin || "").trim() === "Laki-laki") entry.l++;
+        else if (String(s.Jenis_Kelamin || "").trim() === "Perempuan") entry.p++;
 
         const cat = classifyJenjangCategory(s.Jenjang_Kelas);
-        if (cat === "Caberawit") entry.caberawit++;
+        if (cat === "PAUD") entry.paud++;
+        else if (cat === "Caberawit (SD)") entry.sd++;
         else if (cat === "Pra-Remaja") entry.praremaja++;
         else if (cat === "Remaja") entry.remaja++;
         else if (cat === "Pra-Nikah") entry.pranikah++;
-
         entry.total++;
       });
 
-      const rows = Array.from(kelMap.values()).sort((a, b) =>
-        a.desa.localeCompare(b.desa) || a.kelompok.localeCompare(b.kelompok)
-      );
-
+      const rows = Array.from(map.values()).sort((a, b) => a.desa.localeCompare(b.desa) || b.total - a.total || a.kelompok.localeCompare(b.kelompok));
       const tbody = document.getElementById("tableRekapSiswaKelompokBody");
       if (!tbody) return;
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="11" class="p-5 text-center text-slate-400">Belum ada data siswa pada kelompok/desa terpilih.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="12" class="px-4 py-6 text-center text-xs text-slate-400">Belum ada data siswa pada filter terpilih.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = rows
-        .map((r, idx) => {
-          const pct = formatPct1(r.total, totalAll);
-          return `
-            <tr class="hover:bg-sky-50/70">
-              <td class="px-3 py-2.5 text-center font-bold text-slate-500">${idx + 1}</td>
-              <td class="px-4 py-2.5 font-semibold text-slate-700">${escapeHtml(r.desa)}</td>
-              <td class="px-4 py-2.5 font-extrabold text-slate-900">${escapeHtml(r.kelompok)}</td>
-              <td class="px-3 py-2.5 text-center text-xs font-bold"><span class="text-sky-800">${r.laki}</span> / <span class="text-pink-700">${r.peremp}</span></td>
-              <td class="px-3 py-2.5 text-center font-semibold text-slate-700">${r.caberawit}</td>
-              <td class="px-3 py-2.5 text-center font-semibold text-slate-700">${r.praremaja}</td>
-              <td class="px-3 py-2.5 text-center font-semibold text-slate-700">${r.remaja}</td>
-              <td class="px-3 py-2.5 text-center font-semibold text-slate-700">${r.pranikah}</td>
-              <td class="px-4 py-2.5 text-center font-extrabold text-blue-950">${r.total}</td>
-              <td class="px-4 py-2.5">
-                <div class="flex items-center gap-1.5">
-                  <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-                    <div class="h-full bg-sky-600 rounded-full" style="width:${pct}%"></div>
-                  </div>
-                  <span class="text-xs font-extrabold text-slate-700 w-11 text-right">${pct}%</span>
+      tbody.innerHTML = rows.map((r, i) => {
+        const pct = formatPct1(r.total, total);
+        const dEsc = escapeHtml(r.desa);
+        const kEsc = escapeHtml(r.kelompok);
+        return `
+          <tr class="hover:bg-sky-50/70 transition">
+            <td class="px-3 py-2.5 text-center font-bold text-slate-500">${i + 1}</td>
+            <td class="px-4 py-2.5 font-semibold text-slate-700">${dEsc}</td>
+            <td class="px-4 py-2.5 font-extrabold text-sky-950">${kEsc}</td>
+            <td class="px-3 py-2.5 text-center text-xs font-bold"><span class="text-blue-700">${r.l}</span> / <span class="text-pink-700">${r.p}</span></td>
+            <td class="px-3 py-2.5 text-center"><button type="button" onclick="openLiveSiswaModal({ desa: '${dEsc}', kelompok: '${kEsc}', jenjang: 'PAUD' })" class="px-2 py-0.5 rounded-md hover:bg-amber-100 font-bold text-amber-800">${r.paud}</button></td>
+            <td class="px-3 py-2.5 text-center"><button type="button" onclick="openLiveSiswaModal({ desa: '${dEsc}', kelompok: '${kEsc}', jenjang: 'CABERAWIT_SD' })" class="px-2 py-0.5 rounded-md hover:bg-emerald-100 font-bold text-emerald-800">${r.sd}</button></td>
+            <td class="px-3 py-2.5 text-center"><button type="button" onclick="openLiveSiswaModal({ desa: '${dEsc}', kelompok: '${kEsc}', jenjang: 'Pra-Remaja (SMP)' })" class="px-2 py-0.5 rounded-md hover:bg-sky-100 font-bold text-sky-800">${r.praremaja}</button></td>
+            <td class="px-3 py-2.5 text-center"><button type="button" onclick="openLiveSiswaModal({ desa: '${dEsc}', kelompok: '${kEsc}', jenjang: 'Remaja (SMA)' })" class="px-2 py-0.5 rounded-md hover:bg-indigo-100 font-bold text-indigo-800">${r.remaja}</button></td>
+            <td class="px-3 py-2.5 text-center"><button type="button" onclick="openLiveSiswaModal({ desa: '${dEsc}', kelompok: '${kEsc}', jenjang: 'Pra-Nikah / Muda-mudi' })" class="px-2 py-0.5 rounded-md hover:bg-purple-100 font-bold text-purple-800">${r.pranikah}</button></td>
+            <td class="px-4 py-2.5 text-center font-extrabold text-blue-950">${r.total}</td>
+            <td class="px-4 py-2.5">
+              <div class="flex items-center gap-1.5">
+                <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-sky-600 rounded-full" style="width:${pct}%"></div>
                 </div>
-              </td>
-              <td class="px-4 py-2.5 text-center whitespace-nowrap">
-                <button type="button" onclick="openLiveSiswaModal({ desa: '${escapeHtml(r.desa)}', kelompok: '${escapeHtml(r.kelompok)}' })" class="px-3 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">
-                  👁️ Lihat Live Data
-                </button>
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
+                <span class="text-xs font-extrabold text-slate-800 min-w-[38px] text-right">${pct}%</span>
+              </div>
+            </td>
+            <td class="px-4 py-2.5 text-center">
+              <button type="button" onclick="openLiveSiswaModal({ desa: '${dEsc}', kelompok: '${kEsc}' })" class="px-3 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">👁️ Live</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
-    // ---------- 8C. REKAPAN KEHADIRAN SISWA (%) PER DESA, KELOMPOK & PER SISWA ----------
+    // ---------- 8C. REKAPAN KEHADIRAN SISWA (%) + CHART.JS ----------
     function renderAdminRekapanKehadiran() {
       const bulanVal = document.getElementById("filterRekapKehadiranBulan")?.value || "ALL";
       const tahunVal = document.getElementById("filterRekapKehadiranTahun")?.value || "ALL";
       const absList = getFilteredAbsensiForAdmin(bulanVal, tahunVal);
       const helpers = buildSiswaLookupHelpers();
 
-      // Seed semua Desa & Kelompok dari Data_Siswa & Absensi_Siswa
       const desaMap = new Map();
-      const ensureDesaEntry = desaLabel => {
-        const key = normGroupKey(desaLabel);
-        if (!desaMap.has(key)) {
-          desaMap.set(key, {
-            desa: desaLabel,
-            kelompokSet: new Set(),
-            siswaSet: new Set(),
-            sessionSet: new Set(),
-            hadir: 0,
-            sakit: 0,
-            izin: 0,
-            alpa: 0,
-            totalRec: 0
-          });
-        }
-        return desaMap.get(key);
-      };
-
       (state.siswa || []).forEach(s => {
         if (String(s.Status || "Aktif").trim() !== "Aktif") return;
-        const desaLabel = String(s.Desa || "Tanpa Desa").trim() || "Tanpa Desa";
-        const kelKey = normGroupKey(s.Kelompok);
-        const sid = String(s.ID_Siswa || s.Nama_Siswa).trim();
-        const entry = ensureDesaEntry(desaLabel);
-        if (kelKey) entry.kelompokSet.add(kelKey);
-        if (sid) entry.siswaSet.add(sid);
+        const desaClean = String(s.Desa || "Tanpa Desa").trim() || "Tanpa Desa";
+        const key = normGroupKey(desaClean);
+        if (!desaMap.has(key)) {
+          desaMap.set(key, {
+            desa: desaClean, kelSet: new Set(), siswaSet: new Set(),
+            sessionSet: new Set(), hadir: 0, sakit: 0, izin: 0, alpa: 0, total: 0
+          });
+        }
+        const entry = desaMap.get(key);
+        if (s.Kelompok) entry.kelSet.add(normGroupKey(s.Kelompok));
+        if (s.ID_Siswa) entry.siswaSet.add(String(s.ID_Siswa));
       });
 
       absList.forEach(a => {
         const dk = resolveAbsensiDesaKelompok(a, helpers);
-        const entry = ensureDesaEntry(dk.desa);
-        const kelKey = normGroupKey(dk.kelompok);
-        if (kelKey) entry.kelompokSet.add(kelKey);
-
-        const sid = String(a.ID_Siswa || dk.nama).trim();
-        if (sid) entry.siswaSet.add(sid);
-
+        const key = normGroupKey(dk.desa);
+        if (!desaMap.has(key)) {
+          desaMap.set(key, {
+            desa: dk.desa, kelSet: new Set(), siswaSet: new Set(),
+            sessionSet: new Set(), hadir: 0, sakit: 0, izin: 0, alpa: 0, total: 0
+          });
+        }
+        const entry = desaMap.get(key);
+        entry.kelSet.add(normGroupKey(dk.kelompok));
+        if (a.ID_Siswa) entry.siswaSet.add(String(a.ID_Siswa));
         const tgl = String(a.Tanggal || "").trim();
         const sesi = String(a.Sesi_Pertemuan || "Pengajian Rutin").trim();
-        if (tgl) entry.sessionSet.add(`${kelKey}|${tgl}|${normGroupKey(sesi)}`);
+        if (tgl) entry.sessionSet.add(`${normGroupKey(dk.kelompok)}|${tgl}|${normGroupKey(sesi)}`);
 
         const st = String(a.Status || "").trim();
         if (st === "Hadir") entry.hadir++;
         else if (st === "Sakit") entry.sakit++;
         else if (st === "Izin") entry.izin++;
         else if (st === "Alpa") entry.alpa++;
-        entry.totalRec++;
+        entry.total++;
       });
 
-      const desaRows = Array.from(desaMap.values()).sort((a, b) => a.desa.localeCompare(b.desa));
+      const desaRows = Array.from(desaMap.values()).sort((a, b) => formatPct1(b.hadir, b.total) - formatPct1(a.hadir, a.total) || a.desa.localeCompare(b.desa));
 
-      const selDesaKeh = document.getElementById("filterRekapKehadiranDesa");
-      if (selDesaKeh) {
-        const prev = selDesaKeh.value || "ALL";
-        selDesaKeh.innerHTML = `<option value="ALL">Semua Desa (${desaRows.length})</option>` +
-          desaRows.map(d => `<option value="${escapeHtml(d.desa)}">${escapeHtml(d.desa)}</option>`).join("");
-        if (Array.from(selDesaKeh.options).some(o => o.value === prev)) {
-          selDesaKeh.value = prev;
+      createRekapChart("chartRekapKehadiranDesa", {
+        type: "bar",
+        data: {
+          labels: desaRows.length ? desaRows.map(r => r.desa) : ["Belum ada data"],
+          datasets: [{
+            label: "Kehadiran Siswa (%)",
+            data: desaRows.length ? desaRows.map(r => formatPct1(r.hadir, r.total)) : [0],
+            backgroundColor: desaRows.length
+              ? desaRows.map(r => {
+                  const p = formatPct1(r.hadir, r.total);
+                  return p >= 80 ? "#10B981" : p >= 60 ? "#F59E0B" : "#F43F5E";
+                })
+              : ["#CBD5E1"],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, max: 100, ticks: { callback: v => v + "%" } }
+          }
         }
+      });
+
+      const desaSel = document.getElementById("filterRekapKehadiranDesa");
+      if (desaSel) {
+        const prev = desaSel.value || "ALL";
+        desaSel.innerHTML = `<option value="ALL">Semua Desa (${desaRows.length})</option>` +
+          desaRows.map(r => `<option value="${escapeHtml(r.desa)}">${escapeHtml(r.desa)}</option>`).join("");
+        if (Array.from(desaSel.options).some(o => o.value === prev)) desaSel.value = prev;
       }
 
-      const desaBody = document.getElementById("tableRekapKehadiranDesaBody");
-      if (desaBody) {
+      const tbodyDesa = document.getElementById("tableRekapKehadiranDesaBody");
+      if (tbodyDesa) {
         if (!desaRows.length) {
-          desaBody.innerHTML = `<tr><td colspan="9" class="p-5 text-center text-slate-400">Belum ada data kehadiran siswa.</td></tr>`;
+          tbodyDesa.innerHTML = `<tr><td colspan="9" class="px-4 py-6 text-center text-xs text-slate-400">Belum ada data kehadiran siswa pada periode terpilih.</td></tr>`;
         } else {
-          desaBody.innerHTML = desaRows
-            .map((d, idx) => {
-              const pct = formatPct1(d.hadir, d.totalRec);
-              const barColor = pct >= 80 ? "bg-emerald-500" : pct >= 60 ? "bg-amber-500" : d.totalRec === 0 ? "bg-slate-300" : "bg-rose-500";
-              const badgeColor = pct >= 80 ? "bg-emerald-100 text-emerald-800" : pct >= 60 ? "bg-amber-100 text-amber-800" : d.totalRec === 0 ? "bg-slate-100 text-slate-600" : "bg-rose-100 text-rose-800";
-
-              return `
-                <tr class="hover:bg-indigo-50/40">
-                  <td class="px-3 py-2.5 text-center font-bold text-slate-500">${idx + 1}</td>
-                  <td class="px-4 py-2.5 font-extrabold text-slate-900">${escapeHtml(d.desa)}</td>
-                  <td class="px-3 py-2.5 text-center font-bold text-slate-700">${d.kelompokSet.size}</td>
-                  <td class="px-3 py-2.5 text-center font-bold text-slate-700">${d.siswaSet.size}</td>
-                  <td class="px-4 py-2.5 text-center">
-                    <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-900 text-xs font-extrabold">${d.sessionSet.size} Pertemuan</span>
-                  </td>
-                  <td class="px-4 py-2.5 text-center font-bold text-slate-800">${d.hadir} / ${d.totalRec}</td>
-                  <td class="px-4 py-2.5 text-center text-xs font-semibold text-slate-600">${d.sakit} / ${d.izin} / ${d.alpa}</td>
-                  <td class="px-4 py-2.5">
-                    <div class="flex items-center gap-2">
-                      <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-                        <div class="h-full ${barColor} rounded-full" style="width:${pct}%"></div>
-                      </div>
-                      <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${badgeColor} min-w-[48px] text-center">${pct}%</span>
+          tbodyDesa.innerHTML = desaRows.map((r, i) => {
+            const pct = formatPct1(r.hadir, r.total);
+            const barColor = pct >= 80 ? "bg-emerald-500" : pct >= 60 ? "bg-amber-500" : "bg-rose-500";
+            const badgeColor = pct >= 80 ? "bg-emerald-100 text-emerald-900" : pct >= 60 ? "bg-amber-100 text-amber-900" : "bg-rose-100 text-rose-900";
+            return `
+              <tr class="hover:bg-indigo-50/50 transition">
+                <td class="px-3 py-2.5 text-center font-bold text-slate-500">${i + 1}</td>
+                <td class="px-4 py-2.5 font-extrabold text-indigo-950">${escapeHtml(r.desa)}</td>
+                <td class="px-3 py-2.5 text-center font-bold text-slate-700">${r.kelSet.size}</td>
+                <td class="px-3 py-2.5 text-center font-bold text-slate-700">${r.siswaSet.size}</td>
+                <td class="px-4 py-2.5 text-center font-extrabold text-indigo-800">${r.sessionSet.size}</td>
+                <td class="px-4 py-2.5 text-center font-bold text-emerald-700">${r.hadir} / ${r.total}</td>
+                <td class="px-4 py-2.5 text-center text-xs font-semibold text-slate-600">${r.sakit} / ${r.izin} / ${r.alpa}</td>
+                <td class="px-4 py-2.5">
+                  <div class="flex items-center gap-2">
+                    <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                      <div class="h-full ${barColor} rounded-full" style="width:${pct}%"></div>
                     </div>
-                  </td>
-                  <td class="px-4 py-2.5 text-center whitespace-nowrap">
-                    <button type="button" onclick="openLiveKehadiranSiswaModal({ desa: '${escapeHtml(d.desa)}' })" class="px-3 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-xs font-bold transition">
-                      👥 Per Siswa (%)
-                    </button>
-                  </td>
-                </tr>
-              `;
-            })
-            .join("");
+                    <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${badgeColor} min-w-[48px] text-center">${pct}%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-2.5 text-center whitespace-nowrap">
+                  <button type="button" onclick="openLiveKehadiranSiswaModal({ desa: '${escapeHtml(r.desa)}' })" class="px-3 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-xs font-bold transition">👥 Per Siswa (%)</button>
+                </td>
+              </tr>
+            `;
+          }).join("");
         }
       }
 
@@ -7088,46 +7690,38 @@
     function renderRekapKehadiranKelompokTable() {
       const bulanVal = document.getElementById("filterRekapKehadiranBulan")?.value || "ALL";
       const tahunVal = document.getElementById("filterRekapKehadiranTahun")?.value || "ALL";
-      const filterDesa = document.getElementById("filterRekapKehadiranDesa")?.value || "ALL";
+      const desaFilter = document.getElementById("filterRekapKehadiranDesa")?.value || "ALL";
       const absList = getFilteredAbsensiForAdmin(bulanVal, tahunVal);
       const helpers = buildSiswaLookupHelpers();
 
       const kelMap = new Map();
-      const ensureKelEntry = (desaLabel, kelLabel) => {
-        const key = `${normGroupKey(desaLabel)}|${normGroupKey(kelLabel)}`;
-        if (!kelMap.has(key)) {
-          kelMap.set(key, {
-            desa: desaLabel,
-            kelompok: kelLabel,
-            siswaSet: new Set(),
-            sessionSet: new Set(),
-            hadir: 0,
-            sakit: 0,
-            izin: 0,
-            alpa: 0,
-            totalRec: 0
-          });
-        }
-        return kelMap.get(key);
-      };
-
       (state.siswa || []).forEach(s => {
         if (String(s.Status || "Aktif").trim() !== "Aktif") return;
-        const desaLabel = String(s.Desa || "Tanpa Desa").trim() || "Tanpa Desa";
-        const kelLabel = String(s.Kelompok || "Tanpa Kelompok").trim() || "Tanpa Kelompok";
-        if (filterDesa !== "ALL" && normGroupKey(desaLabel) !== normGroupKey(filterDesa)) return;
-        const entry = ensureKelEntry(desaLabel, kelLabel);
-        const sid = String(s.ID_Siswa || s.Nama_Siswa).trim();
-        if (sid) entry.siswaSet.add(sid);
+        const desaClean = String(s.Desa || "Tanpa Desa").trim() || "Tanpa Desa";
+        const kelClean = String(s.Kelompok || "Tanpa Kelompok").trim() || "Tanpa Kelompok";
+        if (desaFilter !== "ALL" && normGroupKey(desaClean) !== normGroupKey(desaFilter)) return;
+        const key = `${normGroupKey(desaClean)}|${normGroupKey(kelClean)}`;
+        if (!kelMap.has(key)) {
+          kelMap.set(key, {
+            desa: desaClean, kelompok: kelClean, siswaSet: new Set(),
+            sessionSet: new Set(), hadir: 0, sakit: 0, izin: 0, alpa: 0, total: 0
+          });
+        }
+        if (s.ID_Siswa) kelMap.get(key).siswaSet.add(String(s.ID_Siswa));
       });
 
       absList.forEach(a => {
         const dk = resolveAbsensiDesaKelompok(a, helpers);
-        if (filterDesa !== "ALL" && normGroupKey(dk.desa) !== normGroupKey(filterDesa)) return;
-        const entry = ensureKelEntry(dk.desa, dk.kelompok);
-        const sid = String(a.ID_Siswa || dk.nama).trim();
-        if (sid) entry.siswaSet.add(sid);
-
+        if (desaFilter !== "ALL" && normGroupKey(dk.desa) !== normGroupKey(desaFilter)) return;
+        const key = `${normGroupKey(dk.desa)}|${normGroupKey(dk.kelompok)}`;
+        if (!kelMap.has(key)) {
+          kelMap.set(key, {
+            desa: dk.desa, kelompok: dk.kelompok, siswaSet: new Set(),
+            sessionSet: new Set(), hadir: 0, sakit: 0, izin: 0, alpa: 0, total: 0
+          });
+        }
+        const entry = kelMap.get(key);
+        if (a.ID_Siswa) entry.siswaSet.add(String(a.ID_Siswa));
         const tgl = String(a.Tanggal || "").trim();
         const sesi = String(a.Sesi_Pertemuan || "Pengajian Rutin").trim();
         if (tgl) entry.sessionSet.add(`${tgl}|${normGroupKey(sesi)}`);
@@ -7137,54 +7731,44 @@
         else if (st === "Sakit") entry.sakit++;
         else if (st === "Izin") entry.izin++;
         else if (st === "Alpa") entry.alpa++;
-        entry.totalRec++;
+        entry.total++;
       });
 
-      const rows = Array.from(kelMap.values()).sort((a, b) =>
-        a.desa.localeCompare(b.desa) || a.kelompok.localeCompare(b.kelompok)
-      );
-
+      const rows = Array.from(kelMap.values()).sort((a, b) => a.desa.localeCompare(b.desa) || formatPct1(b.hadir, b.total) - formatPct1(a.hadir, a.total) || a.kelompok.localeCompare(b.kelompok));
       const tbody = document.getElementById("tableRekapKehadiranKelompokBody");
       if (!tbody) return;
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="p-5 text-center text-slate-400">Belum ada data kehadiran kelompok pada filter terpilih.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-6 text-center text-xs text-slate-400">Belum ada data kehadiran kelompok pada periode terpilih.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = rows
-        .map((r, idx) => {
-          const pct = formatPct1(r.hadir, r.totalRec);
-          const barColor = pct >= 80 ? "bg-emerald-500" : pct >= 60 ? "bg-amber-500" : r.totalRec === 0 ? "bg-slate-300" : "bg-rose-500";
-          const badgeColor = pct >= 80 ? "bg-emerald-100 text-emerald-800" : pct >= 60 ? "bg-amber-100 text-amber-800" : r.totalRec === 0 ? "bg-slate-100 text-slate-600" : "bg-rose-100 text-rose-800";
-
-          return `
-            <tr class="hover:bg-indigo-50/40">
-              <td class="px-3 py-2.5 text-center font-bold text-slate-500">${idx + 1}</td>
-              <td class="px-4 py-2.5 font-semibold text-slate-700">${escapeHtml(r.desa)}</td>
-              <td class="px-4 py-2.5 font-extrabold text-slate-900">${escapeHtml(r.kelompok)}</td>
-              <td class="px-3 py-2.5 text-center font-bold text-slate-700">${r.siswaSet.size}</td>
-              <td class="px-4 py-2.5 text-center">
-                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-900 text-xs font-extrabold">${r.sessionSet.size} Pertemuan</span>
-              </td>
-              <td class="px-4 py-2.5 text-center font-bold text-slate-800">${r.hadir} / ${r.totalRec}</td>
-              <td class="px-4 py-2.5 text-center text-xs font-semibold text-slate-600">${r.sakit} / ${r.izin} / ${r.alpa}</td>
-              <td class="px-4 py-2.5">
-                <div class="flex items-center gap-2">
-                  <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-                    <div class="h-full ${barColor} rounded-full" style="width:${pct}%"></div>
-                  </div>
-                  <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${badgeColor} min-w-[48px] text-center">${pct}%</span>
+      tbody.innerHTML = rows.map((r, i) => {
+        const pct = formatPct1(r.hadir, r.total);
+        const barColor = pct >= 80 ? "bg-emerald-500" : pct >= 60 ? "bg-amber-500" : "bg-rose-500";
+        const badgeColor = pct >= 80 ? "bg-emerald-100 text-emerald-900" : pct >= 60 ? "bg-amber-100 text-amber-900" : "bg-rose-100 text-rose-900";
+        return `
+          <tr class="hover:bg-indigo-50/50 transition">
+            <td class="px-3 py-2.5 text-center font-bold text-slate-500">${i + 1}</td>
+            <td class="px-4 py-2.5 font-semibold text-slate-700">${escapeHtml(r.desa)}</td>
+            <td class="px-4 py-2.5 font-extrabold text-indigo-950">${escapeHtml(r.kelompok)}</td>
+            <td class="px-3 py-2.5 text-center font-bold text-slate-700">${r.siswaSet.size}</td>
+            <td class="px-4 py-2.5 text-center font-extrabold text-indigo-800">${r.sessionSet.size}</td>
+            <td class="px-4 py-2.5 text-center font-bold text-emerald-700">${r.hadir} / ${r.total}</td>
+            <td class="px-4 py-2.5 text-center text-xs font-semibold text-slate-600">${r.sakit} / ${r.izin} / ${r.alpa}</td>
+            <td class="px-4 py-2.5">
+              <div class="flex items-center gap-2">
+                <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full ${barColor} rounded-full" style="width:${pct}%"></div>
                 </div>
-              </td>
-              <td class="px-4 py-2.5 text-center whitespace-nowrap">
-                <button type="button" onclick="openLiveKehadiranSiswaModal({ desa: '${escapeHtml(r.desa)}', kelompok: '${escapeHtml(r.kelompok)}' })" class="px-3 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-xs font-bold transition">
-                  👥 Per Siswa (%)
-                </button>
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
+                <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${badgeColor} min-w-[48px] text-center">${pct}%</span>
+              </div>
+            </td>
+            <td class="px-4 py-2.5 text-center whitespace-nowrap">
+              <button type="button" onclick="openLiveKehadiranSiswaModal({ desa: '${escapeHtml(r.desa)}', kelompok: '${escapeHtml(r.kelompok)}' })" class="px-3 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-xs font-bold transition">👥 Per Siswa (%)</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
     // ---------- 8D. MODAL LIVE DATA PENGAJAR ----------
@@ -7369,7 +7953,7 @@
       populateLiveSiswaFilterOptions();
       document.getElementById("liveSiswaSearch").value = "";
 
-      const defaultStatus = document.getElementById("filterRekapSiswaStatus")?.value || "Aktif";
+      const defaultStatus = document.getElementById("filterGenStatus")?.value || document.getElementById("filterRekapSiswaStatus")?.value || "Aktif";
       document.getElementById("liveSiswaFilterStatus").value = opts.status || defaultStatus;
 
       const desaSel = document.getElementById("liveSiswaFilterDesa");
@@ -8589,6 +9173,7 @@
       renderDatabaseSiswa();
       renderAbsensiSiswaInput();
       renderNilaiBatchInput();
+      if (state.role === "Admin") renderAdminRekapanAll();
       showToast("Data siswa disimpan & tersinkron ke Absensi serta Input Nilai!");
       await apiPost("saveSiswa", { data: record });
     }
@@ -8599,6 +9184,7 @@
       renderDatabaseSiswa();
       renderAbsensiSiswaInput();
       renderNilaiBatchInput();
+      if (state.role === "Admin") renderAdminRekapanAll();
       showToast("Data siswa dihapus.");
       await apiPost("deleteSiswa", { id });
     }
