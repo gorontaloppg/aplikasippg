@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistem Terpadu PPG v5.4 — Absensi, Monitoring Musyawarah, Pembelajaran &amp; Executive Analytics</title>
+  <title>Sistem Terpadu PPG v5.5 — Absensi, Monitoring Musyawarah, Supervisi Kurikulum &amp; Laporan Kegiatan Bidang</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -65,6 +65,18 @@
       #printAreaContainer, #printAreaContainer * { visibility: visible; }
       #printAreaContainer { position: absolute; left: 0; top: 0; width: 100%; background: #fff; }
     }
+    .star-btn {
+      font-size: 1.4rem;
+      line-height: 1;
+      color: #cbd5e1;
+      transition: transform 0.12s ease, color 0.12s ease;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0 2px;
+    }
+    .star-btn:hover { transform: scale(1.18); color: #fbbf24; }
+    .star-btn.active { color: #f59e0b; }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-200 selection:text-sky-950">
@@ -305,6 +317,10 @@
           <!-- TAB 7 KHUSUS ADMIN: MONITORING BIDANG & SUPERVISI KMM -->
           <button type="button" onclick="switchTab('monitoring')" id="tabBtn-monitoring" class="hidden tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-sky-100 hover:bg-white/10 whitespace-nowrap">
             🛰️ 7. Monitoring Bidang
+          </button>
+          <!-- TAB 8 KHUSUS ADMIN: LAPORAN KEGIATAN BIDANG (SEMUA ROLE) -->
+          <button type="button" onclick="switchTab('laporan-bidang')" id="tabBtn-laporan-bidang" class="hidden tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-sky-100 hover:bg-white/10 whitespace-nowrap">
+            📑 8. Laporan Kegiatan Bidang
           </button>
         </div>
       </div>
@@ -1627,6 +1643,46 @@
                 </div>
               </div>
               <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h3 class="text-sm font-extrabold text-indigo-950">⭐ Hasil Supervisi Pengajar (Dari Tab Kurikulum)</h3>
+                  <input type="text" id="searchMonSupervisi" oninput="renderAdminMonitoringSupervisi()" placeholder="🔍 Cari guru, kelompok, supervisor..." class="w-full sm:w-64 px-3 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50/40 text-xs outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+                  <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-2.5">
+                    <div class="text-[10px] font-bold text-indigo-700 uppercase">Total Supervisi</div>
+                    <div id="statMonSpvCount" class="text-lg font-extrabold text-indigo-950">0</div>
+                  </div>
+                  <div class="rounded-xl bg-sky-50 border border-sky-200 p-2.5">
+                    <div class="text-[10px] font-bold text-sky-700 uppercase">Rata Admin</div>
+                    <div id="statMonSpvAdmin" class="text-lg font-extrabold text-sky-900">0.0 ★</div>
+                  </div>
+                  <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5">
+                    <div class="text-[10px] font-bold text-amber-700 uppercase">Rata Proses</div>
+                    <div id="statMonSpvProses" class="text-lg font-extrabold text-amber-800">0.0 ★</div>
+                  </div>
+                  <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5">
+                    <div class="text-[10px] font-bold text-emerald-700 uppercase">Skor Akhir Rata</div>
+                    <div id="statMonSpvAvg" class="text-lg font-extrabold text-emerald-800">0.00</div>
+                  </div>
+                </div>
+                <div class="overflow-x-auto rounded-xl border border-indigo-200">
+                  <table class="w-full text-xs text-left">
+                    <thead class="bg-indigo-800 text-white">
+                      <tr>
+                        <th class="px-3 py-2">Tanggal</th>
+                        <th class="px-3 py-2">Pengajar &amp; Wilayah</th>
+                        <th class="px-3 py-2">Supervisor</th>
+                        <th class="px-3 py-2 text-center">Admin (Ada/7)</th>
+                        <th class="px-3 py-2 text-center">Proses (★)</th>
+                        <th class="px-3 py-2 text-center">Skor Akhir / Predikat</th>
+                        <th class="px-3 py-2 text-center">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminMonTableSupervisi" class="divide-y divide-indigo-100 bg-white"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
                 <h3 class="text-sm font-extrabold text-indigo-900 mb-2">📚 Laporan Pembelajaran &amp; Kendala Guru (Akademik)</h3>
                 <div class="overflow-x-auto rounded-xl border border-indigo-200">
                   <table class="w-full text-xs text-left">
@@ -1648,6 +1704,62 @@
                   </table>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 8 (ADMIN): LAPORAN KEGIATAN BIDANG ==================== -->
+        <div id="tabContent-laporan-bidang" class="hidden space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="glass-card rounded-2xl p-4 border-l-4 border-l-cyan-600">
+              <div class="text-xs font-bold text-slate-500 uppercase">Total Laporan Kegiatan</div>
+              <div id="statLkbTotal" class="text-2xl font-extrabold text-blue-950 mt-1">0</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 border-l-4 border-l-emerald-600">
+              <div class="text-xs font-bold text-slate-500 uppercase">Rata-rata Kehadiran Peserta</div>
+              <div id="statLkbKehadiran" class="text-2xl font-extrabold text-emerald-700 mt-1">0%</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 border-l-4 border-l-rose-500">
+              <div class="text-xs font-bold text-slate-500 uppercase">Total Dana Terpakai</div>
+              <div id="statLkbTotalDana" class="text-2xl font-extrabold text-rose-700 mt-1">Rp 0</div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-cyan-600">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-sky-100">
+              <div>
+                <h2 class="text-lg font-extrabold text-blue-950">📑 Laporan Kegiatan Bidang (Semua Role)</h2>
+                <p class="text-xs text-slate-600">Rekap otomatis seluruh laporan kegiatan dari semua tab Role Akademik, SarprasDana, KMMKeputrian, dan BK.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="filterLkbRole" onchange="renderAdminLaporanKegiatanBidang()" class="px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs font-bold text-blue-950 outline-none">
+                  <option value="ALL">Semua Role Bidang</option>
+                  <option value="Akademik">Akademik</option>
+                  <option value="SarprasDana">SarprasDana</option>
+                  <option value="KMMKeputrian">KMMKeputrian</option>
+                  <option value="BK">BK</option>
+                </select>
+                <input type="text" id="searchLkbKeyword" oninput="renderAdminLaporanKegiatanBidang()" placeholder="🔍 Cari kegiatan, tab, hasil..." class="px-3.5 py-2 rounded-xl border border-sky-200 bg-sky-50/40 text-xs outline-none focus:bg-white focus:ring-2 focus:ring-cyan-500" />
+                <button type="button" onclick="refreshFromServer()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">🔄 Sinkronisasi</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-sky-200">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-cyan-700 text-white uppercase">
+                  <tr>
+                    <th class="px-3 py-2.5 text-center w-10">No</th>
+                    <th class="px-3 py-2.5">Tanggal</th>
+                    <th class="px-3 py-2.5">Role &amp; Tab</th>
+                    <th class="px-3 py-2.5">Nama Kegiatan</th>
+                    <th class="px-3 py-2.5 text-center">Kehadiran</th>
+                    <th class="px-3 py-2.5">Deskripsi Hasil Kegiatan</th>
+                    <th class="px-3 py-2.5 text-right">Dana Terpakai</th>
+                    <th class="px-3 py-2.5 text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tableAdminLkbBody" class="divide-y divide-sky-100 bg-white"></tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -2827,6 +2939,106 @@
     </div>
   </div>
 
+  <!-- Modal Instrumen Penilaian Supervisi (Tab Kurikulum) -->
+  <div id="modalSupervisi" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 border border-indigo-200 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-indigo-100">
+        <div>
+          <h3 id="modalSupervisiTitle" class="text-lg font-extrabold text-indigo-950">⭐ Instrumen Penilaian Supervisi</h3>
+          <p class="text-xs text-slate-500">Hasil disimpan di <b>Tab Kurikulum</b> dan otomatis dikirim ke <b>Admin Tab 7. Monitoring Bidang</b>.</p>
+        </div>
+        <button type="button" onclick="closeModal('modalSupervisi')" class="text-slate-400 hover:text-slate-700 font-bold text-2xl leading-none">&times;</button>
+      </div>
+
+      <form onsubmit="submitSupervisiForm(event)" class="space-y-4">
+        <input type="hidden" id="editSupervisiId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 bg-sky-50/70 border border-sky-200 rounded-2xl p-4">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Tanggal Supervisi *</label>
+            <input type="date" id="spvTanggal" required class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs font-semibold outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Nama Pengajar yang Disupervisi *</label>
+            <input type="text" id="spvNamaPengajar" list="spvPengajarDatalist" oninput="autofillSpvPengajarWilayah()" required placeholder="Pilih atau ketik nama pengajar..." class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs font-semibold outline-none focus:ring-2 focus:ring-indigo-500" />
+            <datalist id="spvPengajarDatalist"></datalist>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Desa</label>
+            <input type="text" id="spvDesa" placeholder="Nama desa..." class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Kelompok</label>
+            <input type="text" id="spvKelompok" placeholder="Nama kelompok..." class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Jenjang / Kelas</label>
+            <input type="text" id="spvJenjang" placeholder="Contoh: Caberawit SD" class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="sm:col-span-2 lg:col-span-3">
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Nama Supervisor</label>
+            <input type="text" id="spvSupervisor" placeholder="Nama penilai / Bidang Kurikulum" class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-sky-200 overflow-hidden">
+          <div class="bg-sky-700 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wide">A. Penilaian Administrasi (Ada/Tiada + Bintang 1–5 jika Ada)</h4>
+            <span id="spvBadgeAdminScore" class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">Ada: 0/7 • Rata: 0.0 ★</span>
+          </div>
+          <div id="spvAdminContainer" class="divide-y divide-sky-100 bg-white p-3 space-y-2"></div>
+        </div>
+
+        <div class="rounded-2xl border border-indigo-200 overflow-hidden">
+          <div class="bg-indigo-700 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wide">B. Proses Pembelajaran (Rating Bintang 1–5)</h4>
+            <span id="spvBadgeProsesScore" class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">Rata: 0.0 ★</span>
+          </div>
+          <div id="spvProsesContainer" class="divide-y divide-indigo-100 bg-white p-3 space-y-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
+          <div class="space-y-2 sm:col-span-2">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Catatan Supervisi</label>
+              <textarea id="spvCatatan" rows="2" placeholder="Kekuatan, temuan, dan masukan pembelajaran..." class="w-full p-2.5 rounded-xl border border-sky-200 text-xs outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Rekomendasi Tindak Lanjut</label>
+              <input type="text" id="spvTindakLanjut" placeholder="Langkah perbaikan..." class="w-full px-3 py-2 rounded-xl border border-sky-200 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 flex flex-col items-center justify-center text-center">
+            <div class="text-[10px] font-bold uppercase text-indigo-700">Skor Akhir (40% A + 60% B)</div>
+            <div id="spvPreviewSkorAkhir" class="text-3xl font-extrabold text-indigo-950 mt-1">0.00</div>
+            <div id="spvPreviewPredikat" class="text-xs font-bold text-emerald-700 mt-0.5">Belum dinilai</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('modalSupervisi')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+          <button type="submit" id="btnSubmitSupervisi" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-800 hover:from-indigo-700 hover:to-blue-900 text-white text-xs font-extrabold shadow-md transition">
+            💾 Simpan dan Kirim
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Detail Hasil Supervisi -->
+  <div id="modalDetailSupervisi" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 border border-sky-200 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-sky-100">
+        <div>
+          <h3 class="text-lg font-extrabold text-blue-950">Detail Hasil Supervisi</h3>
+          <p id="detailSpvSub" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeModal('modalDetailSupervisi')" class="text-slate-400 hover:text-slate-700 font-bold text-2xl leading-none">&times;</button>
+      </div>
+      <div id="detailSpvBody" class="space-y-3 text-xs"></div>
+    </div>
+  </div>
+
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
     // URL WEB APP GOOGLE APPS SCRIPT PERMANEN
@@ -2963,6 +3175,7 @@
       supervisiKmm: [],
       penangananBk: [],
       laporanAkademikGuru: [],
+      laporanKegiatan: [],
       activeBidangSub: ""
     };
 
@@ -3840,6 +4053,12 @@
           tabBtnMonitoring.classList.toggle("hidden", !isAdmin);
         }
 
+        // Tampilkan Tab 8 (Laporan Kegiatan Bidang) khusus Role Admin
+        const tabBtnLaporanBidang = document.getElementById("tabBtn-laporan-bidang");
+        if (tabBtnLaporanBidang) {
+          tabBtnLaporanBidang.classList.toggle("hidden", !isAdmin);
+        }
+
         // Pisahkan tampilan Tab 1 Musyawarah antara Role Pengurus vs Role Admin
         const pengurusMusySec = document.getElementById("pengurusMusyawarahSection");
         const adminMusySec = document.getElementById("adminMusyawarahSection");
@@ -3874,7 +4093,7 @@
     }
 
     function switchTab(tabName) {
-      ["musyawarah", "proker", "keuangan", "pengurus", "pengajar", "rekapan", "monitoring"].forEach(t => {
+      ["musyawarah", "proker", "keuangan", "pengurus", "pengajar", "rekapan", "monitoring", "laporan-bidang"].forEach(t => {
         const contentEl = document.getElementById(`tabContent-${t}`);
         const btn = document.getElementById(`tabBtn-${t}`);
         if (!contentEl || !btn) return;
@@ -3897,6 +4116,9 @@
       }
       if (tabName === "monitoring") {
         renderAdminMonitoringAll();
+      }
+      if (tabName === "laporan-bidang") {
+        renderAdminLaporanKegiatanBidang();
       }
     }
 
@@ -4071,6 +4293,7 @@
           state.supervisiKmm = Array.isArray(data.supervisiKmm) ? data.supervisiKmm : [];
           state.penangananBk = Array.isArray(data.penangananBk) ? data.penangananBk : [];
           state.laporanAkademikGuru = Array.isArray(data.laporanAkademikGuru) ? data.laporanAkademikGuru : [];
+          state.laporanKegiatan = Array.isArray(data.laporanKegiatan) ? data.laporanKegiatan : [];
 
           if (data.guruWilayah && state.user && String(state.role || "").toLowerCase() === "guru") {
             const gDesa = String(data.guruWilayah.desa || "").trim();
@@ -4161,7 +4384,8 @@
             ajuanSarpras: state.ajuanSarpras,
             supervisiKmm: state.supervisiKmm,
             penangananBk: state.penangananBk,
-            laporanAkademikGuru: state.laporanAkademikGuru
+            laporanAkademikGuru: state.laporanAkademikGuru,
+            laporanKegiatan: state.laporanKegiatan
           })
         );
       } catch (e) {
@@ -4197,6 +4421,7 @@
         state.supervisiKmm = c.supervisiKmm || [];
         state.penangananBk = c.penangananBk || [];
         state.laporanAkademikGuru = c.laporanAkademikGuru || [];
+        state.laporanKegiatan = c.laporanKegiatan || [];
         syncPengajarToLocalAccounts();
         refreshGuruBannerAndWilayah();
         populateYearDropdowns();
@@ -4223,6 +4448,7 @@
         } else {
           renderAdminRekapanAll();
           renderAdminMonitoringAll();
+          renderAdminLaporanKegiatanBidang();
         }
       }
     }
@@ -9420,6 +9646,7 @@
               <td class="px-3 py-2">${escapeHtml(r.Status_Penanganan)}</td>
             </tr>`).join("")
         : `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada data penanganan BK.</td></tr>`;
+      renderAdminMonitoringSupervisi();
     }
 
     // ==================== 9G. PORTAL 4 TAB LAPORAN & ADMINISTRASI GURU PENGAJAR ====================
@@ -10223,7 +10450,8 @@
                 </tbody>
               </table>
             </div>
-          </div>`;
+          </div>
+          ${buildSupervisiKurikulumCardHtml()}`;
       } else if (sub === "tendik") {
         const canEditPgj = canManageDataPengajar();
         box.innerHTML = buildProkerMiniCard("tendik") + `
@@ -10240,28 +10468,6 @@
                   </thead>
                   <tbody class="divide-y divide-indigo-100 bg-white">
                     ${(state.pengajar || []).map(p => `<tr><td class="px-3 py-2 font-bold">${escapeHtml(p.Nama_Pengajar)}</td><td class="px-3 py-2">${escapeHtml(p.Desa)} / ${escapeHtml(p.Kelompok)}</td><td class="px-3 py-2 text-center">${escapeHtml(p.Status)}</td><td class="px-3 py-2 font-mono">${escapeHtml(p.Username_Akun)}</td>${canEditPgj ? `<td class="px-3 py-2 text-center whitespace-nowrap"><button type="button" onclick="openDataPengajarModal('${escapeHtml(p.ID_Pengajar)}')" class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold mr-1">Edit</button><button type="button" onclick="deleteDataPengajar('${escapeHtml(p.ID_Pengajar)}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Hapus</button></td>` : ""}</tr>`).join("") || `<tr><td colspan="${canEditPgj ? 5 : 4}" class="p-4 text-center text-slate-400">Belum ada data pengajar.</td></tr>`}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-            <div>
-              <h3 class="text-sm font-extrabold text-indigo-950 mb-2">📝 Input Supervisi Pembelajaran</h3>
-              <form onsubmit="saveSupervisiForm(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-indigo-50/70 p-4 rounded-xl border border-indigo-200 mb-3">
-                <input type="date" id="supTgl" required value="${new Date().toISOString().slice(0,10)}" class="px-3 py-2 rounded-lg border border-indigo-200 text-xs bg-white" />
-                <input type="text" id="supDesa" required placeholder="Desa" class="px-3 py-2 rounded-lg border border-indigo-200 text-xs bg-white" />
-                <input type="text" id="supKel" required placeholder="Kelompok" class="px-3 py-2 rounded-lg border border-indigo-200 text-xs bg-white" />
-                <input type="text" id="supGuru" required placeholder="Nama Guru" class="px-3 py-2 rounded-lg border border-indigo-200 text-xs bg-white" />
-                <input type="text" id="supAspek" required placeholder="Aspek Penilaian" class="px-3 py-2 rounded-lg border border-indigo-200 text-xs bg-white sm:col-span-2" />
-                <input type="number" id="supSkor" min="0" max="100" required placeholder="Skor (0-100)" class="px-3 py-2 rounded-lg border border-indigo-200 text-xs bg-white" />
-                <button type="submit" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Simpan Supervisi</button>
-              </form>
-              <div class="overflow-x-auto rounded-xl border border-indigo-200">
-                <table class="w-full text-xs">
-                  <thead class="bg-slate-800 text-white">
-                    <tr><th class="px-3 py-2 text-left">Tgl</th><th class="px-3 py-2 text-left">Wilayah</th><th class="px-3 py-2 text-left">Guru</th><th class="px-3 py-2 text-left">Aspek</th><th class="px-3 py-2 text-center">Skor</th><th class="px-3 py-2 text-center">Aksi</th></tr>
-                  </thead>
-                  <tbody class="divide-y divide-slate-100 bg-white">
-                    ${(state.supervisiPembelajaran || []).map(r => `<tr><td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Tanggal)}</td><td class="px-3 py-2">${escapeHtml(r.Desa)} / ${escapeHtml(r.Kelompok)}</td><td class="px-3 py-2">${escapeHtml(r.Nama_Guru)}</td><td class="px-3 py-2">${escapeHtml(r.Aspek_Penilaian)}</td><td class="px-3 py-2 text-center font-bold">${escapeHtml(r.Skor)}</td><td class="px-3 py-2 text-center"><button type="button" onclick="delBidang('supervisiPembelajaran','deleteSupervisiPembelajaran','ID_Supervisi','${escapeHtml(r.ID_Supervisi)}')" class="px-2 py-0.5 bg-rose-100 text-rose-700 rounded font-bold">Hapus</button></td></tr>`).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada supervisi.</td></tr>`}
                   </tbody>
                 </table>
               </div>
@@ -10453,6 +10659,9 @@
           </div>`;
         }
       }
+
+      const lkbWidgetHtml = buildLaporanKegiatanWidgetForSub(sub);
+      if (lkbWidgetHtml) box.insertAdjacentHTML("afterbegin", lkbWidgetHtml);
     }
 
     async function delBidang(stateKey, action, idKey, idVal) {
@@ -10460,27 +10669,6 @@
       state[stateKey] = (state[stateKey] || []).filter(r => String(r[idKey]) !== String(idVal));
       renderBidangWorkspace();
       await apiPost(action, { id: idVal });
-    }
-    async function saveSupervisiForm(e) {
-      e.preventDefault();
-      const rec = {
-        ID_Supervisi: "SUP-" + Date.now().toString().slice(-6),
-        Tanggal: document.getElementById("supTgl").value,
-        Desa: document.getElementById("supDesa").value.trim(),
-        Kelompok: document.getElementById("supKel").value.trim(),
-        Jenjang_Kelas: "-",
-        Nama_Guru: document.getElementById("supGuru").value.trim(),
-        Supervisor: state.user ? state.user.nama : "Tendik",
-        Aspek_Penilaian: document.getElementById("supAspek").value.trim(),
-        Skor: Number(document.getElementById("supSkor").value) || 0,
-        Catatan_Supervisi: "",
-        Tindak_Lanjut: "",
-        Status: "Selesai"
-      };
-      state.supervisiPembelajaran.unshift(rec);
-      renderBidangWorkspace();
-      showToast("Supervisi tersimpan!");
-      await apiPost("saveSupervisiPembelajaran", { data: rec });
     }
     async function tanggapiKendala(id) {
       const r = (state.kendalaPembelajaran || []).find(x => String(x.ID_Kendala) === String(id));
@@ -11219,6 +11407,708 @@
       renderBidangWorkspace();
       showToast("Progress kasus BK diperbarui!");
       await apiPost("savePenangananBk", { data: r });
+    }
+
+    // ==================== 9I. SUPERVISI KURIKULUM & LAPORAN KEGIATAN BIDANG (v5.5) ====================
+    const SUPERVISI_ADMIN_ITEMS = [
+      "Daftar Hadir",
+      "Jurnal Pembelajaran",
+      "Agenda Pengamatan",
+      "Program Semester",
+      "Buku Materi Kelas",
+      "Media Penghubung",
+      "Daftar Nilai"
+    ];
+
+    const SUPERVISI_PROSES_ITEMS = [
+      "Manajemen Kelas",
+      "Metode Pembelajaran",
+      "Penyampaian Materi",
+      "Manajemen Waktu",
+      "Pemberian Motivasi",
+      "Refleksi dan Kesimpulan"
+    ];
+
+    const BIDANG_LKB_SUB_MAP = {
+      "kurikulum":      { role: "Akademik",     tab: "Kurikulum" },
+      "tendik":         { role: "Akademik",     tab: "Tendik" },
+      "tahfidz":        { role: "Akademik",     tab: "Tahfidzul Qur'an" },
+      "kemandirian":    { role: "Akademik",     tab: "Kemandirian" },
+      "olahraga":       { role: "Akademik",     tab: "Olahraga & Seni" },
+      "sarpras":        { role: "SarprasDana",  tab: "Sarpras & Ajuan Guru" },
+      "danappg":        { role: "SarprasDana",  tab: "Dana & Keuangan Admin" },
+      "sarpras-proker": { role: "SarprasDana",  tab: "Proker Sarpras" },
+      "kmm":            { role: "KMMKeputrian", tab: "KMM & Supervisi" },
+      "keputrian":      { role: "KMMKeputrian", tab: "Keputrian" },
+      "bk-siswa":       { role: "BK",           tab: "Database Siswa" },
+      "bk-khusus":      { role: "BK",           tab: "Laporan dari Kelompok" }
+    };
+
+    let _spvFormState = { admin: {}, proses: {} };
+
+    function spvDateStr(val) {
+      if (!val) return "-";
+      const s = String(val);
+      return s.length >= 10 ? s.slice(0, 10) : s;
+    }
+
+    function lkbSanitizeKey(str) {
+      return String(str || "").toLowerCase().replace(/[^a-z0-9]+/g, "_");
+    }
+
+    function renderStarText(val) {
+      const n = Math.max(0, Math.min(5, Math.round(Number(val) || 0)));
+      return `<span class="text-amber-500">${"★".repeat(n)}</span><span class="text-slate-300">${"★".repeat(5 - n)}</span>`;
+    }
+
+    function parseSpvJsonSafe(str) {
+      if (!str) return null;
+      if (typeof str === "object") return str;
+      try { return JSON.parse(str); } catch (e) { return null; }
+    }
+
+    function isNewInstrumenSupervisi(r) {
+      return Boolean(r && (r.Administrasi_JSON || r.Proses_JSON));
+    }
+
+    function buildSupervisiKurikulumCardHtml() {
+      const list = (state.supervisiPembelajaran || []).slice()
+        .sort((a, b) => spvDateStr(b.Tanggal).localeCompare(spvDateStr(a.Tanggal)));
+
+      const rowsHtml = list.length
+        ? list.map((s, idx) => {
+            const isNew = isNewInstrumenSupervisi(s);
+            return `
+              <tr class="hover:bg-indigo-50/40">
+                <td class="px-3 py-2.5 text-center text-slate-500">${idx + 1}</td>
+                <td class="px-3 py-2.5 whitespace-nowrap font-semibold">${escapeHtml(spvDateStr(s.Tanggal))}</td>
+                <td class="px-3 py-2.5">
+                  <div class="font-bold text-slate-900">${escapeHtml(s.Nama_Guru)}</div>
+                  <div class="text-[11px] text-slate-500">${escapeHtml(s.Desa || "-")} / ${escapeHtml(s.Kelompok || "-")}${s.Jenjang_Kelas && s.Jenjang_Kelas !== "-" ? " • " + escapeHtml(s.Jenjang_Kelas) : ""}</div>
+                </td>
+                <td class="px-3 py-2.5 text-center font-bold text-sky-800">${isNew ? `${Number(s.Jumlah_Admin_Ada || 0)}/7 (${Number(s.Rata_Admin || 0).toFixed(1)}★)` : `<span class="text-slate-400">Lama</span>`}</td>
+                <td class="px-3 py-2.5 text-center font-bold">${isNew ? `${Number(s.Rata_Proses || 0).toFixed(1)} ★` : escapeHtml(s.Aspek_Penilaian || "-")}</td>
+                <td class="px-3 py-2.5 text-center">
+                  ${isNew
+                    ? `<div class="font-extrabold text-indigo-900">${Number(s.Skor_Akhir || 0).toFixed(2)}</div><div class="text-[10px] font-bold text-emerald-700">${escapeHtml(s.Predikat || "-")}</div>`
+                    : `<span class="font-bold">${escapeHtml(s.Skor || 0)}</span>`}
+                </td>
+                <td class="px-3 py-2.5 text-center">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold whitespace-nowrap">${escapeHtml(s.Status_Kirim || s.Status || "Terkirim")}</span>
+                </td>
+                <td class="px-3 py-2.5 text-center space-x-1 whitespace-nowrap">
+                  <button type="button" onclick="openDetailSupervisiModal('${escapeHtml(s.ID_Supervisi)}')" class="px-2 py-1 rounded-lg bg-sky-100 text-sky-800 font-bold">Detail</button>
+                  ${isNew ? `<button type="button" onclick="openSupervisiModal('${escapeHtml(s.ID_Supervisi)}')" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold">Edit</button>` : ""}
+                  <button type="button" onclick="delBidang('supervisiPembelajaran','deleteSupervisiPembelajaran','ID_Supervisi','${escapeHtml(s.ID_Supervisi)}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Hapus</button>
+                </td>
+              </tr>`;
+          }).join("")
+        : `<tr><td colspan="8" class="px-4 py-8 text-center text-slate-400">Belum ada hasil supervisi. Klik <b>"+ Tambah Hasil Supervisi"</b> untuk mengisi instrumen penilaian.</td></tr>`;
+
+      return `
+        <div class="glass-card rounded-2xl p-5 border-t-4 border-t-indigo-600 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-indigo-100">
+            <div>
+              <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[10px] font-bold uppercase mb-1">
+                🔗 Terkirim Otomatis ke Admin Tab 7. Monitoring Bidang
+              </div>
+              <h2 class="text-base font-extrabold text-indigo-950">⭐ Hasil Supervisi Pengajar (Tab Kurikulum)</h2>
+              <p class="text-xs text-slate-600">Instrumen administrasi pembelajaran (Ada/Tiada + bintang 1–5) dan proses pembelajaran (bintang 1–5).</p>
+            </div>
+            <button type="button" onclick="openSupervisiModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow transition">
+              + Tambah Hasil Supervisi
+            </button>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-indigo-200">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-indigo-800 text-white">
+                <tr>
+                  <th class="px-3 py-2.5 text-center w-10">No</th>
+                  <th class="px-3 py-2.5">Tanggal</th>
+                  <th class="px-3 py-2.5">Pengajar / Wilayah</th>
+                  <th class="px-3 py-2.5 text-center">Administrasi</th>
+                  <th class="px-3 py-2.5 text-center">Proses</th>
+                  <th class="px-3 py-2.5 text-center">Skor Akhir</th>
+                  <th class="px-3 py-2.5 text-center">Status</th>
+                  <th class="px-3 py-2.5 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableSupervisiKurikulumBody" class="divide-y divide-indigo-100 bg-white">${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function initSpvFormState(existing = null) {
+      const parsedAdmin = parseSpvJsonSafe(existing && existing.Administrasi_JSON) || {};
+      const parsedProses = parseSpvJsonSafe(existing && existing.Proses_JSON) || {};
+      _spvFormState = { admin: {}, proses: {} };
+      SUPERVISI_ADMIN_ITEMS.forEach(item => {
+        const cur = parsedAdmin[item];
+        _spvFormState.admin[item] = {
+          status: cur && cur.status === "Ada" ? "Ada" : "Tiada",
+          rating: cur && cur.status === "Ada" ? (Number(cur.rating) || 0) : 0
+        };
+      });
+      SUPERVISI_PROSES_ITEMS.forEach(item => {
+        _spvFormState.proses[item] = Number(parsedProses[item]) || 0;
+      });
+    }
+
+    function renderStarButtonsHtml(type, idx, currentVal) {
+      let html = `<div class="inline-flex items-center gap-0.5">`;
+      for (let s = 1; s <= 5; s++) {
+        html += `<button type="button" onclick="setSpvStar('${type}', ${idx}, ${s})" title="${s} bintang" class="star-btn ${s <= currentVal ? "active" : ""}">★</button>`;
+      }
+      html += `<span class="ml-1.5 text-[11px] font-bold text-slate-500 w-7">${currentVal > 0 ? currentVal + "/5" : "-"}</span></div>`;
+      return html;
+    }
+
+    function renderSupervisiFormSections() {
+      const adminContainer = document.getElementById("spvAdminContainer");
+      const prosesContainer = document.getElementById("spvProsesContainer");
+      if (!adminContainer || !prosesContainer) return;
+
+      adminContainer.innerHTML = SUPERVISI_ADMIN_ITEMS.map((item, idx) => {
+        const st = _spvFormState.admin[item] || { status: "Tiada", rating: 0 };
+        const isAda = st.status === "Ada";
+        return `
+          <div class="pt-2 first:pt-0 flex flex-wrap items-center justify-between gap-2 px-1">
+            <div class="text-xs font-bold text-slate-800">${idx + 1}. ${escapeHtml(item)}</div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="inline-flex items-center gap-2 text-xs font-bold">
+                <label class="inline-flex items-center gap-1 cursor-pointer px-2.5 py-1 rounded-lg border ${isAda ? "bg-emerald-50 border-emerald-400 text-emerald-800" : "bg-slate-50 border-slate-200 text-slate-600"}">
+                  <input type="radio" name="spv_adm_${idx}" value="Ada" ${isAda ? "checked" : ""} onchange="setSpvAdminStatus(${idx}, 'Ada')" class="accent-emerald-600" /> Ada
+                </label>
+                <label class="inline-flex items-center gap-1 cursor-pointer px-2.5 py-1 rounded-lg border ${!isAda ? "bg-rose-50 border-rose-300 text-rose-700" : "bg-slate-50 border-slate-200 text-slate-600"}">
+                  <input type="radio" name="spv_adm_${idx}" value="Tiada" ${!isAda ? "checked" : ""} onchange="setSpvAdminStatus(${idx}, 'Tiada')" class="accent-rose-600" /> Tiada
+                </label>
+              </div>
+              <div class="${isAda ? "" : "hidden"}">${renderStarButtonsHtml("admin", idx, st.rating)}</div>
+            </div>
+          </div>`;
+      }).join("");
+
+      prosesContainer.innerHTML = SUPERVISI_PROSES_ITEMS.map((item, idx) => {
+        const val = _spvFormState.proses[item] || 0;
+        return `
+          <div class="pt-2 first:pt-0 flex flex-wrap items-center justify-between gap-2 px-1">
+            <div class="text-xs font-bold text-slate-800">${idx + 1}. ${escapeHtml(item)}</div>
+            <div>${renderStarButtonsHtml("proses", idx, val)}</div>
+          </div>`;
+      }).join("");
+
+      updateSupervisiLiveScores();
+    }
+
+    function setSpvAdminStatus(idx, status) {
+      const label = SUPERVISI_ADMIN_ITEMS[idx];
+      _spvFormState.admin[label].status = status;
+      if (status === "Tiada") _spvFormState.admin[label].rating = 0;
+      renderSupervisiFormSections();
+    }
+
+    function setSpvStar(type, idx, rating) {
+      if (type === "admin") {
+        const label = SUPERVISI_ADMIN_ITEMS[idx];
+        _spvFormState.admin[label].status = "Ada";
+        _spvFormState.admin[label].rating = rating;
+      } else {
+        _spvFormState.proses[SUPERVISI_PROSES_ITEMS[idx]] = rating;
+      }
+      renderSupervisiFormSections();
+    }
+
+    function updateSupervisiLiveScores() {
+      let adaCount = 0, sumAdmin = 0;
+      SUPERVISI_ADMIN_ITEMS.forEach(item => {
+        const st = _spvFormState.admin[item];
+        if (st && st.status === "Ada") { adaCount++; sumAdmin += Number(st.rating) || 0; }
+      });
+      const rataAdmin = adaCount > 0 ? sumAdmin / adaCount : 0;
+
+      let sumProses = 0, ratedProses = 0;
+      SUPERVISI_PROSES_ITEMS.forEach(item => {
+        const v = Number(_spvFormState.proses[item]) || 0;
+        if (v > 0) { sumProses += v; ratedProses++; }
+      });
+      const rataProses = ratedProses > 0 ? sumProses / SUPERVISI_PROSES_ITEMS.length : 0;
+      const skorAkhir = adaCount > 0 ? (rataAdmin * 0.4) + (rataProses * 0.6) : (rataProses * 0.6);
+
+      let predikat = "Perlu Pembinaan";
+      if (skorAkhir >= 4.25) predikat = "Sangat Baik";
+      else if (skorAkhir >= 3.5) predikat = "Baik";
+      else if (skorAkhir >= 2.5) predikat = "Cukup";
+
+      document.getElementById("spvBadgeAdminScore").textContent = `Ada: ${adaCount}/7 • Rata: ${rataAdmin.toFixed(1)} ★`;
+      document.getElementById("spvBadgeProsesScore").textContent = `Rata: ${rataProses.toFixed(1)} ★`;
+      document.getElementById("spvPreviewSkorAkhir").textContent = skorAkhir.toFixed(2);
+      document.getElementById("spvPreviewPredikat").textContent = ratedProses > 0 ? predikat : "Belum dinilai";
+    }
+
+    function autofillSpvPengajarWilayah() {
+      const nama = (document.getElementById("spvNamaPengajar").value || "").trim().toLowerCase();
+      const found = (state.pengajar || []).find(p => String(p.Nama_Pengajar || "").trim().toLowerCase() === nama);
+      if (found) {
+        if (!document.getElementById("spvDesa").value) document.getElementById("spvDesa").value = found.Desa || "";
+        if (!document.getElementById("spvKelompok").value) document.getElementById("spvKelompok").value = found.Kelompok || "";
+      }
+    }
+
+    function openSupervisiModal(editId = "") {
+      const dl = document.getElementById("spvPengajarDatalist");
+      if (dl) {
+        dl.innerHTML = (state.pengajar || []).map(p => `<option value="${escapeHtml(p.Nama_Pengajar)}"></option>`).join("");
+      }
+      const existing = editId ? (state.supervisiPembelajaran || []).find(s => String(s.ID_Supervisi) === String(editId)) : null;
+      document.getElementById("modalSupervisiTitle").textContent = existing ? "✏️ Edit Hasil Supervisi" : "⭐ Instrumen Penilaian Supervisi";
+      document.getElementById("editSupervisiId").value = existing ? existing.ID_Supervisi : "";
+      document.getElementById("spvTanggal").value = existing ? spvDateStr(existing.Tanggal) : new Date().toISOString().slice(0, 10);
+      document.getElementById("spvNamaPengajar").value = existing ? (existing.Nama_Guru || "") : "";
+      document.getElementById("spvDesa").value = existing ? (existing.Desa || "") : "";
+      document.getElementById("spvKelompok").value = existing ? (existing.Kelompok || "") : "";
+      document.getElementById("spvJenjang").value = existing && existing.Jenjang_Kelas !== "-" ? (existing.Jenjang_Kelas || "") : "";
+      document.getElementById("spvSupervisor").value = existing ? (existing.Supervisor || "") : (state.user ? state.user.nama : "Bidang Kurikulum");
+      document.getElementById("spvCatatan").value = existing && existing.Catatan_Supervisi !== "-" ? (existing.Catatan_Supervisi || "") : "";
+      document.getElementById("spvTindakLanjut").value = existing && existing.Tindak_Lanjut !== "-" ? (existing.Tindak_Lanjut || "") : "";
+
+      initSpvFormState(existing);
+      renderSupervisiFormSections();
+      document.getElementById("modalSupervisi").classList.remove("hidden");
+    }
+
+    async function submitSupervisiForm(e) {
+      e.preventDefault();
+      const missingAdmin = SUPERVISI_ADMIN_ITEMS.filter(item => {
+        const st = _spvFormState.admin[item];
+        return st.status === "Ada" && (!st.rating || st.rating < 1);
+      });
+      if (missingAdmin.length) {
+        showToast(`Beri rating bintang (1–5) untuk administrasi "Ada": ${missingAdmin[0]}`, true);
+        return;
+      }
+      const missingProses = SUPERVISI_PROSES_ITEMS.filter(item => !_spvFormState.proses[item] || _spvFormState.proses[item] < 1);
+      if (missingProses.length) {
+        showToast(`Beri rating bintang (1–5) untuk proses pembelajaran: ${missingProses[0]}`, true);
+        return;
+      }
+
+      const id = document.getElementById("editSupervisiId").value || ("SUP-" + Date.now().toString().slice(-6));
+      let adaCount = 0, sumAdmin = 0, sumProses = 0;
+      SUPERVISI_ADMIN_ITEMS.forEach(item => {
+        if (_spvFormState.admin[item].status === "Ada") { adaCount++; sumAdmin += Number(_spvFormState.admin[item].rating) || 0; }
+      });
+      SUPERVISI_PROSES_ITEMS.forEach(item => { sumProses += Number(_spvFormState.proses[item]) || 0; });
+      const rataAdmin = adaCount > 0 ? Number((sumAdmin / adaCount).toFixed(2)) : 0;
+      const rataProses = Number((sumProses / SUPERVISI_PROSES_ITEMS.length).toFixed(2));
+      const skorAkhir = adaCount > 0 ? Number(((rataAdmin * 0.4) + (rataProses * 0.6)).toFixed(2)) : Number((rataProses * 0.6).toFixed(2));
+      let predikat = "Perlu Pembinaan";
+      if (skorAkhir >= 4.25) predikat = "Sangat Baik";
+      else if (skorAkhir >= 3.5) predikat = "Baik";
+      else if (skorAkhir >= 2.5) predikat = "Cukup";
+
+      const rec = {
+        ID_Supervisi: id,
+        Tanggal: document.getElementById("spvTanggal").value,
+        Desa: document.getElementById("spvDesa").value.trim(),
+        Kelompok: document.getElementById("spvKelompok").value.trim(),
+        Jenjang_Kelas: document.getElementById("spvJenjang").value.trim() || "-",
+        Nama_Guru: document.getElementById("spvNamaPengajar").value.trim(),
+        Supervisor: document.getElementById("spvSupervisor").value.trim() || (state.user ? state.user.nama : "Tim Kurikulum"),
+        Aspek_Penilaian: `Admin ${adaCount}/7 (${rataAdmin}★) | Proses (${rataProses}★)`,
+        Skor: skorAkhir,
+        Catatan_Supervisi: document.getElementById("spvCatatan").value.trim() || "-",
+        Tindak_Lanjut: document.getElementById("spvTindakLanjut").value.trim() || "-",
+        Status: "Terkirim ke Monitoring Bidang",
+        Administrasi_JSON: JSON.stringify(_spvFormState.admin),
+        Proses_JSON: JSON.stringify(_spvFormState.proses),
+        Jumlah_Admin_Ada: adaCount,
+        Total_Skor_Admin: sumAdmin,
+        Rata_Admin: rataAdmin,
+        Total_Skor_Proses: sumProses,
+        Rata_Proses: rataProses,
+        Skor_Akhir: skorAkhir,
+        Predikat: predikat,
+        Status_Kirim: "Terkirim ke Monitoring Bidang"
+      };
+
+      const btn = document.getElementById("btnSubmitSupervisi");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan & Mengirim...";
+
+      const backup = (state.supervisiPembelajaran || []).slice();
+      const idx = (state.supervisiPembelajaran || []).findIndex(x => String(x.ID_Supervisi) === String(id));
+      if (idx > -1) state.supervisiPembelajaran[idx] = rec;
+      else state.supervisiPembelajaran.unshift(rec);
+
+      try {
+        const res = await apiPost("saveSupervisiPembelajaran", { data: rec });
+        if (res && res.status === "error") {
+          state.supervisiPembelajaran = backup;
+          saveToLocalCache();
+          return;
+        }
+        if (res && res.data) {
+          const i2 = state.supervisiPembelajaran.findIndex(x => String(x.ID_Supervisi) === String(id));
+          if (i2 > -1) state.supervisiPembelajaran[i2] = Object.assign(state.supervisiPembelajaran[i2], res.data);
+          saveToLocalCache();
+        }
+        closeModal("modalSupervisi");
+        renderBidangWorkspace();
+        renderAdminMonitoringAll();
+        showToast("✅ Hasil supervisi tersimpan di Tab Kurikulum & terkirim ke Tab 7. Monitoring Bidang!");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Simpan dan Kirim";
+      }
+    }
+
+    function renderAdminMonitoringSupervisi() {
+      const tbody = document.getElementById("adminMonTableSupervisi");
+      if (!tbody) return;
+      const all = state.supervisiPembelajaran || [];
+      const newItems = all.filter(isNewInstrumenSupervisi);
+      const avgAdmin = newItems.length ? (newItems.reduce((s, x) => s + (Number(x.Rata_Admin) || 0), 0) / newItems.length).toFixed(1) : "0.0";
+      const avgProses = newItems.length ? (newItems.reduce((s, x) => s + (Number(x.Rata_Proses) || 0), 0) / newItems.length).toFixed(1) : "0.0";
+      const avgAkhir = newItems.length ? (newItems.reduce((s, x) => s + (Number(x.Skor_Akhir) || 0), 0) / newItems.length).toFixed(2) : "0.00";
+
+      const elC = document.getElementById("statMonSpvCount");
+      const elA = document.getElementById("statMonSpvAdmin");
+      const elP = document.getElementById("statMonSpvProses");
+      const elS = document.getElementById("statMonSpvAvg");
+      if (elC) elC.textContent = all.length;
+      if (elA) elA.textContent = avgAdmin + " ★";
+      if (elP) elP.textContent = avgProses + " ★";
+      if (elS) elS.textContent = avgAkhir;
+
+      const kw = (document.getElementById("searchMonSupervisi")?.value || "").trim().toLowerCase();
+      const filtered = all.filter(s => !kw ||
+        [s.Nama_Guru, s.Desa, s.Kelompok, s.Supervisor, s.Aspek_Penilaian].some(v => String(v || "").toLowerCase().includes(kw))
+      ).sort((a, b) => spvDateStr(b.Tanggal).localeCompare(spvDateStr(a.Tanggal)));
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">Belum ada hasil supervisi masuk dari Tab Kurikulum.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(s => {
+        const isNew = isNewInstrumenSupervisi(s);
+        return `
+          <tr class="hover:bg-indigo-50/40">
+            <td class="px-3 py-2 whitespace-nowrap font-semibold">${escapeHtml(spvDateStr(s.Tanggal))}</td>
+            <td class="px-3 py-2"><div class="font-bold text-slate-900">${escapeHtml(s.Nama_Guru)}</div><div class="text-[11px] text-slate-500">${escapeHtml(s.Desa || "-")} / ${escapeHtml(s.Kelompok || "-")}</div></td>
+            <td class="px-3 py-2 text-indigo-900 font-semibold">${escapeHtml(s.Supervisor || "-")}</td>
+            <td class="px-3 py-2 text-center font-bold">${isNew ? `${Number(s.Jumlah_Admin_Ada || 0)}/7 (${Number(s.Rata_Admin || 0).toFixed(1)}★)` : `<span class="text-slate-400">Arsip Lama</span>`}</td>
+            <td class="px-3 py-2 text-center whitespace-nowrap">${isNew ? `${renderStarText(s.Rata_Proses)} <b>${Number(s.Rata_Proses || 0).toFixed(1)}</b>` : escapeHtml(s.Aspek_Penilaian || "-")}</td>
+            <td class="px-3 py-2 text-center">${isNew ? `<div class="font-extrabold text-indigo-950">${Number(s.Skor_Akhir || 0).toFixed(2)}</div><div class="text-[10px] font-bold text-emerald-700">${escapeHtml(s.Predikat || "-")}</div>` : `<b>${escapeHtml(s.Skor || 0)}</b>`}</td>
+            <td class="px-3 py-2 text-center whitespace-nowrap"><button type="button" onclick="openDetailSupervisiModal('${escapeHtml(s.ID_Supervisi)}')" class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold">Lihat Detail</button></td>
+          </tr>`;
+      }).join("");
+    }
+
+    function openDetailSupervisiModal(id) {
+      const s = (state.supervisiPembelajaran || []).find(x => String(x.ID_Supervisi) === String(id));
+      if (!s) return;
+      document.getElementById("detailSpvSub").textContent = `${s.Nama_Guru} • ${spvDateStr(s.Tanggal)} • ${s.Desa || "-"}/${s.Kelompok || "-"} • Supervisor: ${s.Supervisor || "-"}`;
+
+      if (!isNewInstrumenSupervisi(s)) {
+        document.getElementById("detailSpvBody").innerHTML = `
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+            <div><b>Aspek Penilaian:</b> ${escapeHtml(s.Aspek_Penilaian || "-")}</div>
+            <div><b>Skor:</b> ${escapeHtml(s.Skor || 0)}</div>
+            <div><b>Catatan:</b> ${escapeHtml(s.Catatan_Supervisi || "-")}</div>
+            <div><b>Tindak Lanjut:</b> ${escapeHtml(s.Tindak_Lanjut || "-")}</div>
+          </div>`;
+        document.getElementById("modalDetailSupervisi").classList.remove("hidden");
+        return;
+      }
+
+      const adm = parseSpvJsonSafe(s.Administrasi_JSON) || {};
+      const prs = parseSpvJsonSafe(s.Proses_JSON) || {};
+      const admHtml = SUPERVISI_ADMIN_ITEMS.map((k, i) => {
+        const item = adm[k] || { status: "Tiada", rating: 0 };
+        const isAda = item.status === "Ada";
+        return `
+          <div class="flex items-center justify-between py-1.5 border-b border-slate-100 last:border-0">
+            <span>${i + 1}. ${escapeHtml(k)}</span>
+            <span class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isAda ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-700"}">${isAda ? "Ada" : "Tiada"}</span>
+              ${isAda ? `<span>${renderStarText(item.rating)} <b>${item.rating}/5</b></span>` : `<span class="text-slate-400">-</span>`}
+            </span>
+          </div>`;
+      }).join("");
+
+      const prsHtml = SUPERVISI_PROSES_ITEMS.map((k, i) => {
+        const v = Number(prs[k]) || 0;
+        return `
+          <div class="flex items-center justify-between py-1.5 border-b border-slate-100 last:border-0">
+            <span>${i + 1}. ${escapeHtml(k)}</span>
+            <span>${renderStarText(v)} <b>${v}/5</b></span>
+          </div>`;
+      }).join("");
+
+      document.getElementById("detailSpvBody").innerHTML = `
+        <div class="rounded-xl bg-sky-50 border border-sky-200 p-3">
+          <div class="font-extrabold text-sky-900 mb-2">A. Penilaian Administrasi (Ada: ${Number(s.Jumlah_Admin_Ada || 0)}/7 • Rata: ${Number(s.Rata_Admin || 0).toFixed(1)} ★)</div>
+          ${admHtml}
+        </div>
+        <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3">
+          <div class="font-extrabold text-indigo-900 mb-2">B. Proses Pembelajaran (Rata: ${Number(s.Rata_Proses || 0).toFixed(1)} ★)</div>
+          ${prsHtml}
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1">
+          <div><b>Catatan Supervisi:</b> ${escapeHtml(s.Catatan_Supervisi || "-")}</div>
+          <div><b>Tindak Lanjut:</b> ${escapeHtml(s.Tindak_Lanjut || "-")}</div>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+          <span class="font-bold text-emerald-900">Skor Akhir Supervisi:</span>
+          <span class="text-base font-extrabold text-emerald-950">${Number(s.Skor_Akhir || 0).toFixed(2)} (${escapeHtml(s.Predikat || "-")})</span>
+        </div>`;
+      document.getElementById("modalDetailSupervisi").classList.remove("hidden");
+    }
+
+    // ==================== LAPORAN KEGIATAN BIDANG (SEMUA TAB ROLE BIDANG -> ADMIN TAB 8) ====================
+    function buildLaporanKegiatanWidgetForSub(subKey) {
+      const meta = BIDANG_LKB_SUB_MAP[subKey];
+      if (!meta) return "";
+      const key = lkbSanitizeKey(`${meta.role}_${meta.tab}`);
+      const records = (state.laporanKegiatan || [])
+        .filter(r => r.Role_Bidang === meta.role && r.Nama_Tab === meta.tab)
+        .sort((a, b) => spvDateStr(b.Tanggal_Kegiatan).localeCompare(spvDateStr(a.Tanggal_Kegiatan)));
+
+      const rowsHtml = records.length
+        ? records.map((r, i) => {
+            const h = Number(r.Peserta_Hadir) || 0;
+            const t = Number(r.Peserta_Seharusnya) || 0;
+            const pct = t > 0 ? Math.round((h / t) * 100) : 0;
+            return `
+              <tr class="hover:bg-sky-50/50">
+                <td class="px-3 py-2 text-center text-slate-500">${i + 1}</td>
+                <td class="px-3 py-2 font-bold text-slate-900">${escapeHtml(r.Nama_Kegiatan)}</td>
+                <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(spvDateStr(r.Tanggal_Kegiatan))}</td>
+                <td class="px-3 py-2 text-center whitespace-nowrap font-semibold">${h} / ${t} <span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">${pct}%</span></td>
+                <td class="px-3 py-2 text-slate-700">${escapeHtml(r.Deskripsi_Hasil || "-")}</td>
+                <td class="px-3 py-2 text-right font-extrabold text-rose-700 whitespace-nowrap">${formatRupiah(r.Dana_Terpakai)}</td>
+                <td class="px-3 py-2 text-center space-x-1 whitespace-nowrap">
+                  <button type="button" onclick="editLaporanKegiatan('${key}', '${escapeHtml(r.ID_Laporan)}')" class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">Edit</button>
+                  <button type="button" onclick="deleteLaporanKegiatan('${escapeHtml(r.ID_Laporan)}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Hapus</button>
+                </td>
+              </tr>`;
+          }).join("")
+        : `<tr><td colspan="7" class="px-3 py-4 text-center text-slate-400">Belum ada laporan kegiatan tersimpan pada tab ini.</td></tr>`;
+
+      return `
+        <div class="glass-card rounded-2xl p-5 border-t-4 border-t-cyan-600 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-sky-100">
+            <div>
+              <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-900 text-[10px] font-bold uppercase mb-1">
+                📡 Langsung Masuk ke Admin Tab 8. Laporan Kegiatan Bidang
+              </div>
+              <h3 class="text-base font-extrabold text-blue-950">📋 Laporan Kegiatan — ${escapeHtml(meta.role)} (${escapeHtml(meta.tab)})</h3>
+            </div>
+            <button type="button" onclick="resetLaporanKegiatanForm('${key}')" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold">+ Tambah Laporan</button>
+          </div>
+          <form onsubmit="saveLaporanKegiatanForm(event, '${subKey}', '${key}')" class="space-y-3 bg-sky-50/50 border border-sky-200 rounded-2xl p-4">
+            <input type="hidden" id="lkb_id_${key}" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Nama Kegiatan *</label>
+                <input type="text" id="lkb_nama_${key}" required placeholder="Contoh: Rapat Evaluasi / Pelatihan..." class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs outline-none focus:ring-2 focus:ring-cyan-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Tanggal Kegiatan *</label>
+                <input type="date" id="lkb_tgl_${key}" required value="${new Date().toISOString().slice(0, 10)}" class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs font-semibold outline-none focus:ring-2 focus:ring-cyan-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Dana yang Terpakai (Rp)</label>
+                <input type="number" id="lkb_dana_${key}" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs font-bold outline-none focus:ring-2 focus:ring-cyan-500" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Peserta Hadir *</label>
+                <input type="number" id="lkb_hadir_${key}" min="0" required value="0" class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs font-bold outline-none focus:ring-2 focus:ring-cyan-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Peserta Seharusnya *</label>
+                <input type="number" id="lkb_seharusnya_${key}" min="0" required value="0" class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs font-bold outline-none focus:ring-2 focus:ring-cyan-500" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Deskripsi Hasil Kegiatan *</label>
+                <textarea id="lkb_hasil_${key}" rows="2" required placeholder="Ringkasan pelaksanaan, capaian, dan tindak lanjut..." class="w-full p-2 rounded-xl border border-sky-200 bg-white text-xs outline-none focus:ring-2 focus:ring-cyan-500"></textarea>
+              </div>
+            </div>
+            <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-sky-200/70">
+              <button type="button" id="lkb_cancel_${key}" onclick="resetLaporanKegiatanForm('${key}')" class="hidden px-3 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">Batal Edit</button>
+              <button type="submit" id="lkb_submit_${key}" class="px-5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow transition">💾 Simpan Laporan</button>
+            </div>
+          </form>
+          <div class="overflow-x-auto rounded-xl border border-sky-200">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-800 text-white">
+                <tr>
+                  <th class="px-3 py-2 text-center w-10">No</th>
+                  <th class="px-3 py-2">Nama Kegiatan</th>
+                  <th class="px-3 py-2">Tanggal</th>
+                  <th class="px-3 py-2 text-center">Hadir / Seharusnya</th>
+                  <th class="px-3 py-2">Deskripsi Hasil</th>
+                  <th class="px-3 py-2 text-right">Dana Terpakai</th>
+                  <th class="px-3 py-2 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-sky-100 bg-white">${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function resetLaporanKegiatanForm(key) {
+      document.getElementById(`lkb_id_${key}`).value = "";
+      document.getElementById(`lkb_nama_${key}`).value = "";
+      document.getElementById(`lkb_tgl_${key}`).value = new Date().toISOString().slice(0, 10);
+      document.getElementById(`lkb_hadir_${key}`).value = "0";
+      document.getElementById(`lkb_seharusnya_${key}`).value = "0";
+      document.getElementById(`lkb_hasil_${key}`).value = "";
+      document.getElementById(`lkb_dana_${key}`).value = "0";
+      document.getElementById(`lkb_submit_${key}`).textContent = "💾 Simpan Laporan";
+      document.getElementById(`lkb_cancel_${key}`).classList.add("hidden");
+      document.getElementById(`lkb_nama_${key}`).focus();
+    }
+
+    function editLaporanKegiatan(key, id) {
+      const r = (state.laporanKegiatan || []).find(x => String(x.ID_Laporan) === String(id));
+      if (!r) return;
+      document.getElementById(`lkb_id_${key}`).value = r.ID_Laporan;
+      document.getElementById(`lkb_nama_${key}`).value = r.Nama_Kegiatan || "";
+      document.getElementById(`lkb_tgl_${key}`).value = spvDateStr(r.Tanggal_Kegiatan);
+      document.getElementById(`lkb_hadir_${key}`).value = Number(r.Peserta_Hadir) || 0;
+      document.getElementById(`lkb_seharusnya_${key}`).value = Number(r.Peserta_Seharusnya) || 0;
+      document.getElementById(`lkb_hasil_${key}`).value = r.Deskripsi_Hasil || "";
+      document.getElementById(`lkb_dana_${key}`).value = Number(r.Dana_Terpakai) || 0;
+      document.getElementById(`lkb_submit_${key}`).textContent = "Update Laporan";
+      document.getElementById(`lkb_cancel_${key}`).classList.remove("hidden");
+      document.getElementById(`lkb_nama_${key}`).focus();
+    }
+
+    async function saveLaporanKegiatanForm(e, subKey, key) {
+      e.preventDefault();
+      const meta = BIDANG_LKB_SUB_MAP[subKey];
+      if (!meta) return;
+
+      const id = document.getElementById(`lkb_id_${key}`).value || ("LKB-" + Date.now().toString().slice(-6));
+      const hadir = Math.max(0, Number(document.getElementById(`lkb_hadir_${key}`).value) || 0);
+      const seharusnya = Math.max(0, Number(document.getElementById(`lkb_seharusnya_${key}`).value) || 0);
+      const persen = seharusnya > 0 ? Number(((hadir / seharusnya) * 100).toFixed(1)) : 0;
+
+      const rec = {
+        ID_Laporan: id,
+        Role_Bidang: meta.role,
+        Nama_Tab: meta.tab,
+        Nama_Kegiatan: document.getElementById(`lkb_nama_${key}`).value.trim(),
+        Tanggal_Kegiatan: document.getElementById(`lkb_tgl_${key}`).value,
+        Peserta_Hadir: hadir,
+        Peserta_Seharusnya: seharusnya,
+        Persen_Kehadiran: persen,
+        Deskripsi_Hasil: document.getElementById(`lkb_hasil_${key}`).value.trim(),
+        Dana_Terpakai: Math.max(0, Number(document.getElementById(`lkb_dana_${key}`).value) || 0),
+        Penginput: state.user ? state.user.nama : meta.role
+      };
+
+      const btn = document.getElementById(`lkb_submit_${key}`);
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+
+      state.laporanKegiatan = state.laporanKegiatan || [];
+      const backup = state.laporanKegiatan.slice();
+      const idx = state.laporanKegiatan.findIndex(x => String(x.ID_Laporan) === String(id));
+      if (idx > -1) state.laporanKegiatan[idx] = rec;
+      else state.laporanKegiatan.unshift(rec);
+
+      try {
+        const res = await apiPost("saveLaporanKegiatan", { data: rec });
+        if (res && res.status === "error") {
+          state.laporanKegiatan = backup;
+          saveToLocalCache();
+          return;
+        }
+        if (res && res.data) {
+          const i2 = state.laporanKegiatan.findIndex(x => String(x.ID_Laporan) === String(id));
+          if (i2 > -1) state.laporanKegiatan[i2] = Object.assign(state.laporanKegiatan[i2], res.data);
+          saveToLocalCache();
+        }
+        renderBidangWorkspace();
+        renderAdminLaporanKegiatanBidang();
+        showToast("✅ Laporan kegiatan tersimpan & langsung masuk ke Admin Tab 8. Laporan Kegiatan Bidang!");
+      } finally {
+        const btnNow = document.getElementById(`lkb_submit_${key}`);
+        if (btnNow) {
+          btnNow.disabled = false;
+          btnNow.textContent = document.getElementById(`lkb_id_${key}`)?.value ? "Update Laporan" : "💾 Simpan Laporan";
+        }
+      }
+    }
+
+    async function deleteLaporanKegiatan(id) {
+      if (!confirm("Hapus laporan kegiatan ini?")) return;
+      state.laporanKegiatan = (state.laporanKegiatan || []).filter(x => String(x.ID_Laporan) !== String(id));
+      if (BIDANG_ROLES.includes(state.role)) renderBidangWorkspace();
+      renderAdminLaporanKegiatanBidang();
+      showToast("Laporan kegiatan dihapus.");
+      await apiPost("deleteLaporanKegiatan", { id });
+    }
+
+    function renderAdminLaporanKegiatanBidang() {
+      const tbody = document.getElementById("tableAdminLkbBody");
+      if (!tbody) return;
+      const roleFilter = document.getElementById("filterLkbRole")?.value || "ALL";
+      const kw = (document.getElementById("searchLkbKeyword")?.value || "").trim().toLowerCase();
+
+      const filtered = (state.laporanKegiatan || [])
+        .filter(r => {
+          const okRole = roleFilter === "ALL" || String(r.Role_Bidang || "").toLowerCase() === roleFilter.toLowerCase();
+          const okKw = !kw || [r.Nama_Kegiatan, r.Nama_Tab, r.Deskripsi_Hasil, r.Role_Bidang].some(v => String(v || "").toLowerCase().includes(kw));
+          return okRole && okKw;
+        })
+        .sort((a, b) => spvDateStr(b.Tanggal_Kegiatan).localeCompare(spvDateStr(a.Tanggal_Kegiatan)));
+
+      const totalDana = filtered.reduce((s, r) => s + (Number(r.Dana_Terpakai) || 0), 0);
+      const totalHadir = filtered.reduce((s, r) => s + (Number(r.Peserta_Hadir) || 0), 0);
+      const totalSeharusnya = filtered.reduce((s, r) => s + (Number(r.Peserta_Seharusnya) || 0), 0);
+      const avgPct = totalSeharusnya > 0 ? ((totalHadir / totalSeharusnya) * 100).toFixed(1) : "0.0";
+
+      const elTot = document.getElementById("statLkbTotal");
+      const elKeh = document.getElementById("statLkbKehadiran");
+      const elDan = document.getElementById("statLkbTotalDana");
+      if (elTot) elTot.textContent = filtered.length;
+      if (elKeh) elKeh.textContent = avgPct + "%";
+      if (elDan) elDan.textContent = formatRupiah(totalDana);
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">Belum ada laporan kegiatan bidang yang masuk.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r, idx) => {
+        const h = Number(r.Peserta_Hadir) || 0;
+        const t = Number(r.Peserta_Seharusnya) || 0;
+        const pct = t > 0 ? Math.round((h / t) * 100) : 0;
+        return `
+          <tr class="hover:bg-sky-50/60">
+            <td class="px-3 py-2.5 text-center text-slate-500">${idx + 1}</td>
+            <td class="px-3 py-2.5 whitespace-nowrap font-semibold">${escapeHtml(spvDateStr(r.Tanggal_Kegiatan))}</td>
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 font-bold">${escapeHtml(r.Role_Bidang)}</span>
+              <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(r.Nama_Tab)}</div>
+            </td>
+            <td class="px-3 py-2.5 font-bold text-slate-900">${escapeHtml(r.Nama_Kegiatan)}</td>
+            <td class="px-3 py-2.5 text-center whitespace-nowrap font-bold">${h} / ${t}<div class="text-[10px] text-emerald-700">${pct}% hadir</div></td>
+            <td class="px-3 py-2.5 text-slate-700 max-w-sm whitespace-pre-wrap">${escapeHtml(r.Deskripsi_Hasil || "-")}</td>
+            <td class="px-3 py-2.5 text-right font-extrabold text-rose-700 whitespace-nowrap">${formatRupiah(r.Dana_Terpakai)}</td>
+            <td class="px-3 py-2.5 text-center whitespace-nowrap">
+              <button type="button" onclick="deleteLaporanKegiatan('${escapeHtml(r.ID_Laporan)}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold">Hapus</button>
+            </td>
+          </tr>`;
+      }).join("");
     }
 
     // ==================== 10. HELPER UMUM ====================
