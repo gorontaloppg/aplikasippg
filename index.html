@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistem Terpadu PPG v5.5 — Absensi, Monitoring Musyawarah, Supervisi Kurikulum &amp; Laporan Kegiatan Bidang</title>
+  <title>Sistem Terpadu PPG v5.6 — Dewan Penasehat, Pengurus Harian, Bidang &amp; Perwakilan Desa</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -106,17 +106,31 @@
         <p class="text-sky-800/80 text-sm md:text-base mt-1 font-medium">Aplikasi Absensi, Notulensi Musyawarah, Program Kerja, Keuangan, Pembelajaran &amp; Rekapan</p>
       </div>
 
-      <!-- Step A: Pilihan 6 Role (Admin, Akademik, Sarpras & Dana, KMM & Keputrian, BK, Guru Pengajar) -->
-      <div id="roleSelectionBox" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-6xl mx-auto">
-        <!-- Role 1: Admin -->
+      <!-- Step A: Pilihan 7 Role (Dewan Penasehat di atas Pengurus Harian + 4 Bidang + Perwakilan Desa) -->
+      <div id="roleSelectionBox" class="space-y-4 max-w-6xl mx-auto">
+        <!-- Role 0: Dewan Penasehat (Paling Atas — Monitoring Read-Only) -->
+        <button type="button" onclick="selectRole('DewanPenasehat')" class="w-full glass-card group rounded-3xl p-5 sm:p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-amber-500 hover:shadow-xl cursor-pointer border-2 border-amber-300/80 bg-gradient-to-r from-amber-50/90 via-white/95 to-slate-50/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-slate-900 via-amber-800 to-amber-600 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform text-2xl">🏛️</div>
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold uppercase tracking-wider mb-1">Monitoring Read-Only • Real-Time</div>
+              <h2 class="text-lg font-extrabold text-slate-900 leading-tight">Dewan Penasehat</h2>
+              <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Pemantauan menyeluruh Absensi &amp; Notulensi Musyawarah, Realisasi Proker, Buku Kas Real-Time, Monitoring Bidang, serta Data Pengurus, Pengajar &amp; Siswa</p>
+            </div>
+          </div>
+          <span class="shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-slate-900 to-amber-700 text-white text-xs font-bold shadow group-hover:from-amber-800 group-hover:to-amber-600 transition-colors whitespace-nowrap">Masuk Dewan Penasehat &rarr;</span>
+        </button>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Role 1: Pengurus Harian (Key Internal Tetap: Admin) -->
         <button type="button" onclick="selectRole('Admin')" class="glass-card group rounded-3xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-sky-500 hover:shadow-xl cursor-pointer flex flex-col justify-between">
           <div>
             <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-blue-800 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform text-2xl">🛡️</div>
-            <h2 class="text-base font-bold text-slate-900 mt-3">Role Admin</h2>
-            <p class="text-[11px] font-bold text-sky-700 uppercase tracking-wider mt-0.5">Pengurus Harian</p>
+            <h2 class="text-base font-bold text-slate-900 mt-3">Pengurus Harian</h2>
+            <p class="text-[11px] font-bold text-sky-700 uppercase tracking-wider mt-0.5">Admin &amp; Pengurus Inti</p>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Ketua, Wakil, Sekretaris &amp; Bendahara — Kelola Data, Rekapan, Keuangan &amp; Monitoring Bidang</p>
           </div>
-          <span class="mt-4 inline-flex items-center justify-center w-full px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold group-hover:bg-blue-800 transition-colors">Masuk sebagai Admin &rarr;</span>
+          <span class="mt-4 inline-flex items-center justify-center w-full px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold group-hover:bg-blue-800 transition-colors">Masuk Pengurus Harian &rarr;</span>
         </button>
 
         <!-- Role 2: Akademik -->
@@ -163,16 +177,17 @@
           <span class="mt-4 inline-flex items-center justify-center w-full px-3 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold group-hover:bg-violet-800 transition-colors">Masuk sebagai BK &rarr;</span>
         </button>
 
-        <!-- Role 6: Guru Pengajar -->
-        <button type="button" onclick="selectRole('Guru')" class="glass-card group rounded-3xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500 hover:shadow-xl cursor-pointer flex flex-col justify-between">
+        <!-- Role 6: Perwakilan Desa (Kompatibel Penuh dengan Akun Legacy Guru) -->
+        <button type="button" onclick="selectRole('PerwakilanDesa')" class="glass-card group rounded-3xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500 hover:shadow-xl cursor-pointer flex flex-col justify-between">
           <div>
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform text-2xl">🎓</div>
-            <h2 class="text-base font-bold text-slate-900 mt-3">Guru Pengajar</h2>
-            <p class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider mt-0.5">Tenaga Pendidik &amp; Mubaligh</p>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Absensi, Jurnal, Nilai, Database Siswa, Proker &amp; Laporan/Ajuan Guru</p>
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform text-2xl">🏘️</div>
+            <h2 class="text-base font-bold text-slate-900 mt-3">Perwakilan Desa</h2>
+            <p class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider mt-0.5">Koordinator Desa &amp; Pengajar</p>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Laporan Akademik (terhubung ke Guru Pengajar), Pengajuan Sarpras, Laporan Siswa BK &amp; Administrasi</p>
           </div>
-          <span class="mt-4 inline-flex items-center justify-center w-full px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold group-hover:bg-teal-700 transition-colors">Masuk Guru Pengajar &rarr;</span>
+          <span class="mt-4 inline-flex items-center justify-center w-full px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold group-hover:bg-teal-700 transition-colors">Masuk Perwakilan Desa &rarr;</span>
         </button>
+        </div>
       </div>
 
       <!-- Step B: Form Login Username & Password -->
@@ -182,7 +197,7 @@
         </button>
         <div class="flex items-center gap-3 mb-6">
           <div id="selectedRoleBadge" class="px-3 py-1 rounded-lg bg-sky-100 text-sky-800 font-bold text-sm border border-sky-300">
-            Role: Admin
+            Role: Pengurus Harian
           </div>
           <span id="selectedRoleSub" class="text-xs text-slate-500">Pengurus Harian</span>
         </div>
@@ -280,7 +295,7 @@
           </button>
           <div class="text-right hidden md:block px-1">
             <div id="navUserName" class="text-xs font-bold">Ketua PPG</div>
-            <div id="navUserRole" class="text-[11px] text-sky-200">Role: Admin</div>
+            <div id="navUserRole" class="text-[11px] text-sky-200">Role: Pengurus Harian</div>
           </div>
           <button type="button" onclick="openChangePassModal()" class="px-3 py-2 rounded-xl bg-sky-500/30 hover:bg-sky-400/40 border border-sky-300/40 text-xs font-bold transition flex items-center gap-1">
             🔑 Ganti Password
@@ -347,6 +362,30 @@
       <div id="navTabsBidang" class="hidden bg-slate-950/30 border-t border-white/10">
         <div id="navTabsBidangInner" class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-2 overflow-x-auto py-2"></div>
       </div>
+
+      <!-- Navigasi Khusus Role Dewan Penasehat (Monitoring Read-Only Real-Time) -->
+      <div id="navTabsDewan" class="hidden bg-slate-950/40 border-t border-amber-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-2 overflow-x-auto py-2">
+          <button type="button" onclick="switchDewanTab('dewan-ringkasan')" id="dewanTabBtn-dewan-ringkasan" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-white text-slate-900 shadow">
+            📊 1. Ringkasan Eksekutif
+          </button>
+          <button type="button" onclick="switchDewanTab('dewan-musyawarah')" id="dewanTabBtn-dewan-musyawarah" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition text-amber-100 hover:bg-white/15">
+            📋 2. Musyawarah &amp; Absensi
+          </button>
+          <button type="button" onclick="switchDewanTab('dewan-proker')" id="dewanTabBtn-dewan-proker" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition text-amber-100 hover:bg-white/15">
+            🎯 3. Realisasi Proker
+          </button>
+          <button type="button" onclick="switchDewanTab('dewan-kas')" id="dewanTabBtn-dewan-kas" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition text-amber-100 hover:bg-white/15">
+            📒 4. Buku Kas Real-Time
+          </button>
+          <button type="button" onclick="switchDewanTab('dewan-bidang')" id="dewanTabBtn-dewan-bidang" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition text-amber-100 hover:bg-white/15">
+            🛰️ 5. Monitoring Bidang
+          </button>
+          <button type="button" onclick="switchDewanTab('dewan-sdm')" id="dewanTabBtn-dewan-sdm" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition text-amber-100 hover:bg-white/15">
+            👨‍🏫 6. Pengurus, Pengajar &amp; Siswa
+          </button>
+        </div>
+      </div>
     </header>
 
     <!-- Banner Mode Read-Only khusus Role Pengurus -->
@@ -354,9 +393,14 @@
       👁️ Anda login sebagai <strong id="bannerNamaPengurus">Pengurus Bidang</strong> (Role Pengurus) — <span id="bannerPengurusDesc">Mode Melihat Data &amp; Monitoring Musyawarah.</span>
     </div>
 
-    <!-- Banner Info Role Guru Pengajar -->
+    <!-- Banner Info Role Perwakilan Desa -->
     <div id="guruRoleBanner" class="hidden bg-emerald-50 border-b border-emerald-200 text-emerald-950 text-xs font-semibold py-2 px-4 text-center">
-      🎓 Portal Pembelajaran &amp; Akademik — Login sebagai <strong id="bannerNamaGuru">Guru Pengajar</strong> (Role Guru Pengajar).
+      🏘️ Portal Perwakilan Desa — Login sebagai <strong id="bannerNamaGuru">Perwakilan Desa</strong> (Role Perwakilan Desa).
+    </div>
+
+    <!-- Banner Mode Monitoring Read-Only Role Dewan Penasehat -->
+    <div id="dewanRoleBanner" class="hidden bg-amber-50 border-b border-amber-300 text-amber-950 text-xs font-semibold py-2 px-4 text-center">
+      🏛️ Mode Monitoring Read-Only Real-Time — Login sebagai <strong id="bannerNamaDewan">Dewan Penasehat</strong> (Role Dewan Penasehat). Seluruh perubahan data dinonaktifkan &amp; password pengajar disembunyikan.
     </div>
 
     <!-- Konten Utama -->
@@ -1061,10 +1105,10 @@
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900 text-[11px] font-bold uppercase tracking-wide mb-1">
-                  🔗 Sinkronisasi Otomatis ke Akun Role Guru Pengajar
+                  🔗 Sinkronisasi Otomatis ke Akun Role Perwakilan Desa
                 </div>
                 <h2 class="text-lg font-extrabold text-blue-950">👨‍🏫 Database Tenaga Pendidik &amp; Pengajar (Bidang Tendik)</h2>
-                <p class="text-xs text-slate-600">Setiap data pengajar yang ditambahkan otomatis membuat akun login yang langsung terkoneksi ke <strong>Role Guru Pengajar</strong>.</p>
+                <p class="text-xs text-slate-600">Setiap data pengajar yang ditambahkan otomatis membuat akun login yang langsung terkoneksi ke <strong>Role Perwakilan Desa</strong> (kompatibel akun lama Guru).</p>
               </div>
               <button type="button" onclick="openDataPengajarModal()" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow transition">
                 + Tambah Data Pengajar
@@ -1090,7 +1134,7 @@
                     <th class="px-4 py-3">Tempat, Tgl Lahir</th>
                     <th class="px-4 py-3 text-center">Kelamin</th>
                     <th class="px-4 py-3 text-center">Status</th>
-                    <th class="px-4 py-3">Akun Login (Role Pengajar)</th>
+                    <th class="px-4 py-3">Akun Login (Perwakilan Desa)</th>
                     <th class="px-4 py-3 text-center">Aksi</th>
                   </tr>
                 </thead>
@@ -1775,10 +1819,27 @@
         <div id="guruTabContent-guru-lap-akademik" class="space-y-6">
           <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-teal-600">
             <div class="mb-4">
-              <h2 class="text-lg font-extrabold text-teal-950">📘 Laporan Akademik Kelompok</h2>
-              <p class="text-xs text-slate-600">Otomatis masuk ke <b>Role Akademik → Tab 1. Kurikulum (Monitoring Progres)</b> dan monitoring Admin.</p>
+              <h2 class="text-lg font-extrabold text-teal-950">📘 Laporan Akademik Kelompok (Perwakilan Desa)</h2>
+              <p class="text-xs text-slate-600">Field <b>Guru Pengajar</b> terhubung langsung ke <b>Data Pengajar</b> (Desa &amp; Kelompok). Laporan otomatis masuk ke <b>Role Akademik → Tab 1. Kurikulum</b> dan monitoring Pengurus Harian &amp; Dewan Penasehat.</p>
             </div>
             <form onsubmit="saveLaporanAkademikGuruForm(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-teal-50/70 p-4 rounded-xl border border-teal-200">
+              <input type="hidden" id="glAkIdPengajar" value="" />
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-teal-900 mb-1">Guru Pengajar (Terhubung Data Pengajar) <span class="text-rose-600">*</span></label>
+                <select id="glAkPengajarSelect" onchange="onGlAkPengajarSelectChange(this.value)" required class="w-full px-3 py-2 rounded-lg border border-teal-300 text-xs bg-white font-semibold text-slate-800">
+                  <option value="">-- Pilih Guru Pengajar --</option>
+                </select>
+                <input type="text" id="glAkGuruNamaManual" placeholder="Ketik nama guru pengajar manual..." class="hidden mt-1.5 w-full px-3 py-2 rounded-lg border border-amber-300 text-xs bg-white" />
+                <p id="glAkPengajarHint" class="text-[10px] text-teal-800/80 mt-1">Pilih guru dari daftar untuk otomatis mengisi Kelompok &amp; mengaitkan Desa/ID Pengajar.</p>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-teal-900 mb-1">Nama Pelapor</label>
+                <input type="text" id="glAkNamaPelapor" placeholder="Otomatis dari akun login" class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-teal-900 mb-1">Kelompok</label>
+                <input type="text" id="glAkKelompok" required placeholder="Nama Kelompok" class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
+              </div>
               <div>
                 <label class="block text-xs font-bold text-teal-900 mb-1">Tanggal Laporan</label>
                 <input type="date" id="glAkTanggal" required class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
@@ -1791,10 +1852,7 @@
                 <label class="block text-xs font-bold text-teal-900 mb-1">Tahun</label>
                 <input type="number" id="glAkTahun" required min="2020" max="2035" class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
               </div>
-              <div>
-                <label class="block text-xs font-bold text-teal-900 mb-1">Kelompok</label>
-                <input type="text" id="glAkKelompok" required placeholder="Nama Kelompok" class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white" />
-              </div>
+              <div class="hidden sm:block"></div>
               <div class="sm:col-span-2">
                 <label class="block text-xs font-bold text-teal-900 mb-1">Jenjang</label>
                 <select id="glAkJenjang" required class="w-full px-3 py-2 rounded-lg border border-teal-200 text-xs bg-white font-semibold text-slate-800">
@@ -1894,6 +1952,7 @@
                 <thead class="bg-teal-700 text-white">
                   <tr>
                     <th class="px-3 py-2 text-left">Tgl / Periode</th>
+                    <th class="px-3 py-2 text-left">Guru Pengajar / Pelapor</th>
                     <th class="px-3 py-2 text-left">Jenjang &amp; % Hadir</th>
                     <th class="px-3 py-2 text-center">Capaian Materi</th>
                     <th class="px-3 py-2 text-left">Materi Diajarkan (12 Bagian)</th>
@@ -2125,6 +2184,13 @@
         <div id="bidangDynamicContent" class="space-y-6"></div>
       </div>
 
+      <!-- ========================================================================= -->
+      <!-- BAGIAN KHUSUS ROLE DEWAN PENASEHAT (MONITORING READ-ONLY REAL-TIME)       -->
+      <!-- ========================================================================= -->
+      <div id="dewanTabsWrapper" class="hidden space-y-6">
+        <div id="dewanDynamicContent" class="space-y-6"></div>
+      </div>
+
     </main>
   </section>
 
@@ -2322,7 +2388,7 @@
   <div id="modalDataPengajar" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-sky-200 shadow-2xl max-h-[92vh] overflow-y-auto">
       <h3 id="modalDataPengajarTitle" class="text-lg font-extrabold text-teal-950 mb-1">👨‍🏫 Tambah Data Pengajar</h3>
-      <p class="text-xs text-slate-500 mb-4">Data pengajar otomatis membuat &amp; menghubungkan akun login di Role Guru Pengajar.</p>
+      <p class="text-xs text-slate-500 mb-4">Data pengajar otomatis membuat &amp; menghubungkan akun login di Role Perwakilan Desa.</p>
       <form onsubmit="saveDataPengajarForm(event)" class="space-y-3">
         <input type="hidden" id="editDataPengajarId" />
         <input type="hidden" id="editDataPengajarOldUsername" />
@@ -2374,7 +2440,7 @@
         <!-- Pengaturan Akun Sinkron Role Pengajar -->
         <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-3.5 space-y-2.5 mt-2">
           <div class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
-            🔑 Akun Login Terkoneksi (Role Guru Pengajar)
+            🔑 Akun Login Terkoneksi (Role Perwakilan Desa)
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
@@ -2386,7 +2452,7 @@
               <input type="text" id="inputPengajarPassword" required value="guru2026" placeholder="Password login..." class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-mono font-bold" />
             </div>
           </div>
-          <p class="text-[11px] text-emerald-800/80">Pengajar dapat langsung masuk melalui menu <strong>Role Guru Pengajar</strong> menggunakan username &amp; password di atas.</p>
+          <p class="text-[11px] text-emerald-800/80">Pengajar dapat langsung masuk melalui menu <strong>Role Perwakilan Desa</strong> menggunakan username &amp; password di atas.</p>
         </div>
 
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
@@ -2880,7 +2946,7 @@
         </label>
 
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Tanggapan untuk Guru Pengajar</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tanggapan untuk Perwakilan Desa</label>
           <textarea id="terimaAjuanTanggapan" rows="2" placeholder="Mis: Disetujui, pengadaan diproses minggu ini." class="w-full px-3 py-2 rounded-xl border border-sky-200 text-xs"></textarea>
         </div>
 
@@ -2929,7 +2995,7 @@
         <input type="hidden" id="realisasiSarprasProker" value="" />
         <div id="realisasiSarprasProkerPreview" class="hidden"></div>
         <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
-          Realisasi ini hanya dicatat di <strong>Role Sarpras</strong> — tidak mengubah Program Kerja maupun Laporan Keuangan di Role Admin.
+          Realisasi ini hanya dicatat di <strong>Role Sarpras</strong> — tidak mengubah Program Kerja maupun Laporan Keuangan di Role Pengurus Harian (Admin).
         </div>
         <div class="flex justify-end gap-2 pt-3">
           <button type="button" onclick="closeModal('modalRealisasiSarpras')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
@@ -3056,6 +3122,7 @@
     const BIDANG_ROLES = ["Akademik", "SarprasDana", "KMMKeputrian", "BK"];
 
     const DEFAULT_ACCOUNTS = [
+      { username: "penasehat", password: "penasehat2026", role: "DewanPenasehat", nama: "Dewan Penasehat PPG" },
       { username: "ketua", password: "ketua2026", role: "Admin", nama: "Ketua PPG" },
       { username: "wakil", password: "wakil2026", role: "Admin", nama: "Wakil Ketua PPG" },
       { username: "sekretaris", password: "sekre2026", role: "Admin", nama: "Sekretaris PPG" },
@@ -3070,8 +3137,9 @@
       { username: "mudamudi", password: "ppg2026", role: "KMMKeputrian", nama: "Bidang Kegiatan Muda-mudi" },
       { username: "keputrian", password: "ppg2026", role: "KMMKeputrian", nama: "Bidang Keputrian" },
       { username: "bkppg", password: "ppg2026", role: "BK", nama: "Bidang BK (Bimbingan Konseling)" },
-      { username: "guru", password: "guru2026", role: "Guru", nama: "Guru Pengajar PPG" },
-      { username: "pengajar", password: "guru2026", role: "Guru", nama: "Tim Pengajar Generus" }
+      { username: "perwakilan", password: "desa2026", role: "PerwakilanDesa", nama: "Perwakilan Desa PPG" },
+      { username: "guru", password: "guru2026", role: "PerwakilanDesa", nama: "Perwakilan Desa PPG (Legacy Guru)" },
+      { username: "pengajar", password: "guru2026", role: "PerwakilanDesa", nama: "Tim Perwakilan Desa & Pengajar" }
     ];
 
     const DAPUKAN_OPTIONS = [
@@ -3176,7 +3244,17 @@
       penangananBk: [],
       laporanAkademikGuru: [],
       laporanKegiatan: [],
-      activeBidangSub: ""
+      pengajarWilayah: [],
+      passwordMasked: false,
+      bukuKasRealtime: { rows: [], totalDebet: 0, totalKredit: 0, saldoAkhir: 0 },
+      activeBidangSub: "",
+      activeDewanSub: "dewan-ringkasan",
+      dewanFilterYear: CURRENT_YEAR,
+      dewanFilterBulan: "ALL",
+      dewanKasFilterYear: CURRENT_YEAR,
+      dewanKasFilterBulan: "ALL",
+      dewanBidangRole: "ALL",
+      dewanSdmQuery: ""
     };
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -3210,6 +3288,9 @@
         if (ROLE_MIGRATION_MAP[u] && String(a.role || "").toLowerCase() === "pengurus") {
           a.role = ROLE_MIGRATION_MAP[u];
           accMigrated = true;
+        } else if (String(a.role || "").trim().toLowerCase() === "guru") {
+          a.role = "PerwakilanDesa";
+          accMigrated = true;
         }
       });
       if (accMigrated) localStorage.setItem("ppg_accounts_prod", JSON.stringify(state.accounts));
@@ -3238,24 +3319,55 @@
       loadInitialData();
     });
 
+    function isPerwakilanDesaRole(roleVal, usernameVal) {
+      return normalizeRoleKeyFront(roleVal || "", usernameVal || "") === "perwakilandesa";
+    }
+
+    function isDewanPenasehatRole(roleVal, usernameVal) {
+      return normalizeRoleKeyFront(roleVal || "", usernameVal || "") === "dewanpenasehat";
+    }
+
+    function getRoleDisplayLabel(roleVal, usernameVal) {
+      const canonical = getCanonicalRoleFront(roleVal || "", usernameVal || "");
+      const labels = {
+        DewanPenasehat: "Dewan Penasehat",
+        Admin: "Pengurus Harian",
+        Akademik: "Akademik",
+        SarprasDana: "Sarpras & Dana",
+        KMMKeputrian: "KMM & Keputrian",
+        BK: "BK",
+        PerwakilanDesa: "Perwakilan Desa"
+      };
+      return labels[canonical] || String(roleVal || "").trim();
+    }
+
     function ensureDefaultGuruAccountsInLocal() {
-      const hasGuru = state.accounts.some(a => String(a.role || "").toLowerCase() === "guru");
-      if (!hasGuru) {
-        state.accounts.push(
-          { username: "guru", password: "guru2026", role: "Guru", nama: "Guru Pengajar PPG" },
-          { username: "pengajar", password: "guru2026", role: "Guru", nama: "Tim Pengajar Generus" }
-        );
-        localStorage.setItem("ppg_accounts_prod", JSON.stringify(state.accounts));
+      const hasPerwakilan = state.accounts.some(a => isPerwakilanDesaRole(a.role, a.username));
+      const hasDewan = state.accounts.some(a => isDewanPenasehatRole(a.role, a.username));
+      let changed = false;
+      if (!hasDewan) {
+        state.accounts.push({ username: "penasehat", password: "penasehat2026", role: "DewanPenasehat", nama: "Dewan Penasehat PPG" });
+        changed = true;
       }
-      syncPengajarToLocalAccounts();
+      if (!hasPerwakilan) {
+        state.accounts.push(
+          { username: "perwakilan", password: "desa2026", role: "PerwakilanDesa", nama: "Perwakilan Desa PPG" },
+          { username: "guru", password: "guru2026", role: "PerwakilanDesa", nama: "Perwakilan Desa PPG (Legacy Guru)" },
+          { username: "pengajar", password: "guru2026", role: "PerwakilanDesa", nama: "Tim Perwakilan Desa & Pengajar" }
+        );
+        changed = true;
+      }
+      if (changed) localStorage.setItem("ppg_accounts_prod", JSON.stringify(state.accounts));
+      if (!state.passwordMasked) syncPengajarToLocalAccounts();
     }
 
     function syncPengajarToLocalAccounts() {
       if (!Array.isArray(state.pengajar)) return;
+      if (state.passwordMasked || isDewanPenasehatRole(state.role) || isPerwakilanDesaRole(state.role)) return;
       let changed = false;
       state.pengajar.forEach(pg => {
         const uname = String(pg.Username_Akun || "").trim().toLowerCase();
-        const pass = String(pg.Password_Akun || "guru2026").trim();
+        const pass = String(pg.Password_Akun || "").trim();
         const nama = String(pg.Nama_Pengajar || "").trim();
         const desa = String(pg.Desa || "").trim();
         const kelompok = String(pg.Kelompok || "").trim();
@@ -3268,13 +3380,13 @@
           const nextKelompok = lockedByAkun ? (existing.kelompok || kelompok) : (kelompok || existing.kelompok || "");
           if (
             existing.nama !== nama ||
-            String(existing.role || "").toLowerCase() !== "guru" ||
+            !isPerwakilanDesaRole(existing.role, existing.username) ||
             (pass && existing.password !== pass) ||
             (existing.desa || "") !== nextDesa ||
             (existing.kelompok || "") !== nextKelompok
           ) {
             existing.nama = nama;
-            existing.role = "Guru";
+            existing.role = "PerwakilanDesa";
             if (pass) existing.password = pass;
             existing.desa = nextDesa;
             existing.kelompok = nextKelompok;
@@ -3284,7 +3396,7 @@
           state.accounts.push({
             username: uname,
             password: pass || "guru2026",
-            role: "Guru",
+            role: "PerwakilanDesa",
             nama: nama,
             desa: desa,
             kelompok: kelompok,
@@ -3315,7 +3427,7 @@
     }
 
     function getCurrentGuruWilayah() {
-      if (!state.user || String(state.role || "").toLowerCase() !== "guru") {
+      if (!state.user || !isPerwakilanDesaRole(state.role)) {
         return { desa: "", kelompok: "", linkedPengajar: null };
       }
 
@@ -3346,7 +3458,7 @@
     }
 
     function isSiswaInGuruWilayah(siswaItem) {
-      if (String(state.role || "").toLowerCase() !== "guru") return true;
+      if (!isPerwakilanDesaRole(state.role)) return true;
       const { desa, kelompok } = getCurrentGuruWilayah();
       if (!desa && !kelompok) return true;
 
@@ -3365,7 +3477,7 @@
     }
 
     function isAbsensiSiswaInGuruWilayah(item) {
-      if (String(state.role || "").toLowerCase() !== "guru") return true;
+      if (!isPerwakilanDesaRole(state.role)) return true;
       const { desa, kelompok } = getCurrentGuruWilayah();
       if (!desa && !kelompok) return true;
 
@@ -3382,7 +3494,7 @@
     }
 
     function isNilaiSiswaInGuruWilayah(item) {
-      if (String(state.role || "").toLowerCase() !== "guru") return true;
+      if (!isPerwakilanDesaRole(state.role)) return true;
       const { desa, kelompok } = getCurrentGuruWilayah();
       if (!desa && !kelompok) return true;
 
@@ -3393,7 +3505,7 @@
     }
 
     function isJurnalInGuruWilayah(item) {
-      if (String(state.role || "").toLowerCase() !== "guru") return true;
+      if (!isPerwakilanDesaRole(state.role)) return true;
       const { kelompok } = getCurrentGuruWilayah();
       if (!kelompok) return true;
 
@@ -3406,13 +3518,14 @@
       return {
         actorRole: state.role || "",
         actorUsername: (state.user && state.user.username) || "",
+        actorNama: (state.user && state.user.nama) || "",
         actorDesa: desa,
         actorKelompok: kelompok
       };
     }
 
     function refreshGuruBannerAndWilayah() {
-      if (!state.user || String(state.role || "").toLowerCase() !== "guru") return;
+      if (!state.user || !isPerwakilanDesaRole(state.role)) return;
       const { desa, kelompok, linkedPengajar } = getCurrentGuruWilayah();
       if (desa) state.user.desa = desa;
       if (kelompok) state.user.kelompok = kelompok;
@@ -3420,7 +3533,7 @@
       const bannerEl = document.getElementById("bannerNamaGuru");
       if (bannerEl) {
         const displayName = (linkedPengajar && linkedPengajar.Nama_Pengajar) || state.user.nama || "";
-        const statusLabel = (linkedPengajar && linkedPengajar.Status) || "Pengajar";
+        const statusLabel = (linkedPengajar && linkedPengajar.Status) || "Perwakilan Desa";
         const wilayahParts = [desa, kelompok].filter(Boolean).join(" / ");
         bannerEl.textContent = wilayahParts
           ? `${displayName} (${statusLabel} — ${wilayahParts})`
@@ -3447,7 +3560,7 @@
       const hintEl = document.getElementById("modalSiswaWilayahHint");
       if (!desaInput || !kelInput) return;
 
-      const isGuru = String(state.role || "").toLowerCase() === "guru";
+      const isGuru = isPerwakilanDesaRole(state.role);
       const { desa, kelompok } = getCurrentGuruWilayah();
 
       if (isGuru) {
@@ -3463,7 +3576,7 @@
           const wilayahParts = [desa, kelompok].filter(Boolean).join(" / ");
           hintEl.textContent = wilayahParts
             ? `🔒 Desa & Kelompok dikunci dari sheet Akun (${wilayahParts}).`
-            : "⚠️ Desa/Kelompok belum diisi pada sheet Akun. Hubungi Admin/Tendik.";
+            : "⚠️ Desa/Kelompok belum diisi pada sheet Akun. Hubungi Pengurus Harian/Tendik.";
           hintEl.classList.remove("hidden");
         }
       } else {
@@ -3478,7 +3591,7 @@
     function applyGuruWilayahToJurnalForm() {
       const kelInput = document.getElementById("jurnalKelompok");
       if (!kelInput) return;
-      const isGuru = String(state.role || "").toLowerCase() === "guru";
+      const isGuru = isPerwakilanDesaRole(state.role);
       const { kelompok } = getCurrentGuruWilayah();
       if (isGuru) {
         kelInput.value = kelompok || "";
@@ -3524,11 +3637,12 @@
     }
 
     function escapeHtml(str) {
-      return String(str || "")
+      return String(str === null || str === undefined ? "" : str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function toSafeNumber(val) {
@@ -3777,9 +3891,12 @@
     }
 
     function resetGuruProkerCurrent() {
+      const selTahun = document.getElementById("guruFilterTahunProker");
+      const selBulan = document.getElementById("guruFilterBulanProker");
+      if (!selTahun || !selBulan) return;
       const currentMonthName = BULAN_OPTIONS[new Date().getMonth()];
-      document.getElementById("guruFilterTahunProker").value = String(CURRENT_YEAR);
-      document.getElementById("guruFilterBulanProker").value = currentMonthName;
+      selTahun.value = String(CURRENT_YEAR);
+      selBulan.value = currentMonthName;
       renderGuruProkerBulanBerjalan();
     }
 
@@ -3792,12 +3909,14 @@
       const badgeEl = document.getElementById("selectedRoleBadge");
       const subEl = document.getElementById("selectedRoleSub");
       const roleMap = {
-        Admin: ["Role: Admin", "bg-sky-100 text-sky-800 border-sky-300", "Pengurus Harian (Ketua, Wakil, Sekretaris, Bendahara)"],
+        DewanPenasehat: ["Role: Dewan Penasehat", "bg-amber-100 text-amber-900 border-amber-400", "Monitoring Read-Only Real-Time Seluruh Data PPG"],
+        Admin: ["Role: Pengurus Harian", "bg-sky-100 text-sky-800 border-sky-300", "Pengurus Harian / Admin (Ketua, Wakil, Sekretaris, Bendahara)"],
         Akademik: ["Role: Akademik", "bg-indigo-100 text-indigo-800 border-indigo-300", "Kurikulum, Tendik, Tahfidz, Kemandirian, Olahraga & Seni"],
         SarprasDana: ["Role: Sarpras & Dana", "bg-amber-100 text-amber-800 border-amber-300", "Sarana Prasarana & Penggalangan Dana"],
         KMMKeputrian: ["Role: KMM & Keputrian", "bg-pink-100 text-pink-800 border-pink-300", "Kegiatan Muda-mudi & Keputrian"],
         BK: ["Role: BK", "bg-purple-100 text-purple-800 border-purple-300", "Bimbingan Konseling"],
-        Guru: ["Role: Guru Pengajar", "bg-emerald-100 text-emerald-800 border-emerald-300", "Tenaga Pendidik & Mubaligh Generus"]
+        PerwakilanDesa: ["Role: Perwakilan Desa", "bg-emerald-100 text-emerald-800 border-emerald-300", "Koordinator Desa & Pengajar (kompatibel akun Guru)"],
+        Guru: ["Role: Perwakilan Desa", "bg-emerald-100 text-emerald-800 border-emerald-300", "Koordinator Desa & Pengajar (kompatibel akun Guru)"]
       };
       const cfg = roleMap[role] || roleMap.Admin;
       badgeEl.textContent = cfg[0];
@@ -3822,24 +3941,38 @@
       if (raw === "pengurus" && ROLE_MIGRATION_MAP[u]) {
         return ROLE_MIGRATION_MAP[u].toLowerCase();
       }
+      if (raw === "dewanpenasehat" || raw === "penasehat" || raw === "dewan" || raw === "dewanpembina" || raw === "dp") {
+        return "dewanpenasehat";
+      }
       if (raw === "admin" || raw === "administrator" || raw === "pengurusharian") return "admin";
       if (raw === "akademik" || raw === "bidangakademik" || raw === "pendidikan") return "akademik";
       if (raw === "sarprasdana" || raw === "sarprasdandana" || raw === "sarpras" || raw === "dana" || raw === "penggalangandana") return "sarprasdana";
       if (raw === "kmmkeputrian" || raw === "kmmdankeputrian" || raw === "kmm" || raw === "keputrian" || raw === "mudamudi") return "kmmkeputrian";
       if (raw === "bk" || raw === "bimbingankonseling" || raw === "bkppg") return "bk";
-      if (raw === "guru" || raw === "gurupengajar" || raw === "pengajar" || raw === "tendikguru") return "guru";
+      if (
+        raw === "perwakilandesa" ||
+        raw === "perwakilan" ||
+        raw === "desa" ||
+        raw === "guru" ||
+        raw === "gurupengajar" ||
+        raw === "pengajar" ||
+        raw === "tendikguru"
+      ) {
+        return "perwakilandesa";
+      }
       return raw;
     }
 
     function getCanonicalRoleFront(roleVal, usernameVal) {
       const key = normalizeRoleKeyFront(roleVal, usernameVal);
       const map = {
+        dewanpenasehat: "DewanPenasehat",
         admin: "Admin",
         akademik: "Akademik",
         sarprasdana: "SarprasDana",
         kmmkeputrian: "KMMKeputrian",
         bk: "BK",
-        guru: "Guru"
+        perwakilandesa: "PerwakilanDesa"
       };
       return map[key] || String(roleVal || "").trim();
     }
@@ -3886,6 +4019,7 @@
             const userWithSource = {
               username: String(json.user.username || username).trim(),
               role: canonicalRole,
+              roleLabel: String(json.user.roleLabel || getRoleDisplayLabel(canonicalRole, username)).trim(),
               nama: String(json.user.nama || username).trim(),
               desa: String(json.user.desa || "").trim(),
               kelompok: String(json.user.kelompok || "").trim(),
@@ -3942,7 +4076,7 @@
       btn.textContent = "Masuk ke Sistem Terpadu PPG";
 
       if (!foundLocal) {
-        const roleLabel = state.role === "Guru" ? "Guru Pengajar" : state.role;
+        const roleLabel = getRoleDisplayLabel(state.role);
         errBox.textContent = `Username atau Password salah untuk Role ${roleLabel}! (Pastikan URL Web App sudah di-deploy sebagai versi terbaru.)`;
         errBox.classList.remove("hidden");
         return;
@@ -3971,14 +4105,45 @@
       const guruBanner = document.getElementById("guruRoleBanner");
       const navBidang = document.getElementById("navTabsBidang");
       const bidangWrapper = document.getElementById("bidangTabsWrapper");
+      const navDewan = document.getElementById("navTabsDewan");
+      const dewanWrapper = document.getElementById("dewanTabsWrapper");
+      const dewanBanner = document.getElementById("dewanRoleBanner");
       if (navBidang) navBidang.classList.add("hidden");
       if (bidangWrapper) bidangWrapper.classList.add("hidden");
+      if (navDewan) navDewan.classList.add("hidden");
+      if (dewanWrapper) dewanWrapper.classList.add("hidden");
+      if (dewanBanner) dewanBanner.classList.add("hidden");
 
-      if (user.role === "Guru") {
-        // Konfigurasi UI khusus Role Guru Pengajar
-        document.getElementById("navUserRole").textContent = "Role: Guru Pengajar";
+      if (isDewanPenasehatRole(user.role, user.username)) {
+        // Konfigurasi UI khusus Role Dewan Penasehat (Monitoring Read-Only Real-Time)
+        state.passwordMasked = true;
+        document.getElementById("navUserRole").textContent = "Role: Dewan Penasehat (Read-Only)";
+        headerBar.className = "bg-gradient-to-r from-slate-900 via-amber-900 to-amber-700 text-white shadow-lg sticky top-0 z-30";
+        subtitleEl.textContent = "Dashboard Monitoring Real-Time: Musyawarah, Proker, Buku Kas, Bidang & SDM";
+
+        navOrg.classList.add("hidden");
+        orgWrapper.classList.add("hidden");
+        navGuru.classList.add("hidden");
+        guruWrapper.classList.add("hidden");
+        guruBanner.classList.add("hidden");
+        readOnlyBanner.classList.add("hidden");
+
+        if (navDewan) navDewan.classList.remove("hidden");
+        if (dewanWrapper) dewanWrapper.classList.remove("hidden");
+        if (dewanBanner) {
+          dewanBanner.classList.remove("hidden");
+          const bnDewan = document.getElementById("bannerNamaDewan");
+          if (bnDewan) bnDewan.textContent = user.nama || "Dewan Penasehat";
+        }
+
+        switchDewanTab(state.activeDewanSub || "dewan-ringkasan");
+        await refreshFromServer(true);
+      } else if (isPerwakilanDesaRole(user.role, user.username)) {
+        // Konfigurasi UI khusus Role Perwakilan Desa (kompatibel akun lama Guru)
+        state.passwordMasked = true;
+        document.getElementById("navUserRole").textContent = "Role: Perwakilan Desa";
         headerBar.className = "bg-gradient-to-r from-teal-900 via-emerald-800 to-teal-700 text-white shadow-lg sticky top-0 z-30";
-        subtitleEl.textContent = "Portal Laporan Guru: Laporan Akademik, Pengajuan Sarpras & Laporan Siswa BK";
+        subtitleEl.textContent = "Portal Perwakilan Desa: Laporan Akademik, Pengajuan Sarpras, BK & Administrasi";
 
         navOrg.classList.add("hidden");
         orgWrapper.classList.add("hidden");
@@ -3993,7 +4158,8 @@
         switchGuruTab("guru-lap-akademik");
         await refreshFromServer(true);
       } else if (BIDANG_ROLES.includes(user.role)) {
-        document.getElementById("navUserRole").textContent = `Role: ${user.role}`;
+        state.passwordMasked = false;
+        document.getElementById("navUserRole").textContent = `Role: ${getRoleDisplayLabel(user.role)}`;
         const themeMap = {
           Akademik: "from-indigo-900 via-blue-800 to-sky-700",
           SarprasDana: "from-amber-800 via-orange-700 to-amber-600",
@@ -4016,8 +4182,9 @@
         setupBidangNav(user.role);
         await refreshFromServer(true);
       } else {
-        // Konfigurasi UI Role Admin & Role Pengurus
-        document.getElementById("navUserRole").textContent = `Role: ${user.role}`;
+        // Konfigurasi UI Role Pengurus Harian (Admin) & Role Pengurus
+        state.passwordMasked = false;
+        document.getElementById("navUserRole").textContent = `Role: ${getRoleDisplayLabel(user.role)}`;
         headerBar.className = "bg-gradient-to-r from-blue-900 via-sky-800 to-sky-600 text-white shadow-lg sticky top-0 z-30";
         subtitleEl.textContent = "Absensi, Musyawarah, Program Kerja, Keuangan, Pengurus & Rekapan";
 
@@ -4087,6 +4254,11 @@
     function logout() {
       state.user = null;
       state.role = null;
+      state.passwordMasked = false;
+      ["navTabsDewan", "dewanTabsWrapper", "dewanRoleBanner"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
       document.getElementById("appSection").classList.add("hidden");
       document.getElementById("loginSection").classList.remove("hidden");
       backToRoles();
@@ -4294,8 +4466,13 @@
           state.penangananBk = Array.isArray(data.penangananBk) ? data.penangananBk : [];
           state.laporanAkademikGuru = Array.isArray(data.laporanAkademikGuru) ? data.laporanAkademikGuru : [];
           state.laporanKegiatan = Array.isArray(data.laporanKegiatan) ? data.laporanKegiatan : [];
+          state.pengajarWilayah = Array.isArray(data.pengajarWilayah) ? data.pengajarWilayah : [];
+          state.passwordMasked = Boolean(data.passwordMasked) || isDewanPenasehatRole(state.role) || isPerwakilanDesaRole(state.role);
+          state.bukuKasRealtime = (data.bukuKasRealtime && Array.isArray(data.bukuKasRealtime.rows))
+            ? data.bukuKasRealtime
+            : { rows: [], totalDebet: 0, totalKredit: 0, saldoAkhir: 0 };
 
-          if (data.guruWilayah && state.user && String(state.role || "").toLowerCase() === "guru") {
+          if (data.guruWilayah && state.user && isPerwakilanDesaRole(state.role)) {
             const gDesa = String(data.guruWilayah.desa || "").trim();
             const gKel = String(data.guruWilayah.kelompok || "").trim();
             if (gDesa) state.user.desa = gDesa;
@@ -4312,8 +4489,9 @@
             }
           }
 
-          syncPengajarToLocalAccounts();
+          if (!state.passwordMasked) syncPengajarToLocalAccounts();
           refreshGuruBannerAndWilayah();
+          populateGlAkPengajarSelect();
           populateYearDropdowns();
           populatePenerimaSaran();
           saveToLocalCache();
@@ -4332,6 +4510,11 @@
     }
 
     async function apiPost(action, payloadObj) {
+      if (isDewanPenasehatRole(state.role) && action !== "login" && action !== "changePassword") {
+        const msg = "Akun Dewan Penasehat bersifat monitoring (read-only) dan tidak dapat mengubah data.";
+        showToast(msg, true);
+        return { status: "error", message: msg };
+      }
       saveToLocalCache();
       if (!state.gasUrl) return { status: "local" };
       const actorMeta = getGuruActorMeta();
@@ -4385,7 +4568,10 @@
             supervisiKmm: state.supervisiKmm,
             penangananBk: state.penangananBk,
             laporanAkademikGuru: state.laporanAkademikGuru,
-            laporanKegiatan: state.laporanKegiatan
+            laporanKegiatan: state.laporanKegiatan,
+            pengajarWilayah: state.pengajarWilayah,
+            passwordMasked: state.passwordMasked,
+            bukuKasRealtime: state.bukuKasRealtime
           })
         );
       } catch (e) {
@@ -4422,7 +4608,12 @@
         state.penangananBk = c.penangananBk || [];
         state.laporanAkademikGuru = c.laporanAkademikGuru || [];
         state.laporanKegiatan = c.laporanKegiatan || [];
-        syncPengajarToLocalAccounts();
+        state.pengajarWilayah = Array.isArray(c.pengajarWilayah) ? c.pengajarWilayah : [];
+        state.passwordMasked = Boolean(c.passwordMasked) || isDewanPenasehatRole(state.role) || isPerwakilanDesaRole(state.role);
+        state.bukuKasRealtime = (c.bukuKasRealtime && Array.isArray(c.bukuKasRealtime.rows))
+          ? c.bukuKasRealtime
+          : { rows: [], totalDebet: 0, totalKredit: 0, saldoAkhir: 0 };
+        if (!state.passwordMasked) syncPengajarToLocalAccounts();
         refreshGuruBannerAndWilayah();
         populateYearDropdowns();
         populatePenerimaSaran();
@@ -4430,7 +4621,9 @@
     }
 
     function renderAll() {
-      if (state.role === "Guru") {
+      if (isDewanPenasehatRole(state.role)) {
+        renderDewanWorkspace();
+      } else if (isPerwakilanDesaRole(state.role)) {
         refreshGuruBannerAndWilayah();
         initGuruLaporanDefaults();
         renderGuruLaporanAll();
@@ -4694,7 +4887,9 @@
           const tgl = String(p.Tanggal_Lahir || "").trim();
           const ttl = tempat && tgl ? `${tempat}, ${tgl}` : (tempat || tgl || "-");
           const uname = String(p.Username_Akun || "-").trim();
-          const pass = String(p.Password_Akun || "guru2026").trim();
+          const isMasked = state.passwordMasked || isDewanPenasehatRole(state.role) || isPerwakilanDesaRole(state.role);
+          const rawPass = String(p.Password_Akun || "").trim();
+          const pass = isMasked ? "••••••••" : (rawPass || "guru2026");
 
           return `
             <tr class="hover:bg-teal-50/50 transition">
@@ -4797,7 +4992,7 @@
 
       const conflictNonGuru = state.accounts.find(
         a => String((a && a.username) || "").trim().toLowerCase() === usernameAkun &&
-             String((a && a.role) || "").trim().toLowerCase() !== "guru"
+             !isPerwakilanDesaRole(a && a.role, a && a.username)
       );
       if (conflictNonGuru) {
         showToast(`Username '${usernameAkun}' sudah digunakan akun ${conflictNonGuru.role}. Pilih username lain.`, true);
@@ -4839,7 +5034,7 @@
       if (oldUsername && oldUsername !== usernameAkun) {
         state.accounts = state.accounts.filter(
           a => !(String((a && a.username) || "").trim().toLowerCase() === oldUsername &&
-                 String((a && a.role) || "").trim().toLowerCase() === "guru")
+                 isPerwakilanDesaRole(a && a.role, a && a.username))
         );
       }
       syncPengajarToLocalAccounts();
@@ -4849,11 +5044,11 @@
       renderDataPengajar();
       if (state.role === "Admin") renderAdminRekapanAll();
       if (BIDANG_ROLES.includes(state.role)) renderBidangWorkspace();
-      showToast(`Data pengajar "${nama}" tersimpan & terkoneksi ke akun Guru Pengajar (${usernameAkun})!`);
+      showToast(`Data pengajar "${nama}" tersimpan & terkoneksi ke akun Perwakilan Desa (${usernameAkun})!`);
     }
 
     async function deleteDataPengajar(id) {
-      if (!confirm("Hapus data pengajar ini? Akun login Guru Pengajar yang terhubung juga akan dihapus.")) return;
+      if (!confirm("Hapus data pengajar ini? Akun login Perwakilan Desa yang terhubung juga akan dihapus.")) return;
       const target = state.pengajar.find(p => String(p.ID_Pengajar) === String(id));
       state.pengajar = state.pengajar.filter(p => String(p.ID_Pengajar) !== String(id));
 
@@ -4861,7 +5056,7 @@
         const uDel = String(target.Username_Akun).trim().toLowerCase();
         state.accounts = state.accounts.filter(
           a => !(String((a && a.username) || "").trim().toLowerCase() === uDel &&
-                 String((a && a.role) || "").trim().toLowerCase() === "guru")
+                 isPerwakilanDesaRole(a && a.role, a && a.username))
         );
         localStorage.setItem("ppg_accounts_prod", JSON.stringify(state.accounts));
       }
@@ -8574,7 +8769,7 @@
     }
 
     function getFilteredSiswaForAbsensi() {
-      const jenjangFilter = document.getElementById("absSiswaJenjangFilter").value;
+      const jenjangFilter = document.getElementById("absSiswaJenjangFilter")?.value || "ALL";
       return getScopedSiswaList().filter(s => {
         const isAktif = String(s.Status || "Aktif").trim() === "Aktif";
         if (!isAktif) return false;
@@ -8584,7 +8779,9 @@
 
     function renderAbsensiSiswaInput() {
       const tbody = document.getElementById("tableAbsensiSiswaInputBody");
-      const tanggal = document.getElementById("absSiswaTanggal").value;
+      const tglEl = document.getElementById("absSiswaTanggal");
+      if (!tbody || !tglEl) return;
+      const tanggal = tglEl.value;
       const siswaList = getFilteredSiswaForAbsensi();
 
       if (!siswaList.length) {
@@ -8675,13 +8872,24 @@
     }
 
     function resetAbsensiSiswaForm() {
-      document.getElementById("absSiswaTanggal").valueAsDate = new Date();
-      document.getElementById("absSiswaSesi").value = "Pengajian Rutin";
-      document.getElementById("absSiswaJenjangFilter").value = "ALL";
+      const tglEl = document.getElementById("absSiswaTanggal");
+      const sesiEl = document.getElementById("absSiswaSesi");
+      const jenjangEl = document.getElementById("absSiswaJenjangFilter");
+      if (!tglEl || !sesiEl || !jenjangEl) return;
+      tglEl.valueAsDate = new Date();
+      sesiEl.value = "Pengajian Rutin";
+      jenjangEl.value = "ALL";
       renderAbsensiSiswaInput();
     }
 
     function updateAbsensiSiswaCounters() {
+      const elH = document.getElementById("siswaCountHadir");
+      const elS = document.getElementById("siswaCountSakit");
+      const elI = document.getElementById("siswaCountIzin");
+      const elA = document.getElementById("siswaCountAlpa");
+      const elP = document.getElementById("siswaPersenHadir");
+      if (!elH || !elS || !elI || !elA || !elP) return;
+
       const siswaList = getFilteredSiswaForAbsensi();
       let h = 0, s = 0, i = 0, a = 0;
       siswaList.forEach(item => {
@@ -8696,18 +8904,20 @@
       const total = siswaList.length;
       const persen = total > 0 ? Math.round((h / total) * 100) : 0;
 
-      document.getElementById("siswaCountHadir").textContent = h;
-      document.getElementById("siswaCountSakit").textContent = s;
-      document.getElementById("siswaCountIzin").textContent = i;
-      document.getElementById("siswaCountAlpa").textContent = a;
-      document.getElementById("siswaPersenHadir").textContent = `${persen}%`;
+      elH.textContent = h;
+      elS.textContent = s;
+      elI.textContent = i;
+      elA.textContent = a;
+      elP.textContent = `${persen}%`;
     }
 
     async function saveAbsensiSiswa() {
-      const tanggal = document.getElementById("absSiswaTanggal").value;
-      const sesi = document.getElementById("absSiswaSesi").value.trim() || "Pengajian Rutin";
-      const jenjangFilter = document.getElementById("absSiswaJenjangFilter").value;
-      const namaGuru = document.getElementById("absSiswaGuruNama").value.trim() || state.user.nama;
+      const tglEl = document.getElementById("absSiswaTanggal");
+      if (!tglEl) return;
+      const tanggal = tglEl.value;
+      const sesi = document.getElementById("absSiswaSesi")?.value.trim() || "Pengajian Rutin";
+      const jenjangFilter = document.getElementById("absSiswaJenjangFilter")?.value || "ALL";
+      const namaGuru = document.getElementById("absSiswaGuruNama")?.value.trim() || state.user?.nama || "";
 
       if (!tanggal) {
         showToast("Pilih tanggal pertemuan terlebih dahulu!", true);
@@ -8721,48 +8931,54 @@
       }
 
       const btn = document.getElementById("btnSaveAbsensiSiswa");
-      btn.disabled = true;
-      btn.textContent = "Menyimpan Absensi...";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Menyimpan Absensi...";
+      }
 
-      const records = siswaList.map(s => {
-        const sel = document.querySelector(`input[name="abs_siswa_${s.ID_Siswa}"]:checked`);
-        const status = sel ? sel.value : "Hadir";
-        const ket = document.getElementById(`ket_siswa_${s.ID_Siswa}`).value.trim() || "-";
-        return {
-          ID_Absensi_Siswa: `ABSS-${tanggal.replace(/-/g, "")}-${s.ID_Siswa}`,
-          Tanggal: tanggal,
-          Sesi_Pertemuan: sesi,
-          Jenjang_Filter: jenjangFilter,
-          ID_Siswa: s.ID_Siswa,
-          Nama_Siswa: s.Nama_Siswa,
-          Jenjang_Kelas: s.Jenjang_Kelas,
-          Desa: s.Desa || "",
-          Kelompok: s.Kelompok || "",
-          Status: status,
-          Keterangan: ket,
-          Nama_Guru: namaGuru
-        };
-      });
+      try {
+        const records = siswaList.map(s => {
+          const sel = document.querySelector(`input[name="abs_siswa_${s.ID_Siswa}"]:checked`);
+          const status = sel ? sel.value : "Hadir";
+          const ket = document.getElementById(`ket_siswa_${s.ID_Siswa}`)?.value.trim() || "-";
+          return {
+            ID_Absensi_Siswa: `ABSS-${tanggal.replace(/-/g, "")}-${s.ID_Siswa}`,
+            Tanggal: tanggal,
+            Sesi_Pertemuan: sesi,
+            Jenjang_Filter: jenjangFilter,
+            ID_Siswa: s.ID_Siswa,
+            Nama_Siswa: s.Nama_Siswa,
+            Jenjang_Kelas: s.Jenjang_Kelas,
+            Desa: s.Desa || "",
+            Kelompok: s.Kelompok || "",
+            Status: status,
+            Keterangan: ket,
+            Nama_Guru: namaGuru
+          };
+        });
 
-      const idSet = new Set(records.map(r => r.ID_Absensi_Siswa));
-      state.absensiSiswa = (state.absensiSiswa || [])
-        .filter(a => !idSet.has(a.ID_Absensi_Siswa))
-        .concat(records);
+        const idSet = new Set(records.map(r => r.ID_Absensi_Siswa));
+        state.absensiSiswa = (state.absensiSiswa || [])
+          .filter(a => !idSet.has(a.ID_Absensi_Siswa))
+          .concat(records);
 
-      renderRiwayatAbsensiSiswa();
-      await apiPost("saveAbsensiSiswa", {
-        data: { tanggal, sesi, jenjangFilter, namaGuru, list: records }
-      });
-
-      btn.disabled = false;
-      btn.textContent = "💾 Simpan Absensi Kehadiran Siswa";
-      showToast(`Absensi ${records.length} siswa berhasil disimpan ke Spreadsheet!`);
+        renderRiwayatAbsensiSiswa();
+        await apiPost("saveAbsensiSiswa", {
+          data: { tanggal, sesi, jenjangFilter, namaGuru, list: records }
+        });
+        showToast(`Absensi ${records.length} siswa berhasil disimpan ke Spreadsheet!`);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "💾 Simpan Absensi Kehadiran Siswa";
+        }
+      }
     }
 
     function shareAbsensiSiswaWa() {
-      const tanggal = document.getElementById("absSiswaTanggal").value || "-";
-      const sesi = document.getElementById("absSiswaSesi").value.trim() || "Pengajian Rutin";
-      const namaGuru = document.getElementById("absSiswaGuruNama").value.trim() || state.user.nama;
+      const tanggal = document.getElementById("absSiswaTanggal")?.value || "-";
+      const sesi = document.getElementById("absSiswaSesi")?.value.trim() || "Pengajian Rutin";
+      const namaGuru = document.getElementById("absSiswaGuruNama")?.value.trim() || state.user?.nama || "";
       const siswaList = getFilteredSiswaForAbsensi();
 
       let h = 0, s = 0, i = 0, a = 0;
@@ -8771,7 +8987,7 @@
       siswaList.forEach(item => {
         const sel = document.querySelector(`input[name="abs_siswa_${item.ID_Siswa}"]:checked`);
         const val = sel ? sel.value : "Hadir";
-        const ket = document.getElementById(`ket_siswa_${item.ID_Siswa}`).value.trim();
+        const ket = document.getElementById(`ket_siswa_${item.ID_Siswa}`)?.value.trim() || "";
         if (val === "Hadir") h++;
         else {
           if (val === "Sakit") s++;
@@ -8802,6 +9018,7 @@
 
     function renderRiwayatAbsensiSiswa() {
       const tbody = document.getElementById("tableRiwayatAbsensiSiswa");
+      if (!tbody) return;
       const list = (state.absensiSiswa || []).filter(isAbsensiSiswaInGuruWilayah);
 
       if (!list.length) {
@@ -8857,14 +9074,19 @@
     }
 
     function loadAbsensiSiswaDate(tanggal) {
-      document.getElementById("absSiswaTanggal").value = tanggal;
+      const tglEl = document.getElementById("absSiswaTanggal");
+      if (!tglEl) return;
+      tglEl.value = tanggal;
       const sample = (state.absensiSiswa || []).find(
         a => isAbsensiSiswaInGuruWilayah(a) && String(a.Tanggal).slice(0, 10) === tanggal
       );
       if (sample) {
-        document.getElementById("absSiswaSesi").value = sample.Sesi_Pertemuan || "Pengajian Rutin";
-        document.getElementById("absSiswaJenjangFilter").value = sample.Jenjang_Filter || "ALL";
-        document.getElementById("absSiswaGuruNama").value = sample.Nama_Guru || state.user.nama;
+        const sesiEl = document.getElementById("absSiswaSesi");
+        const jenjangEl = document.getElementById("absSiswaJenjangFilter");
+        const guruEl = document.getElementById("absSiswaGuruNama");
+        if (sesiEl) sesiEl.value = sample.Sesi_Pertemuan || "Pengajian Rutin";
+        if (jenjangEl) jenjangEl.value = sample.Jenjang_Filter || "ALL";
+        if (guruEl) guruEl.value = sample.Nama_Guru || state.user?.nama || "";
       }
       renderAbsensiSiswaInput();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -8884,73 +9106,87 @@
     // ---------- 9B. GURU TAB 2: JURNAL PEMBELAJARAN ----------
     async function saveJurnalForm(e) {
       e.preventDefault();
-      const id = document.getElementById("editJurnalId").value || "JRN-" + Date.now().toString().slice(-6);
+      const tglEl = document.getElementById("jurnalTanggal");
+      if (!tglEl) return;
+      const id = document.getElementById("editJurnalId")?.value || "JRN-" + Date.now().toString().slice(-6);
       const { kelompok: guruKelompok } = getCurrentGuruWilayah();
-      const kelompokInputVal = document.getElementById("jurnalKelompok").value.trim();
+      const kelompokInputVal = document.getElementById("jurnalKelompok")?.value.trim() || "";
 
       const record = {
         ID_Jurnal: id,
-        Tanggal: document.getElementById("jurnalTanggal").value,
-        Waktu_Belajar: document.getElementById("jurnalWaktu").value.trim(),
-        Jenjang_Kelas: document.getElementById("jurnalJenjang").value,
-        Kelompok: (String(state.role || "").toLowerCase() === "guru" && guruKelompok) ? guruKelompok : kelompokInputVal,
-        Mata_Pelajaran: document.getElementById("jurnalMapel").value,
-        Materi_Pokok: document.getElementById("jurnalMateri").value.trim(),
-        Metode_Kegiatan: document.getElementById("jurnalMetode").value.trim(),
-        Jumlah_Hadir: Number(document.getElementById("jurnalJumlahHadir").value) || 0,
-        Catatan_Evaluasi: document.getElementById("jurnalEvaluasi").value.trim() || "-",
-        Nama_Guru: document.getElementById("jurnalGuruNama").value.trim() || state.user.nama
+        Tanggal: tglEl.value,
+        Waktu_Belajar: document.getElementById("jurnalWaktu")?.value.trim() || "",
+        Jenjang_Kelas: document.getElementById("jurnalJenjang")?.value || JENJANG_OPTIONS[0],
+        Kelompok: (isPerwakilanDesaRole(state.role) && guruKelompok) ? guruKelompok : kelompokInputVal,
+        Mata_Pelajaran: document.getElementById("jurnalMapel")?.value || MAPEL_OPTIONS[0],
+        Materi_Pokok: document.getElementById("jurnalMateri")?.value.trim() || "",
+        Metode_Kegiatan: document.getElementById("jurnalMetode")?.value.trim() || "",
+        Jumlah_Hadir: Number(document.getElementById("jurnalJumlahHadir")?.value) || 0,
+        Catatan_Evaluasi: document.getElementById("jurnalEvaluasi")?.value.trim() || "-",
+        Nama_Guru: document.getElementById("jurnalGuruNama")?.value.trim() || state.user?.nama || ""
       };
 
       const btn = document.getElementById("btnSaveJurnal");
-      btn.disabled = true;
-      btn.textContent = "Menyimpan Jurnal...";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Menyimpan Jurnal...";
+      }
 
-      const idx = (state.jurnal || []).findIndex(j => String(j.ID_Jurnal) === String(id));
-      if (idx > -1) state.jurnal[idx] = record;
-      else state.jurnal.unshift(record);
+      try {
+        const idx = (state.jurnal || []).findIndex(j => String(j.ID_Jurnal) === String(id));
+        if (idx > -1) state.jurnal[idx] = record;
+        else state.jurnal.unshift(record);
 
-      resetJurnalForm();
-      renderJurnalList();
-      await apiPost("saveJurnal", { data: record });
-
-      btn.disabled = false;
-      btn.textContent = "💾 Simpan Jurnal Pembelajaran";
-      showToast("Jurnal pembelajaran berhasil disimpan ke Spreadsheet!");
+        resetJurnalForm();
+        renderJurnalList();
+        await apiPost("saveJurnal", { data: record });
+        showToast("Jurnal pembelajaran berhasil disimpan ke Spreadsheet!");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "💾 Simpan Jurnal Pembelajaran";
+        }
+      }
     }
 
     function resetJurnalForm() {
-      document.getElementById("formJurnalTitle").textContent = "📖 Input Jurnal Pembelajaran Harian";
-      document.getElementById("editJurnalId").value = "";
-      document.getElementById("jurnalTanggal").valueAsDate = new Date();
-      document.getElementById("jurnalWaktu").value = "";
+      const titleEl = document.getElementById("formJurnalTitle");
+      const tglEl = document.getElementById("jurnalTanggal");
+      if (!titleEl || !tglEl) return;
+      titleEl.textContent = "📖 Input Jurnal Pembelajaran Harian";
+      const setVal = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v; };
+      setVal("editJurnalId", "");
+      tglEl.valueAsDate = new Date();
+      setVal("jurnalWaktu", "");
       const { kelompok } = getCurrentGuruWilayah();
-      document.getElementById("jurnalKelompok").value = kelompok || "";
+      setVal("jurnalKelompok", kelompok || "");
       applyGuruWilayahToJurnalForm();
-      document.getElementById("jurnalMateri").value = "";
-      document.getElementById("jurnalMetode").value = "";
-      document.getElementById("jurnalJumlahHadir").value = 0;
-      document.getElementById("jurnalEvaluasi").value = "";
-      if (state.user) document.getElementById("jurnalGuruNama").value = state.user.nama;
+      setVal("jurnalMateri", "");
+      setVal("jurnalMetode", "");
+      setVal("jurnalJumlahHadir", 0);
+      setVal("jurnalEvaluasi", "");
+      if (state.user) setVal("jurnalGuruNama", state.user.nama);
     }
 
     function editJurnalRow(id) {
       const item = (state.jurnal || []).find(j => String(j.ID_Jurnal) === String(id));
-      if (!item) return;
+      const titleEl = document.getElementById("formJurnalTitle");
+      if (!item || !titleEl) return;
 
-      document.getElementById("formJurnalTitle").textContent = "✏️ Edit Jurnal Pembelajaran";
-      document.getElementById("editJurnalId").value = item.ID_Jurnal;
-      document.getElementById("jurnalTanggal").value = String(item.Tanggal || "").slice(0, 10);
-      document.getElementById("jurnalWaktu").value = item.Waktu_Belajar || "";
-      document.getElementById("jurnalJenjang").value = item.Jenjang_Kelas || JENJANG_OPTIONS[0];
-      document.getElementById("jurnalKelompok").value = item.Kelompok || "";
+      titleEl.textContent = "✏️ Edit Jurnal Pembelajaran";
+      const setVal = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v; };
+      setVal("editJurnalId", item.ID_Jurnal);
+      setVal("jurnalTanggal", String(item.Tanggal || "").slice(0, 10));
+      setVal("jurnalWaktu", item.Waktu_Belajar || "");
+      setVal("jurnalJenjang", item.Jenjang_Kelas || JENJANG_OPTIONS[0]);
+      setVal("jurnalKelompok", item.Kelompok || "");
       applyGuruWilayahToJurnalForm();
-      document.getElementById("jurnalMapel").value = item.Mata_Pelajaran || MAPEL_OPTIONS[0];
-      document.getElementById("jurnalMateri").value = item.Materi_Pokok || "";
-      document.getElementById("jurnalMetode").value = item.Metode_Kegiatan || "";
-      document.getElementById("jurnalJumlahHadir").value = Number(item.Jumlah_Hadir) || 0;
-      document.getElementById("jurnalEvaluasi").value = item.Catatan_Evaluasi === "-" ? "" : item.Catatan_Evaluasi;
-      document.getElementById("jurnalGuruNama").value = item.Nama_Guru || state.user.nama;
+      setVal("jurnalMapel", item.Mata_Pelajaran || MAPEL_OPTIONS[0]);
+      setVal("jurnalMateri", item.Materi_Pokok || "");
+      setVal("jurnalMetode", item.Metode_Kegiatan || "");
+      setVal("jurnalJumlahHadir", Number(item.Jumlah_Hadir) || 0);
+      setVal("jurnalEvaluasi", item.Catatan_Evaluasi === "-" ? "" : item.Catatan_Evaluasi);
+      setVal("jurnalGuruNama", item.Nama_Guru || state.user?.nama || "");
 
       window.scrollTo({ top: 0, behavior: "smooth" });
       showToast("Jurnal dimuat untuk diedit.");
@@ -8966,7 +9202,9 @@
 
     function renderJurnalList() {
       const tbody = document.getElementById("tableJurnalBody");
-      const filterJenjang = document.getElementById("filterJurnalJenjang").value;
+      const filterEl = document.getElementById("filterJurnalJenjang");
+      if (!tbody || !filterEl) return;
+      const filterJenjang = filterEl.value;
       const list = (state.jurnal || []).filter(
         j => isJurnalInGuruWilayah(j) && matchesJenjangFilter(j.Jenjang_Kelas, filterJenjang)
       );
@@ -9017,7 +9255,9 @@
 
     function renderNilaiBatchInput() {
       const tbody = document.getElementById("tableNilaiBatchBody");
-      const jenjangFilter = document.getElementById("nilaiJenjangFilter").value;
+      const jenjangEl = document.getElementById("nilaiJenjangFilter");
+      if (!tbody || !jenjangEl) return;
+      const jenjangFilter = jenjangEl.value;
       const siswaList = getScopedSiswaList().filter(s => {
         if (String(s.Status || "Aktif").trim() !== "Aktif") return false;
         return matchesJenjangFilter(s.Jenjang_Kelas, jenjangFilter);
@@ -9081,6 +9321,8 @@
     }
 
     function updateNilaiRataPreview() {
+      const previewEl = document.getElementById("nilaiRataKelasPreview");
+      if (!previewEl) return;
       const inputs = document.querySelectorAll("#tableNilaiBatchBody input[type='number']");
       let sum = 0;
       let count = 0;
@@ -9090,17 +9332,18 @@
           count++;
         }
       });
-      const avg = count > 0 ? (sum / count).toFixed(1) : "0.0";
-      document.getElementById("nilaiRataKelasPreview").textContent = avg;
+      previewEl.textContent = count > 0 ? (sum / count).toFixed(1) : "0.0";
     }
 
     async function saveNilaiBatch() {
-      const tanggal = document.getElementById("nilaiTanggal").value;
-      const semester = document.getElementById("nilaiSemester").value;
-      const tahunAjaran = document.getElementById("nilaiTahunAjaran").value.trim() || "2026/2027";
-      const mapel = document.getElementById("nilaiMapel").value;
-      const jenis = document.getElementById("nilaiJenis").value;
-      const jenjangFilter = document.getElementById("nilaiJenjangFilter").value;
+      const tglEl = document.getElementById("nilaiTanggal");
+      if (!tglEl) return;
+      const tanggal = tglEl.value;
+      const semester = document.getElementById("nilaiSemester")?.value || "";
+      const tahunAjaran = document.getElementById("nilaiTahunAjaran")?.value.trim() || "2026/2027";
+      const mapel = document.getElementById("nilaiMapel")?.value || "";
+      const jenis = document.getElementById("nilaiJenis")?.value || "";
+      const jenjangFilter = document.getElementById("nilaiJenjangFilter")?.value || "ALL";
 
       if (!tanggal) {
         showToast("Pilih tanggal penilaian terlebih dahulu!", true);
@@ -9132,7 +9375,7 @@
             Nilai: angka,
             Predikat: pred,
             Catatan: catatan,
-            Nama_Guru: state.user.nama
+            Nama_Guru: state.user?.nama || ""
           });
         }
       });
@@ -9143,24 +9386,32 @@
       }
 
       const btn = document.getElementById("btnSaveNilaiBatch");
-      btn.disabled = true;
-      btn.textContent = "Menyimpan Nilai...";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Menyimpan Nilai...";
+      }
 
-      state.nilaiSiswa = [...toSave, ...(state.nilaiSiswa || [])];
-      renderNilaiBatchInput();
-      renderRekapNilaiTable();
-
-      await apiPost("saveNilaiSiswaBatch", { data: toSave });
-
-      btn.disabled = false;
-      btn.textContent = "💾 Simpan Semua Nilai Terisi";
-      showToast(`${toSave.length} nilai siswa berhasil disimpan ke Spreadsheet!`);
+      try {
+        state.nilaiSiswa = [...toSave, ...(state.nilaiSiswa || [])];
+        renderNilaiBatchInput();
+        renderRekapNilaiTable();
+        await apiPost("saveNilaiSiswaBatch", { data: toSave });
+        showToast(`${toSave.length} nilai siswa berhasil disimpan ke Spreadsheet!`);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "💾 Simpan Semua Nilai Terisi";
+        }
+      }
     }
 
     function renderRekapNilaiTable() {
       const tbody = document.getElementById("tableRekapNilaiBody");
-      const query = (document.getElementById("searchRekapNilai").value || "").toLowerCase().trim();
-      const mapelFilter = document.getElementById("filterRekapNilaiMapel").value;
+      const searchEl = document.getElementById("searchRekapNilai");
+      const mapelEl = document.getElementById("filterRekapNilaiMapel");
+      if (!tbody || !searchEl || !mapelEl) return;
+      const query = (searchEl.value || "").toLowerCase().trim();
+      const mapelFilter = mapelEl.value;
 
       const filtered = (state.nilaiSiswa || []).filter(n => {
         if (!isNilaiSiswaInGuruWilayah(n)) return false;
@@ -9239,6 +9490,7 @@
     // ---------- 9D. GURU TAB 4: DATABASE SISWA (TAMBAH, EDIT, HAPUS) ----------
     function renderDatabaseSiswa() {
       const tbody = document.getElementById("tableDatabaseSiswaBody");
+      if (!tbody) return;
       const list = getScopedSiswaList();
 
       const total = list.length;
@@ -9246,13 +9498,14 @@
       const laki = list.filter(s => s.Jenis_Kelamin === "Laki-laki").length;
       const peremp = list.filter(s => s.Jenis_Kelamin === "Perempuan").length;
 
-      document.getElementById("statTotalSiswa").textContent = total;
-      document.getElementById("statSiswaAktif").textContent = aktif;
-      document.getElementById("statSiswaLaki").textContent = laki;
-      document.getElementById("statSiswaPerempuan").textContent = peremp;
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt("statTotalSiswa", total);
+      setTxt("statSiswaAktif", aktif);
+      setTxt("statSiswaLaki", laki);
+      setTxt("statSiswaPerempuan", peremp);
 
-      const query = (document.getElementById("searchDatabaseSiswa").value || "").toLowerCase().trim();
-      const jenjangFilter = document.getElementById("filterDatabaseSiswaJenjang").value;
+      const query = (document.getElementById("searchDatabaseSiswa")?.value || "").toLowerCase().trim();
+      const jenjangFilter = document.getElementById("filterDatabaseSiswaJenjang")?.value || "ALL";
 
       const filtered = list.filter(s => {
         const matchJenjang = matchesJenjangFilter(s.Jenjang_Kelas, jenjangFilter);
@@ -9335,8 +9588,8 @@
           document.getElementById("inputSiswaNama").value = item.Nama_Siswa || "";
           document.getElementById("inputSiswaJK").value = item.Jenis_Kelamin || "Laki-laki";
           document.getElementById("inputSiswaJenjang").value = item.Jenjang_Kelas || JENJANG_OPTIONS[0];
-          document.getElementById("inputSiswaDesa").value = (String(state.role || "").toLowerCase() === "guru" && guruDesa) ? guruDesa : (item.Desa || guruDesa || "");
-          document.getElementById("inputSiswaKelompok").value = (String(state.role || "").toLowerCase() === "guru" && guruKelompok) ? guruKelompok : (item.Kelompok || guruKelompok || "");
+          document.getElementById("inputSiswaDesa").value = (isPerwakilanDesaRole(state.role) && guruDesa) ? guruDesa : (item.Desa || guruDesa || "");
+          document.getElementById("inputSiswaKelompok").value = (isPerwakilanDesaRole(state.role) && guruKelompok) ? guruKelompok : (item.Kelompok || guruKelompok || "");
           document.getElementById("inputSiswaOrtu").value = item.Nama_Ortu || "";
           document.getElementById("inputSiswaHp").value = item.No_HP || "";
           document.getElementById("inputSiswaStatus").value = item.Status || "Aktif";
@@ -9367,7 +9620,7 @@
       e.preventDefault();
       const id = document.getElementById("editSiswaId").value || "SIS-" + Date.now().toString().slice(-6);
       const nisVal = document.getElementById("inputSiswaNis").value.trim() || `PPG-${Date.now().toString().slice(-4)}`;
-      const isGuru = String(state.role || "").toLowerCase() === "guru";
+      const isGuru = isPerwakilanDesaRole(state.role);
       const { desa: guruDesa, kelompok: guruKelompok } = getCurrentGuruWilayah();
       const inputDesa = document.getElementById("inputSiswaDesa").value.trim();
       const inputKelompok = document.getElementById("inputSiswaKelompok").value.trim();
@@ -9419,13 +9672,19 @@
     function renderGuruProkerBulanBerjalan() {
       const selTahun = document.getElementById("guruFilterTahunProker");
       const selBulan = document.getElementById("guruFilterBulanProker");
+      const containerBulanIni = document.getElementById("guruListProkerBulanIni");
+      const containerTertunda = document.getElementById("guruListProkerTertunda");
+      const tbody = document.getElementById("guruTableAllProkerBody");
+      if (!selTahun || !selBulan || !containerBulanIni || !containerTertunda || !tbody) return;
+
       const activeYear = Number(selTahun.value) || CURRENT_YEAR;
       const selectedMonth = selBulan.value || BULAN_OPTIONS[new Date().getMonth()];
       const selectedMonthIdx = getMonthIndex(selectedMonth);
 
-      document.getElementById("guruLabelBulanProker").textContent = `${selectedMonth} ${activeYear}`;
-      document.getElementById("guruLabelTahunTertunda").textContent = `Tahun ${activeYear}`;
-      document.getElementById("guruLabelTahunAllProker").textContent = activeYear;
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt("guruLabelBulanProker", `${selectedMonth} ${activeYear}`);
+      setTxt("guruLabelTahunTertunda", `Tahun ${activeYear}`);
+      setTxt("guruLabelTahunAllProker", activeYear);
 
       const prokerTahunIni = (state.proker || []).filter(p => getProkerYear(p) === activeYear);
 
@@ -9440,10 +9699,8 @@
         return idx !== -1 && idx < selectedMonthIdx;
       });
 
-      document.getElementById("guruBadgeProkerBulanIni").textContent = `${bulanIniItems.length} kegiatan`;
-      document.getElementById("guruBadgeProkerTertunda").textContent = `${tertundaItems.length} tertunda`;
-
-      const containerBulanIni = document.getElementById("guruListProkerBulanIni");
+      setTxt("guruBadgeProkerBulanIni", `${bulanIniItems.length} kegiatan`);
+      setTxt("guruBadgeProkerTertunda", `${tertundaItems.length} tertunda`);
       if (!bulanIniItems.length) {
         containerBulanIni.innerHTML = `
           <div class="rounded-xl border border-dashed border-sky-200 bg-white/80 p-5 text-center text-xs text-slate-400">
@@ -9472,7 +9729,6 @@
           .join("");
       }
 
-      const containerTertunda = document.getElementById("guruListProkerTertunda");
       if (!tertundaItems.length) {
         containerTertunda.innerHTML = `
           <div class="rounded-xl border border-dashed border-amber-200 bg-white/80 p-5 text-center text-xs text-emerald-700 font-semibold">
@@ -9496,7 +9752,6 @@
           .join("");
       }
 
-      const tbody = document.getElementById("guruTableAllProkerBody");
       if (!prokerTahunIni.length) {
         tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada program kerja tercatat untuk tahun ${activeYear}.</td></tr>`;
       } else {
@@ -9798,7 +10053,7 @@
 
     async function saveAdministrasiUploadForm(e, sourceRole) {
       e.preventDefault();
-      const isGuru = sourceRole === "Guru";
+      const isGuru = sourceRole === "Guru" || isPerwakilanDesaRole(sourceRole);
       const prefix = isGuru ? "glAdm" : "akAdm";
       const fileInput = document.getElementById(`${prefix}File`);
       const file = fileInput && fileInput.files && fileInput.files[0];
@@ -9992,7 +10247,95 @@
           if (el && !el.value) el.value = kelompok;
         });
       }
+      const pelaporEl = document.getElementById("glAkNamaPelapor");
+      if (pelaporEl && !pelaporEl.value && state.user) pelaporEl.value = state.user.nama || state.user.username || "";
+      populateGlAkPengajarSelect();
       populateBkSiswaSelect();
+    }
+
+    function getPengajarDropdownSource() {
+      const src = (Array.isArray(state.pengajarWilayah) && state.pengajarWilayah.length)
+        ? state.pengajarWilayah
+        : (Array.isArray(state.pengajar) ? state.pengajar : []);
+      const { desa, kelompok } = getCurrentGuruWilayah();
+      const mapped = src.map(p => ({
+        ID_Pengajar: String(p.ID_Pengajar || "").trim(),
+        Nama_Pengajar: String(p.Nama_Pengajar || "").trim(),
+        Desa: String(p.Desa || "").trim(),
+        Kelompok: String(p.Kelompok || "").trim(),
+        Status: String(p.Status || "").trim()
+      })).filter(p => p.Nama_Pengajar);
+
+      if (!isPerwakilanDesaRole(state.role) || (!desa && !kelompok)) return mapped;
+      const gDesa = normalizeWilayahText(desa);
+      const gKel = normalizeWilayahText(kelompok);
+      return mapped.filter(p => {
+        const pDesa = normalizeWilayahText(p.Desa);
+        const pKel = normalizeWilayahText(p.Kelompok);
+        if (gDesa && pDesa && pDesa !== gDesa) return false;
+        if (gKel && pKel && pKel !== gKel) return false;
+        return true;
+      });
+    }
+
+    function populateGlAkPengajarSelect() {
+      const sel = document.getElementById("glAkPengajarSelect");
+      if (!sel) return;
+      const cur = sel.value;
+      const list = getPengajarDropdownSource();
+      sel.innerHTML = `<option value="">-- Pilih Guru Pengajar --</option>` +
+        list.map(p => {
+          const val = p.ID_Pengajar || `NAME::${p.Nama_Pengajar}`;
+          const infoWil = [p.Desa, p.Kelompok].filter(Boolean).join(" / ");
+          const label = `${p.Nama_Pengajar}${p.Status ? " (" + p.Status + ")" : ""}${infoWil ? " — " + infoWil : ""}`;
+          return `<option value="${escapeHtml(val)}" data-id="${escapeHtml(p.ID_Pengajar)}" data-nama="${escapeHtml(p.Nama_Pengajar)}" data-desa="${escapeHtml(p.Desa)}" data-kelompok="${escapeHtml(p.Kelompok)}">${escapeHtml(label)}</option>`;
+        }).join("") +
+        `<option value="__manual__">✍️ Isi manual nama guru pengajar...</option>`;
+      if (cur && Array.from(sel.options).some(o => o.value === cur)) {
+        sel.value = cur;
+      }
+    }
+
+    function onGlAkPengajarSelectChange(val) {
+      const manualEl = document.getElementById("glAkGuruNamaManual");
+      const idEl = document.getElementById("glAkIdPengajar");
+      const kelEl = document.getElementById("glAkKelompok");
+      const hintEl = document.getElementById("glAkPengajarHint");
+      const sel = document.getElementById("glAkPengajarSelect");
+
+      if (val === "__manual__") {
+        if (idEl) idEl.value = "";
+        if (manualEl) {
+          manualEl.classList.remove("hidden");
+          manualEl.required = true;
+          manualEl.focus();
+        }
+        if (hintEl) hintEl.textContent = "Mode input manual: nama guru akan dicatat langsung tanpa relasi ID Pengajar.";
+        return;
+      }
+
+      if (manualEl) {
+        manualEl.classList.add("hidden");
+        manualEl.required = false;
+        manualEl.value = "";
+      }
+
+      if (!val || !sel) {
+        if (idEl) idEl.value = "";
+        if (hintEl) hintEl.textContent = "Pilih guru dari daftar untuk otomatis mengisi Kelompok & mengaitkan Desa/ID Pengajar.";
+        return;
+      }
+
+      const opt = sel.options[sel.selectedIndex];
+      const pId = opt ? (opt.getAttribute("data-id") || "") : "";
+      const pDesa = opt ? (opt.getAttribute("data-desa") || "") : "";
+      const pKel = opt ? (opt.getAttribute("data-kelompok") || "") : "";
+      if (idEl) idEl.value = pId;
+      if (kelEl && pKel) kelEl.value = pKel;
+      if (hintEl) {
+        const wil = [pDesa, pKel].filter(Boolean).join(" / ");
+        hintEl.textContent = `✅ Terhubung ke Data Pengajar${pId ? " (" + pId + ")" : ""}${wil ? " — Wilayah: " + wil : ""}.`;
+      }
     }
 
     function populateBkSiswaSelect() {
@@ -10024,9 +10367,17 @@
       if (akBody) {
         akBody.innerHTML = (state.laporanAkademikGuru || []).map(r => {
           const jenjangVal = r.Jenjang || r.Rekap_Kehadiran || "-";
+          const idPgj = String(r.ID_Pengajar || "").trim();
+          const pelapor = String(r.Nama_Pelapor || "").trim();
           return `
             <tr class="align-top hover:bg-teal-50/40">
               <td class="px-3 py-2 whitespace-nowrap"><b>${escapeHtml(r.Tanggal)}</b><br/><span class="text-slate-500">${escapeHtml(r.Periode_Bulan)} ${escapeHtml(r.Tahun)}</span></td>
+              <td class="px-3 py-2 whitespace-nowrap">
+                <div class="font-bold text-teal-950">${escapeHtml(r.Nama_Guru || "-")}</div>
+                ${idPgj ? `<span class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-mono text-[10px] font-bold">${escapeHtml(idPgj)}</span>` : ""}
+                <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml([r.Desa, r.Kelompok].filter(Boolean).join(" / ") || "-")}</div>
+                ${pelapor ? `<div class="text-[10px] text-slate-500">Pelapor: ${escapeHtml(pelapor)}</div>` : ""}
+              </td>
               <td class="px-3 py-2 whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded bg-teal-100 text-teal-900 font-bold text-[11px]">${escapeHtml(jenjangVal)}</span><div class="text-emerald-700 font-bold mt-1">Hadir: ${escapeHtml(r.Persentase_Kehadiran)}%</div></td>
               <td class="px-3 py-2 text-center font-extrabold text-indigo-800">${escapeHtml(r.Persentase_Ketercapaian_Materi)}%</td>
               <td class="px-3 py-2 min-w-[280px]">${buildMateriSummaryHtml(r)}</td>
@@ -10034,7 +10385,7 @@
               <td class="px-3 py-2 text-[11px]"><b>${escapeHtml(r.Status_Laporan || "Terkirim")}</b><br/><span class="text-slate-600">${escapeHtml(r.Tanggapan_Kurikulum || "-")}</span></td>
               <td class="px-3 py-2 text-center"><button type="button" onclick="delGuruLap('laporanAkademikGuru','deleteLaporanAkademikGuru','ID_Laporan_Akademik','${escapeHtml(r.ID_Laporan_Akademik)}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Hapus</button></td>
             </tr>`;
-        }).join("") || `<tr><td colspan="7" class="p-4 text-center text-slate-400">Belum ada laporan akademik terkirim.</td></tr>`;
+        }).join("") || `<tr><td colspan="8" class="p-4 text-center text-slate-400">Belum ada laporan akademik terkirim.</td></tr>`;
       }
 
       const srBody = document.getElementById("glTable-sarpras");
@@ -10108,6 +10459,32 @@
       const jenjangVal = document.getElementById("glAkJenjang").value;
       if (!jenjangVal) return showToast("Pilih Jenjang terlebih dahulu!", true);
 
+      const sel = document.getElementById("glAkPengajarSelect");
+      const selVal = sel ? sel.value : "";
+      let idPengajar = "";
+      let namaGuru = "";
+      let resolvedDesa = desa;
+      let resolvedKelompok = document.getElementById("glAkKelompok").value.trim() || kelompok;
+
+      if (selVal === "__manual__") {
+        namaGuru = (document.getElementById("glAkGuruNamaManual")?.value || "").trim();
+      } else if (selVal && sel) {
+        const opt = sel.options[sel.selectedIndex];
+        idPengajar = opt ? (opt.getAttribute("data-id") || "") : "";
+        namaGuru = opt ? (opt.getAttribute("data-nama") || "") : "";
+        const optDesa = opt ? (opt.getAttribute("data-desa") || "") : "";
+        const optKel = opt ? (opt.getAttribute("data-kelompok") || "") : "";
+        if (!resolvedDesa && optDesa) resolvedDesa = optDesa;
+        if (!resolvedKelompok && optKel) resolvedKelompok = optKel;
+      }
+
+      if (!namaGuru) {
+        return showToast("Pilih Guru Pengajar dari daftar atau isi manual terlebih dahulu!", true);
+      }
+
+      const namaPelapor = (document.getElementById("glAkNamaPelapor")?.value || "").trim()
+        || (state.user ? (state.user.nama || state.user.username) : "Perwakilan Desa");
+
       const materiDetail = {};
       const materiParts = [];
       MATERI_LAPORAN_FIELDS.forEach(f => {
@@ -10123,9 +10500,11 @@
         Tanggal: document.getElementById("glAkTanggal").value,
         Periode_Bulan: document.getElementById("glAkBulan").value,
         Tahun: Number(document.getElementById("glAkTahun").value) || CURRENT_YEAR,
-        Desa: desa,
-        Kelompok: document.getElementById("glAkKelompok").value.trim() || kelompok,
-        Nama_Guru: state.user ? state.user.nama : "Guru",
+        Desa: resolvedDesa,
+        Kelompok: resolvedKelompok,
+        ID_Pengajar: idPengajar,
+        Nama_Guru: namaGuru,
+        Nama_Pelapor: namaPelapor,
         Jenjang: jenjangVal,
         Rekap_Kehadiran: jenjangVal,
         Persentase_Kehadiran: Math.max(0, Math.min(100, Number(document.getElementById("glAkPctHadir").value) || 0)),
@@ -10137,13 +10516,18 @@
         Tanggapan_Kurikulum: "",
         Status_Laporan: "Terkirim"
       };
+      const res = await apiPost("saveLaporanAkademikGuru", { data: rec });
+      if (res && res.status === "error") return;
+
+      const finalRec = (res && res.status === "success" && res.data) ? res.data : rec;
       if (!Array.isArray(state.laporanAkademikGuru)) state.laporanAkademikGuru = [];
-      state.laporanAkademikGuru.unshift(rec);
+      state.laporanAkademikGuru.unshift(finalRec);
+      saveToLocalCache();
       e.target.reset();
+      onGlAkPengajarSelectChange("");
       initGuruLaporanDefaults();
       renderGuruLaporanAll();
       showToast("Laporan akademik terkirim & langsung tampil di Monitoring Progres Role Akademik!");
-      await apiPost("saveLaporanAkademikGuru", { data: rec });
     }
 
     async function saveAjuanSarprasForm(e) {
@@ -10161,7 +10545,7 @@
         Keterangan: document.getElementById("glAjKet").value.trim(),
         Status_Ajuan: "Menunggu",
         Tanggapan_Sarpras: "",
-        Nama_Guru: state.user ? state.user.nama : "Guru"
+        Nama_Guru: state.user ? state.user.nama : "Perwakilan Desa"
       };
       state.ajuanSarpras.unshift(rec);
       e.target.reset();
@@ -10192,8 +10576,8 @@
         Catatan_Progress: "",
         Konselor: "",
         Nama_Ortu: document.getElementById("glBkOrtu").value.trim(),
-        Sumber_Laporan: "Guru/Kelompok",
-        Nama_Guru_Pelapor: state.user ? state.user.nama : "Guru"
+        Sumber_Laporan: "Perwakilan Desa/Kelompok",
+        Nama_Guru_Pelapor: state.user ? state.user.nama : "Perwakilan Desa"
       };
       state.penangananBk.unshift(rec);
       e.target.reset();
@@ -10338,7 +10722,7 @@
                     return `
                       <tr class="align-top hover:bg-indigo-50/40">
                         <td class="px-3 py-2 whitespace-nowrap"><b>${escapeHtml(r.Tanggal)}</b><br/><span class="text-slate-500">${escapeHtml(r.Periode_Bulan)} ${escapeHtml(r.Tahun)}</span></td>
-                        <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Desa)} / <b>${escapeHtml(r.Kelompok)}</b><br/><span class="text-teal-800 font-semibold">${escapeHtml(r.Nama_Guru)}</span></td>
+                        <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(r.Desa || "-")} / <b>${escapeHtml(r.Kelompok || "-")}</b><br/><span class="text-teal-800 font-semibold">${escapeHtml(r.Nama_Guru || "-")}</span>${r.ID_Pengajar ? ` <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-mono text-[10px] font-bold">${escapeHtml(r.ID_Pengajar)}</span>` : ""}${r.Nama_Pelapor && r.Nama_Pelapor !== r.Nama_Guru ? `<div class="text-[10px] text-slate-500">Pelapor: ${escapeHtml(r.Nama_Pelapor)}</div>` : ""}</td>
                         <td class="px-3 py-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-teal-100 text-teal-900 font-bold text-[11px]">${escapeHtml(jenjangVal)}</span></td>
                         <td class="px-3 py-2 min-w-[130px]">
                           <div class="flex justify-between text-[11px] font-bold text-indigo-900"><span>Materi</span><span>${pctMat}%</span></div>
@@ -10927,7 +11311,7 @@
         <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-indigo-600">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h2 class="text-lg font-extrabold text-indigo-950">📩 Ajuan Sarpras dari Role Guru Pengajar</h2>
+              <h2 class="text-lg font-extrabold text-indigo-950">📩 Ajuan Sarpras dari Perwakilan Desa</h2>
               <p class="text-xs text-slate-600">Klik <strong>Terima</strong> untuk memasukkan ajuan guru ke List Sarpras (terpisah dari Program Kerja &amp; Laporan Keuangan Admin).</p>
             </div>
             <select onchange="window._filterAjuanSarprasStatus = this.value; renderBidangWorkspace();" class="px-3 py-1.5 rounded-xl border border-indigo-200 bg-white text-xs font-bold">
@@ -10988,7 +11372,7 @@
                         ` : `<span class="text-[10px] font-bold text-emerald-700">Tersinkron ✓</span>`}
                       </td>
                     </tr>`;
-                }).join("") : `<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada ajuan sarpras dari guru pengajar.</td></tr>`}
+                }).join("") : `<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada ajuan sarpras dari Perwakilan Desa.</td></tr>`}
               </tbody>
             </table>
           </div>
@@ -11337,7 +11721,7 @@
       if (res && res.status === "success") applyServerSarprasSync(res);
       closeModal("modalTolakAjuanSarpras");
       renderBidangWorkspace();
-      showToast("Ajuan Sarpras ditolak dan tanggapan dikirim ke Guru Pengajar.");
+      showToast("Ajuan Sarpras ditolak dan tanggapan dikirim ke Perwakilan Desa.");
     }
 
     function tanggapiAjuanSarpras(id) {
@@ -12111,9 +12495,609 @@
       }).join("");
     }
 
+    // ==================== 9I. DASHBOARD MONITORING DEWAN PENASEHAT (READ-ONLY) ====================
+    function getItemYearClient(item) {
+      const y = Number(item && item.Tahun);
+      if (y >= 2000 && y <= 2100) return y;
+      if (item && item.Tanggal) {
+        const m = String(item.Tanggal).match(/^(\d{4})/);
+        if (m) return Number(m[1]);
+      }
+      return CURRENT_YEAR;
+    }
+
+    function getMonthIdxClient(monthName) {
+      const raw = String(monthName || "").trim().toLowerCase();
+      if (!raw) return -1;
+      return BULAN_OPTIONS.findIndex(b => b.toLowerCase() === raw || b.toLowerCase().slice(0, 3) === raw.slice(0, 3));
+    }
+
+    function getItemMonthIdxClient(item) {
+      if (item && item.Bulan) {
+        const idx = getMonthIdxClient(item.Bulan);
+        if (idx > -1) return idx;
+      }
+      if (item && item.Waktu_Bulan) {
+        const idx = getMonthIdxClient(item.Waktu_Bulan);
+        if (idx > -1) return idx;
+      }
+      if (item && item.Tanggal) {
+        const parts = String(item.Tanggal).split("-");
+        if (parts.length >= 2) {
+          const mIdx = Number(parts[1]) - 1;
+          if (mIdx >= 0 && mIdx < 12) return mIdx;
+        }
+      }
+      return -1;
+    }
+
+    function formatTanggalKasDisplayClient(dateStr, fallbackMonthIdx, fallbackYear) {
+      const raw = String(dateStr || "").trim();
+      const isoMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) return `${isoMatch[3]}/${isoMatch[2]}/${isoMatch[1]}`;
+      if (raw && raw !== "-") return raw;
+      const mNum = String(fallbackMonthIdx >= 0 ? fallbackMonthIdx + 1 : 1).padStart(2, "0");
+      return `01/${mNum}/${fallbackYear}`;
+    }
+
+    function getSortKeyTanggalKasClient(dateStr, fallbackMonthIdx, fallbackYear) {
+      const raw = String(dateStr || "").trim();
+      const isoMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+      const mNum = String(fallbackMonthIdx >= 0 ? fallbackMonthIdx + 1 : 1).padStart(2, "0");
+      return `${fallbackYear}-${mNum}-99`;
+    }
+
+    function formatKeteranganPengeluaranClient(k) {
+      const jenis = String((k && k.Jenis_Pengeluaran) || "").trim();
+      const kegiatan = String((k && k.Untuk_Kegiatan) || "").trim();
+      const ketManual = String((k && k.Keterangan_Pengeluaran) || "").trim();
+      const penerima = String((k && k.Penerima_Anggaran) || "").trim();
+      let deskripsi = "";
+      if (jenis && kegiatan) {
+        deskripsi = `${jenis} — Untuk: ${kegiatan}`;
+        if (ketManual && ketManual.toLowerCase() !== deskripsi.toLowerCase() && !ketManual.toLowerCase().includes(kegiatan.toLowerCase())) {
+          deskripsi += ` (${ketManual})`;
+        }
+      } else if (ketManual) {
+        deskripsi = `${jenis ? jenis + " — " : ""}${ketManual}${kegiatan ? " — Untuk: " + kegiatan : ""}`;
+      } else {
+        deskripsi = [jenis, kegiatan].filter(Boolean).join(" — ") || "Pengeluaran";
+      }
+      if (penerima) deskripsi += ` [Penerima: ${penerima}]`;
+      return deskripsi;
+    }
+
+    function getDewanBukuKasData() {
+      const srv = state.bukuKasRealtime;
+      if (srv && Array.isArray(srv.rows) && srv.rows.length > 0) {
+        return { source: "server", rows: srv.rows, totalDebet: Number(srv.totalDebet) || 0, totalKredit: Number(srv.totalKredit) || 0, saldoAkhir: Number(srv.saldoAkhir) || 0 };
+      }
+      const events = [];
+      (state.pemasukan || []).forEach(m => {
+        const y = getItemYearClient(m);
+        const mi = getItemMonthIdxClient(m);
+        const effMi = mi > -1 ? mi : 0;
+        const nominal = Number(m.Nominal) || 0;
+        const ket = String(m.Sumber_Pemasukan || "Pemasukan").trim() + (String(m.Keterangan || "").trim() ? " — " + String(m.Keterangan).trim() : "");
+        events.push({
+          sortKey: `${getSortKeyTanggalKasClient(m.Tanggal, effMi, y)}_1_${String(m.ID_Pemasukan || "")}`,
+          id: String(m.ID_Pemasukan || ""),
+          tanggal: String(m.Tanggal || ""),
+          tanggalDisplay: formatTanggalKasDisplayClient(m.Tanggal, effMi, y),
+          bulan: m.Bulan || BULAN_OPTIONS[effMi],
+          tahun: y,
+          jenis: "Pemasukan",
+          keterangan: ket,
+          debet: nominal,
+          kredit: 0
+        });
+      });
+      (state.pengeluaran || []).forEach(k => {
+        const y = getItemYearClient(k);
+        const mi = getItemMonthIdxClient(k);
+        const effMi = mi > -1 ? mi : 0;
+        const nominal = Number(k.Total_Anggaran) || 0;
+        events.push({
+          sortKey: `${getSortKeyTanggalKasClient(k.Tanggal, effMi, y)}_2_${String(k.ID_Pengeluaran || "")}`,
+          id: String(k.ID_Pengeluaran || ""),
+          tanggal: String(k.Tanggal || ""),
+          tanggalDisplay: formatTanggalKasDisplayClient(k.Tanggal, effMi, y),
+          bulan: k.Bulan || BULAN_OPTIONS[effMi],
+          tahun: y,
+          jenis: "Pengeluaran",
+          keterangan: formatKeteranganPengeluaranClient(k),
+          debet: 0,
+          kredit: nominal
+        });
+      });
+      events.sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+      let saldo = 0, totalDebet = 0, totalKredit = 0;
+      const rows = events.map(ev => {
+        totalDebet += ev.debet;
+        totalKredit += ev.kredit;
+        saldo += ev.debet - ev.kredit;
+        return { ...ev, saldo };
+      });
+      return { source: "client", rows, totalDebet, totalKredit, saldoAkhir: saldo };
+    }
+
+    function getDewanAvailableYears() {
+      const yrs = new Set([CURRENT_YEAR, Number(state.dewanFilterYear) || CURRENT_YEAR]);
+      [...(state.absensi || []), ...(state.notulensi || []), ...(state.proker || []), ...(state.pemasukan || []), ...(state.pengeluaran || [])].forEach(it => {
+        const y = getItemYearClient(it);
+        if (y >= 2000 && y <= 2100) yrs.add(y);
+      });
+      return Array.from(yrs).sort((a, b) => b - a);
+    }
+
+    function switchDewanTab(tabKey) {
+      state.activeDewanSub = tabKey;
+      ["dewan-ringkasan", "dewan-musyawarah", "dewan-proker", "dewan-kas", "dewan-bidang", "dewan-sdm"].forEach(k => {
+        const b = document.getElementById(`dewanTabBtn-${k}`);
+        if (!b) return;
+        b.className = k === tabKey
+          ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-white text-slate-900 shadow"
+          : "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition text-amber-100 hover:bg-white/15";
+      });
+      renderDewanWorkspace();
+    }
+
+    function exportDewanBukuKasCsv() {
+      const kas = getDewanBukuKasData();
+      const yF = state.dewanKasFilterYear;
+      const bF = state.dewanKasFilterBulan;
+      const rows = kas.rows.filter(r => {
+        const okY = yF === "ALL" || Number(r.tahun) === Number(yF);
+        const okB = bF === "ALL" || String(r.bulan || "").toLowerCase() === String(bF).toLowerCase();
+        return okY && okB;
+      });
+      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [["No", "Tanggal", "Bulan", "Tahun", "Jenis", "Keterangan", "Debet", "Kredit", "Saldo"].map(esc).join(",")];
+      rows.forEach((r, idx) => {
+        lines.push([idx + 1, r.tanggalDisplay, r.bulan, r.tahun, r.jenis, r.keterangan, r.debet, r.kredit, r.saldo].map(esc).join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Buku_Kas_PPG_${yF}_${bF}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderDewanWorkspace() {
+      const box = document.getElementById("dewanDynamicContent");
+      if (!box) return;
+      const sub = state.activeDewanSub || "dewan-ringkasan";
+      const kasAll = getDewanBukuKasData();
+      const years = getDewanAvailableYears();
+
+      const totalPengurus = (state.pengurus || []).length;
+      const totalPengajar = (state.pengajar || []).length;
+      const totalMT = (state.pengajar || []).filter(p => String(p.Status || "").toUpperCase() === "MT").length;
+      const totalAsisten = (state.pengajar || []).filter(p => String(p.Status || "").toLowerCase() === "asisten").length;
+      const totalSiswa = (state.siswa || []).length;
+      const allProker = state.proker || [];
+      const curProker = allProker.filter(p => getProkerYear(p) === CURRENT_YEAR);
+      const curProkerDone = curProker.filter(p => String(p.Terlaksana).toUpperCase() === "TRUE" || p.Terlaksana === true).length;
+      const curProkerPct = curProker.length ? Math.round((curProkerDone / curProker.length) * 100) : 0;
+
+      const absAll = state.absensi || [];
+      const hadirCount = absAll.filter(a => String(a.Status || "").toLowerCase() === "hadir").length;
+      const absPctGlobal = absAll.length ? ((hadirCount / absAll.length) * 100).toFixed(1) : "0.0";
+      const lkbAll = state.laporanKegiatan || [];
+
+      if (sub === "dewan-ringkasan") {
+        const recentNotulensi = [...(state.notulensi || [])].sort((a, b) => spvDateStr(b.Tanggal).localeCompare(spvDateStr(a.Tanggal))).slice(0, 5);
+        const recentKas = [...kasAll.rows].slice(-6).reverse();
+        const recentLkb = [...lkbAll].sort((a, b) => spvDateStr(b.Tanggal_Kegiatan).localeCompare(spvDateStr(a.Tanggal_Kegiatan))).slice(0, 5);
+
+        box.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-amber-600">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <div class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold uppercase tracking-wider mb-1">🏛️ Executive Monitoring — Read-Only</div>
+                <h2 class="text-xl font-extrabold text-slate-900">Ringkasan Eksekutif Sistem Terpadu PPG</h2>
+                <p class="text-xs text-slate-600">Seluruh angka ditarik real-time dari Spreadsheet PPG. Hak akses terkunci pada mode pemantauan.</p>
+              </div>
+              <button type="button" onclick="refreshFromServer()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow">🔄 Perbarui Data</button>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="rounded-2xl p-4 bg-gradient-to-br from-slate-900 to-amber-800 text-white">
+                <div class="text-[11px] font-bold uppercase text-amber-200">Saldo Kas Real-Time</div>
+                <div class="text-xl sm:text-2xl font-extrabold mt-1">${formatRupiah(kasAll.saldoAkhir)}</div>
+                <div class="text-[10px] text-amber-100 mt-1">Debet ${formatRupiah(kasAll.totalDebet)} • Kredit ${formatRupiah(kasAll.totalKredit)}</div>
+              </div>
+              <div class="rounded-2xl p-4 bg-sky-50 border border-sky-200">
+                <div class="text-[11px] font-bold uppercase text-sky-800">Kehadiran Musyawarah</div>
+                <div class="text-2xl font-extrabold text-sky-950 mt-1">${absPctGlobal}%</div>
+                <div class="text-[11px] text-sky-700 mt-1">${hadirCount} hadir dari ${absAll.length} catatan</div>
+              </div>
+              <div class="rounded-2xl p-4 bg-emerald-50 border border-emerald-200">
+                <div class="text-[11px] font-bold uppercase text-emerald-800">Realisasi Proker ${CURRENT_YEAR}</div>
+                <div class="text-2xl font-extrabold text-emerald-950 mt-1">${curProkerPct}%</div>
+                <div class="text-[11px] text-emerald-700 mt-1">${curProkerDone} / ${curProker.length} terlaksana</div>
+              </div>
+              <div class="rounded-2xl p-4 bg-indigo-50 border border-indigo-200">
+                <div class="text-[11px] font-bold uppercase text-indigo-800">SDM &amp; Generus</div>
+                <div class="text-2xl font-extrabold text-indigo-950 mt-1">${totalSiswa} <span class="text-xs font-bold text-indigo-700">siswa</span></div>
+                <div class="text-[11px] text-indigo-700 mt-1">${totalPengurus} pengurus • ${totalPengajar} pengajar (${totalMT} MT / ${totalAsisten} Asisten)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="glass-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-extrabold text-slate-900">📒 Mutasi Buku Kas Terbaru</h3>
+                <button type="button" onclick="switchDewanTab('dewan-kas')" class="text-xs font-bold text-amber-800 hover:underline">Lihat Semua &rarr;</button>
+              </div>
+              <div class="divide-y divide-slate-100 text-xs">
+                ${recentKas.length ? recentKas.map(r => `
+                  <div class="py-2 flex items-start justify-between gap-3">
+                    <div>
+                      <div class="font-bold text-slate-800">${escapeHtml(r.keterangan)}</div>
+                      <div class="text-[11px] text-slate-500">${escapeHtml(r.tanggalDisplay)} • ${escapeHtml(r.bulan)} ${escapeHtml(r.tahun)}</div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <div class="font-extrabold ${r.debet > 0 ? "text-emerald-700" : "text-rose-700"}">${r.debet > 0 ? "+" + formatRupiah(r.debet) : "-" + formatRupiah(r.kredit)}</div>
+                      <div class="text-[10px] text-slate-500">Saldo: ${formatRupiah(r.saldo)}</div>
+                    </div>
+                  </div>`).join("") : `<div class="py-4 text-center text-slate-400">Belum ada transaksi kas.</div>`}
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-extrabold text-slate-900">📋 Notulensi Musyawarah Terbaru</h3>
+                <button type="button" onclick="switchDewanTab('dewan-musyawarah')" class="text-xs font-bold text-amber-800 hover:underline">Lihat Semua &rarr;</button>
+              </div>
+              <div class="divide-y divide-slate-100 text-xs">
+                ${recentNotulensi.length ? recentNotulensi.map(n => `
+                  <div class="py-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-bold text-slate-900">${escapeHtml(n.Judul || n.Tema || n.Agenda || "Musyawarah PPG")}</span>
+                      <span class="text-[11px] text-slate-500 shrink-0">${escapeHtml(spvDateStr(n.Tanggal))}</span>
+                    </div>
+                    <div class="text-slate-600 line-clamp-2 mt-0.5">${escapeHtml(n.Hasil_Musyawarah || n.Notulensi || n.Isi_Notulensi || "-")}</div>
+                  </div>`).join("") : `<div class="py-4 text-center text-slate-400">Belum ada notulensi musyawarah.</div>`}
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold text-slate-900">🛰️ Laporan Kegiatan Bidang Terbaru (${lkbAll.length})</h3>
+              <button type="button" onclick="switchDewanTab('dewan-bidang')" class="text-xs font-bold text-amber-800 hover:underline">Lihat Monitoring Bidang &rarr;</button>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-xs">
+                <thead class="bg-slate-800 text-white"><tr><th class="px-3 py-2 text-left">Tanggal</th><th class="px-3 py-2 text-left">Bidang / Tab</th><th class="px-3 py-2 text-left">Nama Kegiatan</th><th class="px-3 py-2 text-center">Kehadiran</th><th class="px-3 py-2 text-right">Dana Terpakai</th></tr></thead>
+                <tbody class="divide-y divide-slate-100 bg-white">
+                  ${recentLkb.length ? recentLkb.map(r => `
+                    <tr>
+                      <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(spvDateStr(r.Tanggal_Kegiatan))}</td>
+                      <td class="px-3 py-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">${escapeHtml(r.Role_Bidang)}</span> <span class="text-slate-500">${escapeHtml(r.Nama_Tab)}</span></td>
+                      <td class="px-3 py-2 font-bold text-slate-900">${escapeHtml(r.Nama_Kegiatan)}</td>
+                      <td class="px-3 py-2 text-center font-bold">${Number(r.Peserta_Hadir) || 0} / ${Number(r.Peserta_Seharusnya) || 0}</td>
+                      <td class="px-3 py-2 text-right font-bold text-rose-700 whitespace-nowrap">${formatRupiah(r.Dana_Terpakai)}</td>
+                    </tr>`).join("") : `<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada laporan kegiatan bidang.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (sub === "dewan-musyawarah") {
+        const yF = state.dewanFilterYear;
+        const bF = state.dewanFilterBulan;
+        const filteredAbs = absAll.filter(a => {
+          const okY = yF === "ALL" || getItemYearClient(a) === Number(yF);
+          const mi = getItemMonthIdxClient(a);
+          const okB = bF === "ALL" || (mi > -1 && BULAN_OPTIONS[mi].toLowerCase() === String(bF).toLowerCase());
+          return okY && okB;
+        });
+        const filteredNot = (state.notulensi || []).filter(n => {
+          const okY = yF === "ALL" || getItemYearClient(n) === Number(yF);
+          const mi = getItemMonthIdxClient(n);
+          const okB = bF === "ALL" || (mi > -1 && BULAN_OPTIONS[mi].toLowerCase() === String(bF).toLowerCase());
+          return okY && okB;
+        }).sort((a, b) => spvDateStr(b.Tanggal).localeCompare(spvDateStr(a.Tanggal)));
+
+        const rekapMap = {};
+        filteredAbs.forEach(a => {
+          const key = String(a.ID_Pengurus || a.Nama_Pengurus || "anon").trim();
+          if (!rekapMap[key]) rekapMap[key] = { nama: a.Nama_Pengurus || "-", dapukan: a.Dapukan || a.Jabatan || "-", h: 0, i: 0, s: 0, al: 0, total: 0 };
+          const st = String(a.Status || "").toLowerCase();
+          rekapMap[key].total++;
+          if (st === "hadir") rekapMap[key].h++;
+          else if (st === "izin") rekapMap[key].i++;
+          else if (st === "sakit") rekapMap[key].s++;
+          else rekapMap[key].al++;
+        });
+        const rekapRows = Object.values(rekapMap).sort((a, b) => (b.h / (b.total || 1)) - (a.h / (a.total || 1)));
+        const totH = filteredAbs.filter(a => String(a.Status || "").toLowerCase() === "hadir").length;
+        const pctH = filteredAbs.length ? ((totH / filteredAbs.length) * 100).toFixed(1) : "0.0";
+
+        box.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5 border-t-4 border-t-sky-600">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-extrabold text-slate-900">📋 Monitoring Absensi &amp; Notulensi Musyawarah</h2>
+                <p class="text-xs text-slate-600">Rekap kehadiran pengurus: <b>${pctH}% Hadir</b> (${totH} / ${filteredAbs.length} entri)</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <select onchange="state.dewanFilterYear=this.value; renderDewanWorkspace();" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                  <option value="ALL" ${yF === "ALL" ? "selected" : ""}>Semua Tahun</option>
+                  ${years.map(y => `<option value="${y}" ${String(yF) === String(y) ? "selected" : ""}>${y}</option>`).join("")}
+                </select>
+                <select onchange="state.dewanFilterBulan=this.value; renderDewanWorkspace();" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                  <option value="ALL" ${bF === "ALL" ? "selected" : ""}>Semua Bulan</option>
+                  ${BULAN_OPTIONS.map(b => `<option value="${b}" ${bF === b ? "selected" : ""}>${b}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-sky-200">
+              <table class="w-full text-xs">
+                <thead class="bg-sky-900 text-white"><tr><th class="px-3 py-2 text-center w-10">No</th><th class="px-3 py-2 text-left">Nama Pengurus</th><th class="px-3 py-2 text-left">Dapukan</th><th class="px-3 py-2 text-center">Hadir</th><th class="px-3 py-2 text-center">Izin</th><th class="px-3 py-2 text-center">Sakit</th><th class="px-3 py-2 text-center">Alpa</th><th class="px-3 py-2 text-center">% Hadir</th></tr></thead>
+                <tbody class="divide-y divide-sky-100 bg-white">
+                  ${rekapRows.length ? rekapRows.map((r, idx) => {
+                    const pct = r.total ? Math.round((r.h / r.total) * 100) : 0;
+                    return `<tr class="hover:bg-sky-50/50"><td class="px-3 py-2 text-center text-slate-500">${idx + 1}</td><td class="px-3 py-2 font-bold text-slate-900">${escapeHtml(r.nama)}</td><td class="px-3 py-2 text-slate-600">${escapeHtml(r.dapukan)}</td><td class="px-3 py-2 text-center font-bold text-emerald-700">${r.h}</td><td class="px-3 py-2 text-center font-bold text-amber-700">${r.i}</td><td class="px-3 py-2 text-center font-bold text-sky-700">${r.s}</td><td class="px-3 py-2 text-center font-bold text-rose-700">${r.al}</td><td class="px-3 py-2 text-center"><span class="px-2 py-0.5 rounded-full font-extrabold ${pct >= 80 ? "bg-emerald-100 text-emerald-800" : pct >= 50 ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800"}">${pct}%</span></td></tr>`;
+                  }).join("") : `<tr><td colspan="8" class="p-5 text-center text-slate-400">Belum ada data absensi pada filter ini.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 mb-2">📝 Riwayat Notulensi Musyawarah (${filteredNot.length})</h3>
+              <div class="space-y-3">
+                ${filteredNot.length ? filteredNot.map(n => {
+                  const linkPdf = String(n.Link_PDF || n.File_URL || "").trim();
+                  return `<div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                      <div class="font-extrabold text-slate-900">${escapeHtml(n.Tanggal || "-")} — ${escapeHtml(n.Agenda || n.Judul || n.Tema || "Musyawarah PPG")}</div>
+                      ${linkPdf ? `<a href="${escapeHtml(linkPdf)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 font-bold hover:bg-sky-200">📄 Lihat PDF</a>` : ""}
+                    </div>
+                    <div class="text-slate-700 whitespace-pre-wrap">${escapeHtml(n.Hasil_Musyawarah || n.Notulensi || n.Isi_Notulensi || "-")}</div>
+                  </div>`;
+                }).join("") : `<div class="p-5 text-center text-slate-400 border border-dashed border-slate-300 rounded-xl text-xs">Belum ada notulensi pada filter ini.</div>`}
+              </div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (sub === "dewan-proker") {
+        const yF = state.dewanFilterYear;
+        const bF = state.dewanFilterBulan;
+        const filtered = allProker.filter(p => {
+          const okY = yF === "ALL" || getProkerYear(p) === Number(yF);
+          const okB = bF === "ALL" || String(p.Waktu_Bulan || "").toLowerCase() === String(bF).toLowerCase();
+          return okY && okB;
+        });
+        const done = filtered.filter(p => String(p.Terlaksana).toUpperCase() === "TRUE" || p.Terlaksana === true).length;
+        const pct = filtered.length ? Math.round((done / filtered.length) * 100) : 0;
+        const totAngg = filtered.reduce((s, p) => s + (Number(p.Anggaran) || 0), 0);
+
+        box.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5 border-t-4 border-t-emerald-600">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-extrabold text-slate-900">🎯 Monitoring Realisasi Program Kerja</h2>
+                <p class="text-xs text-slate-600">Mode Read-Only — memantau capaian proker per tahun &amp; bulan.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <select onchange="state.dewanFilterYear=this.value; renderDewanWorkspace();" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                  <option value="ALL" ${yF === "ALL" ? "selected" : ""}>Semua Tahun</option>
+                  ${years.map(y => `<option value="${y}" ${String(yF) === String(y) ? "selected" : ""}>${y}</option>`).join("")}
+                </select>
+                <select onchange="state.dewanFilterBulan=this.value; renderDewanWorkspace();" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                  <option value="ALL" ${bF === "ALL" ? "selected" : ""}>Semua Bulan</option>
+                  ${BULAN_OPTIONS.map(b => `<option value="${b}" ${bF === b ? "selected" : ""}>${b}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="rounded-xl p-3 bg-emerald-50 border border-emerald-200"><div class="text-[11px] font-bold text-emerald-700 uppercase">Capaian Terlaksana</div><div class="text-2xl font-extrabold text-emerald-950">${pct}% (${done}/${filtered.length})</div></div>
+              <div class="rounded-xl p-3 bg-amber-50 border border-amber-200"><div class="text-[11px] font-bold text-amber-700 uppercase">Belum Terlaksana</div><div class="text-2xl font-extrabold text-amber-950">${filtered.length - done}</div></div>
+              <div class="rounded-xl p-3 bg-sky-50 border border-sky-200"><div class="text-[11px] font-bold text-sky-700 uppercase">Total Rencana Anggaran</div><div class="text-xl font-extrabold text-sky-950">${formatRupiah(totAngg)}</div></div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-emerald-200">
+              <table class="w-full text-xs">
+                <thead class="bg-emerald-900 text-white"><tr><th class="px-3 py-2 text-center w-10">No</th><th class="px-3 py-2 text-left">Bulan / Tahun</th><th class="px-3 py-2 text-left">Nama Kegiatan</th><th class="px-3 py-2 text-left">Penanggungjawab</th><th class="px-3 py-2 text-left">Tempat</th><th class="px-3 py-2 text-right">Anggaran</th><th class="px-3 py-2 text-center">Status</th></tr></thead>
+                <tbody class="divide-y divide-emerald-100 bg-white">
+                  ${filtered.length ? filtered.map((p, idx) => {
+                    const isDone = String(p.Terlaksana).toUpperCase() === "TRUE" || p.Terlaksana === true;
+                    return `<tr class="hover:bg-emerald-50/40"><td class="px-3 py-2 text-center text-slate-500">${idx + 1}</td><td class="px-3 py-2 whitespace-nowrap font-semibold">${escapeHtml(p.Waktu_Bulan || "-")} ${escapeHtml(getProkerYear(p))}</td><td class="px-3 py-2 font-bold text-slate-900">${escapeHtml(p.Nama_Kegiatan || "-")}</td><td class="px-3 py-2 text-slate-700">${escapeHtml(p.Penanggungjawab || "-")}</td><td class="px-3 py-2 text-slate-600">${escapeHtml(p.Tempat || "-")}</td><td class="px-3 py-2 text-right font-bold whitespace-nowrap">${formatRupiah(p.Anggaran)}</td><td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${isDone ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">${isDone ? "✅ Terlaksana" : "⏳ Belum"}</span></td></tr>`;
+                  }).join("") : `<tr><td colspan="7" class="p-5 text-center text-slate-400">Tidak ada program kerja pada filter ini.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (sub === "dewan-kas") {
+        const yF = state.dewanKasFilterYear;
+        const bF = state.dewanKasFilterBulan;
+        const filteredRows = kasAll.rows.filter(r => {
+          const okY = yF === "ALL" || Number(r.tahun) === Number(yF);
+          const okB = bF === "ALL" || String(r.bulan || "").toLowerCase() === String(bF).toLowerCase();
+          return okY && okB;
+        });
+        const totDeb = filteredRows.reduce((s, r) => s + (Number(r.debet) || 0), 0);
+        const totKre = filteredRows.reduce((s, r) => s + (Number(r.kredit) || 0), 0);
+
+        box.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5 border-t-4 border-t-amber-600">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="inline-flex items-center px-2.5 py-0.5 rounded-full ${kasAll.source === "server" ? "bg-emerald-100 text-emerald-900" : "bg-sky-100 text-sky-900"} text-[10px] font-bold uppercase mb-1">
+                  ${kasAll.source === "server" ? "● Sinkron bukuKasRealtime (Server)" : "● Kalkulasi Kronologis Lokal"}
+                </div>
+                <h2 class="text-lg font-extrabold text-slate-900">📒 Buku Kas Real-Time PPG (Debet, Kredit &amp; Saldo Berjalan)</h2>
+                <p class="text-xs text-slate-600">Urutan kronologis dari pemasukan &amp; pengeluaran Pengurus Harian (mode read-only).</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <select onchange="state.dewanKasFilterYear=this.value; renderDewanWorkspace();" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                  <option value="ALL" ${yF === "ALL" ? "selected" : ""}>Semua Tahun</option>
+                  ${years.map(y => `<option value="${y}" ${String(yF) === String(y) ? "selected" : ""}>${y}</option>`).join("")}
+                </select>
+                <select onchange="state.dewanKasFilterBulan=this.value; renderDewanWorkspace();" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                  <option value="ALL" ${bF === "ALL" ? "selected" : ""}>Semua Bulan</option>
+                  ${BULAN_OPTIONS.map(b => `<option value="${b}" ${bF === b ? "selected" : ""}>${b}</option>`).join("")}
+                </select>
+                <button type="button" onclick="exportDewanBukuKasCsv()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-700 text-white text-xs font-bold">⬇️ Unduh CSV</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <div class="rounded-xl p-3 bg-emerald-50 border border-emerald-200"><div class="text-[11px] font-bold text-emerald-700 uppercase">Total Debet (Filter)</div><div class="text-lg font-extrabold text-emerald-900">${formatRupiah(totDeb)}</div></div>
+              <div class="rounded-xl p-3 bg-rose-50 border border-rose-200"><div class="text-[11px] font-bold text-rose-700 uppercase">Total Kredit (Filter)</div><div class="text-lg font-extrabold text-rose-900">${formatRupiah(totKre)}</div></div>
+              <div class="rounded-xl p-3 bg-sky-50 border border-sky-200"><div class="text-[11px] font-bold text-sky-700 uppercase">Selisih Filter</div><div class="text-lg font-extrabold text-sky-900">${formatRupiah(totDeb - totKre)}</div></div>
+              <div class="rounded-xl p-3 bg-gradient-to-br from-slate-900 to-amber-800 text-white"><div class="text-[11px] font-bold text-amber-200 uppercase">Saldo Kas Akhir</div><div class="text-lg font-extrabold">${formatRupiah(kasAll.saldoAkhir)}</div></div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-amber-200">
+              <table class="w-full text-xs">
+                <thead class="bg-slate-900 text-white"><tr><th class="px-3 py-2 text-center w-10">No</th><th class="px-3 py-2 text-left">Tanggal</th><th class="px-3 py-2 text-left">Jenis</th><th class="px-3 py-2 text-left">Keterangan Transaksi</th><th class="px-3 py-2 text-right">Debet (Masuk)</th><th class="px-3 py-2 text-right">Kredit (Keluar)</th><th class="px-3 py-2 text-right">Saldo Berjalan</th></tr></thead>
+                <tbody class="divide-y divide-amber-100 bg-white">
+                  ${filteredRows.length ? filteredRows.map((r, idx) => `
+                    <tr class="hover:bg-amber-50/40">
+                      <td class="px-3 py-2 text-center text-slate-500">${idx + 1}</td>
+                      <td class="px-3 py-2 whitespace-nowrap font-semibold">${escapeHtml(r.tanggalDisplay)}<div class="text-[10px] text-slate-500">${escapeHtml(r.bulan)} ${escapeHtml(r.tahun)}</div></td>
+                      <td class="px-3 py-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${r.debet > 0 ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">${escapeHtml(r.jenis)}</span></td>
+                      <td class="px-3 py-2 text-slate-800 font-medium">${escapeHtml(r.keterangan)}</td>
+                      <td class="px-3 py-2 text-right font-bold text-emerald-700 whitespace-nowrap">${r.debet > 0 ? formatRupiah(r.debet) : "-"}</td>
+                      <td class="px-3 py-2 text-right font-bold text-rose-700 whitespace-nowrap">${r.kredit > 0 ? formatRupiah(r.kredit) : "-"}</td>
+                      <td class="px-3 py-2 text-right font-extrabold text-slate-900 whitespace-nowrap">${formatRupiah(r.saldo)}</td>
+                    </tr>`).join("") : `<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada mutasi kas pada filter ini.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (sub === "dewan-bidang") {
+        const rF = state.dewanBidangRole || "ALL";
+        const filteredLkb = lkbAll.filter(r => rF === "ALL" || String(r.Role_Bidang || "").toLowerCase() === rF.toLowerCase())
+          .sort((a, b) => spvDateStr(b.Tanggal_Kegiatan).localeCompare(spvDateStr(a.Tanggal_Kegiatan)));
+        const totDana = filteredLkb.reduce((s, r) => s + (Number(r.Dana_Terpakai) || 0), 0);
+        const totH = filteredLkb.reduce((s, r) => s + (Number(r.Peserta_Hadir) || 0), 0);
+        const totT = filteredLkb.reduce((s, r) => s + (Number(r.Peserta_Seharusnya) || 0), 0);
+        const avgH = totT > 0 ? ((totH / totT) * 100).toFixed(1) : "0.0";
+        const spvList = state.supervisiPembelajaran || [];
+        const avgSpv = spvList.length ? (spvList.reduce((s, x) => s + (Number(x.Skor_Akhir) || 0), 0) / spvList.length).toFixed(2) : "0.00";
+
+        box.innerHTML = `
+          <div class="space-y-5">
+            <div class="glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-indigo-600">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                  <h2 class="text-lg font-extrabold text-slate-900">🛰️ Monitoring Kegiatan Seluruh Bidang</h2>
+                  <p class="text-xs text-slate-600">Ringkasan laporan bidang, supervisi kurikulum, sarpras, KMM &amp; BK (read-only).</p>
+                </div>
+                <select onchange="state.dewanBidangRole=this.value; renderDewanWorkspace();" class="px-3 py-1.5 rounded-xl border border-indigo-200 bg-white text-xs font-bold">
+                  <option value="ALL" ${rF === "ALL" ? "selected" : ""}>Semua Role Bidang</option>
+                  <option value="Akademik" ${rF === "Akademik" ? "selected" : ""}>Akademik</option>
+                  <option value="SarprasDana" ${rF === "SarprasDana" ? "selected" : ""}>Sarpras &amp; Dana</option>
+                  <option value="KMMKeputrian" ${rF === "KMMKeputrian" ? "selected" : ""}>KMM &amp; Keputrian</option>
+                  <option value="BK" ${rF === "BK" ? "selected" : ""}>BK</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+                <div class="rounded-xl p-3 bg-indigo-50 border border-indigo-200"><div class="text-[11px] font-bold text-indigo-700 uppercase">Laporan Kegiatan</div><div class="text-xl font-extrabold text-indigo-950">${filteredLkb.length}</div><div class="text-[10px] text-indigo-700">Rata hadir: ${avgH}%</div></div>
+                <div class="rounded-xl p-3 bg-rose-50 border border-rose-200"><div class="text-[11px] font-bold text-rose-700 uppercase">Dana Kegiatan Bidang</div><div class="text-lg font-extrabold text-rose-950">${formatRupiah(totDana)}</div></div>
+                <div class="rounded-xl p-3 bg-emerald-50 border border-emerald-200"><div class="text-[11px] font-bold text-emerald-700 uppercase">Supervisi Kurikulum</div><div class="text-xl font-extrabold text-emerald-950">${spvList.length} <span class="text-xs font-bold">★ ${avgSpv}</span></div><div class="text-[10px] text-emerald-700">Lap. Akademik: ${(state.laporanAkademikGuru || []).length}</div></div>
+                <div class="rounded-xl p-3 bg-amber-50 border border-amber-200"><div class="text-[11px] font-bold text-amber-700 uppercase">Sarpras / KMM / BK</div><div class="text-sm font-extrabold text-amber-950 mt-1">${(state.kebutuhanSarpras || []).length} Sarpras • ${(state.supervisiKmm || []).length} KMM • ${(state.penangananBk || []).length} BK</div><div class="text-[10px] text-amber-800">Ajuan Desa: ${(state.ajuanSarpras || []).length}</div></div>
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-indigo-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-indigo-900 text-white"><tr><th class="px-3 py-2 text-center w-10">No</th><th class="px-3 py-2 text-left">Tanggal</th><th class="px-3 py-2 text-left">Role / Tab</th><th class="px-3 py-2 text-left">Nama Kegiatan</th><th class="px-3 py-2 text-center">Kehadiran</th><th class="px-3 py-2 text-left">Deskripsi / Hasil</th><th class="px-3 py-2 text-right">Dana Terpakai</th></tr></thead>
+                  <tbody class="divide-y divide-indigo-100 bg-white">
+                    ${filteredLkb.length ? filteredLkb.map((r, idx) => {
+                      const h = Number(r.Peserta_Hadir) || 0, t = Number(r.Peserta_Seharusnya) || 0;
+                      const pct = t > 0 ? Math.round((h / t) * 100) : 0;
+                      return `<tr><td class="px-3 py-2 text-center text-slate-500">${idx + 1}</td><td class="px-3 py-2 whitespace-nowrap font-semibold">${escapeHtml(spvDateStr(r.Tanggal_Kegiatan))}</td><td class="px-3 py-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 font-bold">${escapeHtml(r.Role_Bidang)}</span><div class="text-[10px] text-slate-500">${escapeHtml(r.Nama_Tab)}</div></td><td class="px-3 py-2 font-bold text-slate-900">${escapeHtml(r.Nama_Kegiatan)}</td><td class="px-3 py-2 text-center font-bold">${h}/${t}<div class="text-[10px] text-emerald-700">${pct}%</div></td><td class="px-3 py-2 text-slate-700 whitespace-pre-wrap">${escapeHtml(r.Deskripsi_Hasil || "-")}</td><td class="px-3 py-2 text-right font-bold text-rose-700 whitespace-nowrap">${formatRupiah(r.Dana_Terpakai)}</td></tr>`;
+                    }).join("") : `<tr><td colspan="7" class="p-5 text-center text-slate-400">Belum ada laporan kegiatan bidang pada filter ini.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (sub === "dewan-sdm") {
+        const q = (state.dewanSdmQuery || "").toLowerCase().trim();
+        const pengurusRows = (state.pengurus || []).filter(p => !q || [p.Nama_Pengurus, p.Dapukan, p.Desa, p.Kelompok].some(v => String(v || "").toLowerCase().includes(q)));
+        const pengajarRows = (state.pengajar || []).filter(p => !q || [p.Nama_Pengajar, p.Desa, p.Kelompok, p.Status, p.Username_Akun].some(v => String(v || "").toLowerCase().includes(q)));
+        const siswaRows = (state.siswa || []).filter(s => !q || [s.Nama_Siswa, s.Jenjang_Kelas, s.Desa, s.Kelompok].some(v => String(v || "").toLowerCase().includes(q)));
+        const jenjangMap = {};
+        (state.siswa || []).forEach(s => { const j = String(s.Jenjang_Kelas || "Lainnya"); jenjangMap[j] = (jenjangMap[j] || 0) + 1; });
+
+        box.innerHTML = `
+          <div class="space-y-5">
+            <div class="glass-card rounded-2xl p-5 border-t-4 border-t-teal-600 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-extrabold text-slate-900">👨‍🏫 Data Pengurus, Pengajar &amp; Siswa (Read-Only)</h2>
+                <p class="text-xs text-slate-600">Untuk keamanan, <b>password akun pengajar selalu disembunyikan</b> pada role Dewan Penasehat.</p>
+              </div>
+              <input type="text" value="${escapeHtml(state.dewanSdmQuery || "")}" oninput="state.dewanSdmQuery=this.value; renderDewanWorkspace();" placeholder="🔍 Cari nama, desa, kelompok, jenjang..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-teal-200 bg-white text-xs" />
+            </div>
+
+            <div class="glass-card rounded-2xl p-5">
+              <h3 class="text-sm font-extrabold text-slate-900 mb-3">👥 Data Pengurus PPG (${pengurusRows.length})</h3>
+              <div class="overflow-x-auto rounded-xl border border-sky-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-sky-900 text-white"><tr><th class="px-3 py-2 text-center w-10">No</th><th class="px-3 py-2 text-left">Nama Pengurus</th><th class="px-3 py-2 text-left">Kategori</th><th class="px-3 py-2 text-left">Dapukan</th><th class="px-3 py-2 text-left">Desa / Kelompok</th></tr></thead>
+                  <tbody class="divide-y divide-sky-100 bg-white">
+                    ${pengurusRows.length ? pengurusRows.map((p, idx) => `<tr><td class="px-3 py-2 text-center text-slate-500">${idx + 1}</td><td class="px-3 py-2 font-bold text-slate-900">${escapeHtml(p.Nama_Pengurus || "-")}</td><td class="px-3 py-2">${escapeHtml(p.Kategori || "-")}</td><td class="px-3 py-2 font-semibold text-sky-900">${escapeHtml(p.Dapukan || "-")}</td><td class="px-3 py-2 text-slate-600">${escapeHtml([p.Desa, p.Kelompok].filter(Boolean).join(" / ") || "-")}</td></tr>`).join("") : `<tr><td colspan="5" class="p-4 text-center text-slate-400">Tidak ada data pengurus.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5">
+              <h3 class="text-sm font-extrabold text-slate-900 mb-3">👨‍🏫 Data Pengajar (${pengajarRows.length} — ${totalMT} MT / ${totalAsisten} Asisten)</h3>
+              <div class="overflow-x-auto rounded-xl border border-teal-200">
+                <table class="w-full text-xs">
+                  <thead class="bg-teal-900 text-white"><tr><th class="px-3 py-2 text-center w-10">No</th><th class="px-3 py-2 text-left">Nama Pengajar</th><th class="px-3 py-2 text-left">Desa / Kelompok</th><th class="px-3 py-2 text-center">L/P</th><th class="px-3 py-2 text-center">Status</th><th class="px-3 py-2 text-left">Username (Pass Tersembunyi)</th></tr></thead>
+                  <tbody class="divide-y divide-teal-100 bg-white">
+                    ${pengajarRows.length ? pengajarRows.map((p, idx) => `<tr><td class="px-3 py-2 text-center text-slate-500">${idx + 1}</td><td class="px-3 py-2 font-bold text-slate-900">${escapeHtml(p.Nama_Pengajar || "-")}</td><td class="px-3 py-2">${escapeHtml([p.Desa, p.Kelompok].filter(Boolean).join(" / ") || "-")}</td><td class="px-3 py-2 text-center">${escapeHtml(p.Jenis_Kelamin || "-")}</td><td class="px-3 py-2 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">${escapeHtml(p.Status || "MT")}</span></td><td class="px-3 py-2 font-mono text-[11px]">User: <b>${escapeHtml(p.Username_Akun || "-")}</b> • Pass: <span class="text-slate-400">••••••••</span></td></tr>`).join("") : `<tr><td colspan="6" class="p-4 text-center text-slate-400">Tidak ada data pengajar.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 class="text-sm font-extrabold text-slate-900">🎓 Database Siswa (${siswaRows.length} / Total ${totalSiswa})</h3>
+                <div class="flex flex-wrap gap-1.5">
+                  ${Object.entries(jenjangMap).map(([j, c]) => `<span class="px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-900 text-[10px] font-bold">${escapeHtml(j)}: ${c}</span>`).join("")}
+                </div>
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-indigo-200 max-h-[420px] overflow-y-auto">
+                <table class="w-full text-xs">
+                  <thead class="bg-indigo-900 text-white sticky top-0"><tr><th class="px-3 py-2 text-center w-10">No</th><th class="px-3 py-2 text-left">NIS</th><th class="px-3 py-2 text-left">Nama Siswa</th><th class="px-3 py-2 text-left">Jenjang</th><th class="px-3 py-2 text-center">L/P</th><th class="px-3 py-2 text-left">Desa / Kelompok</th><th class="px-3 py-2 text-center">Status</th></tr></thead>
+                  <tbody class="divide-y divide-indigo-100 bg-white">
+                    ${siswaRows.length ? siswaRows.map((s, idx) => `<tr><td class="px-3 py-2 text-center text-slate-500">${idx + 1}</td><td class="px-3 py-2 font-mono text-[11px]">${escapeHtml(s.NIS || "-")}</td><td class="px-3 py-2 font-bold text-slate-900">${escapeHtml(s.Nama_Siswa || "-")}</td><td class="px-3 py-2">${escapeHtml(s.Jenjang_Kelas || "-")}</td><td class="px-3 py-2 text-center">${escapeHtml(s.Jenis_Kelamin || "-")}</td><td class="px-3 py-2">${escapeHtml([s.Desa, s.Kelompok].filter(Boolean).join(" / ") || "-")}</td><td class="px-3 py-2 text-center font-bold">${escapeHtml(s.Status || "Aktif")}</td></tr>`).join("") : `<tr><td colspan="7" class="p-4 text-center text-slate-400">Tidak ada data siswa.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>`;
+      }
+    }
+
     // ==================== 10. HELPER UMUM ====================
     function closeModal(id) {
-      document.getElementById(id).classList.add("hidden");
+      document.getElementById(id)?.classList.add("hidden");
     }
 
     function formatRupiah(num) {
